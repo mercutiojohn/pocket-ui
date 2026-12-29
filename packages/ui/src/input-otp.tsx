@@ -86,6 +86,7 @@ export function InputOTP({
           visible={focused && !disabled}
           title='输入验证码'
           extraKey=''
+          showOverlay={false}
           onClose={() => setFocused(false)}
           onInput={append}
           onDelete={() => setCurrent(current.slice(0, -1))}

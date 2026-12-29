@@ -20,6 +20,8 @@ export interface NumberKeyboardProps {
   extraKey?: string
   showConfirm?: boolean
   confirmText?: string
+  /** 是否压暗背景遮罩（默认 true；页面内嵌输入框如 OTP 用 false，仅保留点空白关闭） */
+  showOverlay?: boolean
   className?: string
 }
 
@@ -36,6 +38,7 @@ export function NumberKeyboard({
   extraKey = '.',
   showConfirm,
   confirmText = '完成',
+  showOverlay = true,
   className,
 }: NumberKeyboardProps) {
   const { mounted, exiting, catchMove, close } = useOverlay({
@@ -53,7 +56,11 @@ export function NumberKeyboard({
   const content = (
     <View className='fixed inset-0 z-50'>
       <View
-        className={cn('absolute inset-0 bg-black/20', exiting ? 'pocket-overlay-exit' : 'pocket-overlay-enter')}
+        className={cn(
+          'absolute inset-0',
+          showOverlay ? 'bg-black/20' : '',
+          exiting ? 'pocket-overlay-exit' : 'pocket-overlay-enter'
+        )}
         catchMove={catchMove}
         onClick={close}
       />
