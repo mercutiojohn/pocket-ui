@@ -1,3 +1,6 @@
 export default definePageConfig({
-  "navigationBarTitleText": "Combobox"
+  "navigationBarTitleText": "Combobox",
+  "usingComponents": {
+    "pocket-sheet": "../../../native/pocket-sheet/index"
+  }
 })

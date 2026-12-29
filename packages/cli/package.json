@@ -1,0 +1,21 @@
+{
+  "name": "@pocket-ui/cli",
+  "version": "0.0.0",
+  "type": "module",
+  "description": "pocket-ui CLI：init / add / list / theme（ShadCN 式复制源码）",
+  "bin": {
+    "pocket-ui": "dist/index.js"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@pocket-ui/tokens": "workspace:*",
+    "@pocket-ui/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0"
+  }
+}

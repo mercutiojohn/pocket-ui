@@ -18,7 +18,8 @@
       "import": "./dist/index.js"
     },
     "./tokens.css": "./tokens.css",
-    "./tailwind-preset": "./tailwind-preset.cjs"
+    "./tailwind-preset": "./tailwind-preset.cjs",
+    "./package.json": "./package.json"
   },
   "scripts": {
     "generate": "node scripts/generate.mjs",

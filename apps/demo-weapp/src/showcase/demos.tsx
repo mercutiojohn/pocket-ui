@@ -97,6 +97,7 @@ import {
   ToggleGroupItem,
   Tooltip,
   WheelPicker,
+  WheelPickerSheet,
   Trace,
 } from '@pocket-ui/ui'
 
@@ -294,10 +295,22 @@ function FieldDemo() {
 
 function InputOTPDemo() {
   const [value, setValue] = useState('')
+  const [numpadValue, setNumpadValue] = useState('')
+  const [done, setDone] = useState('-')
   return (
-    <View className='flex flex-col gap-3'>
-      <InputOTP value={value} onValueChange={setValue} />
-      <Text className='text-sm text-muted-foreground'>当前：{value || '空'}</Text>
+    <View className='flex flex-col gap-5'>
+      <View className='flex flex-col gap-2'>
+        <Text className='text-sm font-medium text-foreground'>系统键盘（native）</Text>
+        <InputOTP value={value} onValueChange={setValue} />
+        <Text className='text-sm text-muted-foreground'>当前：{value || '空'}</Text>
+      </View>
+      <View className='flex flex-col gap-2'>
+        <Text className='text-sm font-medium text-foreground'>numpad（自定义数字键盘）</Text>
+        <InputOTP numpad value={numpadValue} onValueChange={setNumpadValue} onComplete={setDone} />
+        <Text className='text-sm text-muted-foreground'>
+          当前：{numpadValue || '空'} · 完成回调：{done}
+        </Text>
+      </View>
     </View>
   )
 }
@@ -371,6 +384,18 @@ function DropdownMenuDemo() {
       >
         <Button variant='outline' className='demo-dropdown-trigger'>
           更多操作
+        </Button>
+      </DropdownMenu>
+      <DropdownMenu
+        placement='anchor'
+        items={[
+          { label: '编辑', value: 'edit', icon: 'pencil' },
+          { label: '复制', value: 'copy', icon: 'copy' },
+        ]}
+        onSelect={setLast}
+      >
+        <Button variant='outline' className='demo-dropdown-anchor-trigger'>
+          更多操作（贴元素）
         </Button>
       </DropdownMenu>
       <Text className='text-sm text-muted-foreground'>上次选择：{last}</Text>
@@ -460,7 +485,7 @@ function ComboboxDemo() {
   ]
   return (
     <View className='flex flex-col gap-3'>
-      <Combobox options={options} value={value} onValueChange={setValue} placeholder='搜索饮品…' />
+      <Combobox className='demo-combobox-trigger' options={options} value={value} onValueChange={setValue} placeholder='搜索饮品…' />
       <Text className='text-sm text-muted-foreground'>当前：{value}</Text>
     </View>
   )
@@ -764,6 +789,8 @@ function QuestionnaireDemo() {
 function WheelPickerDemo() {
   const [idx, setIdx] = useState([2, 11, 28])
   const [confirmed, setConfirmed] = useState('-')
+  const [sheetOpen, setSheetOpen] = useState(false)
+  const [sheetConfirmed, setSheetConfirmed] = useState('-')
   const yearList = ['2024', '2025', '2026', '2027', '2028']
   const monthList = Array.from({ length: 12 }, (_, i) => `${i + 1}月`)
   const year = 2024 + (idx[0] ?? 0)
@@ -772,23 +799,43 @@ function WheelPickerDemo() {
   const dayList = Array.from({ length: dim }, (_, i) => `${i + 1}日`)
   const safe = [idx[0] ?? 0, Math.min(idx[1] ?? 0, 11), Math.min(idx[2] ?? 0, dim - 1)]
   return (
-    <View className='flex flex-col gap-3'>
-      <WheelPicker
-        showHeader
-        title='选择日期'
-        columns={[{ items: yearList }, { items: monthList }, { items: dayList }]}
-        value={safe}
-        onChange={(next) => {
-          const y = 2024 + next[0]
-          const m = next[1] + 1
-          const days = new Date(y, m, 0).getDate()
-          setIdx([next[0], next[1], Math.min(next[2], days - 1)])
-        }}
-        onConfirm={(_i, labels) => setConfirmed(labels.join('-'))}
-      />
-      <Text className='text-sm text-muted-foreground'>
-        当前：{year}年{month}月{(safe[2] ?? 0) + 1}日 · 已确认：{confirmed}
-      </Text>
+    <View className='flex flex-col gap-4'>
+      <View className='flex flex-col gap-2'>
+        <Text className='text-sm font-medium text-foreground'>内联形态</Text>
+        <WheelPicker
+          showHeader
+          title='选择日期'
+          columns={[{ items: yearList }, { items: monthList }, { items: dayList }]}
+          value={safe}
+          onChange={(next) => {
+            const y = 2024 + next[0]
+            const m = next[1] + 1
+            const days = new Date(y, m, 0).getDate()
+            setIdx([next[0], next[1], Math.min(next[2], days - 1)])
+          }}
+          onConfirm={(_i, labels) => setConfirmed(labels.join('-'))}
+        />
+        <Text className='text-sm text-muted-foreground'>
+          当前：{year}年{month}月{(safe[2] ?? 0) + 1}日 · 已确认：{confirmed}
+        </Text>
+      </View>
+
+      <View className='flex flex-col gap-2'>
+        <Text className='text-sm font-medium text-foreground'>BottomSheet 弹层形态（WheelPickerSheet）</Text>
+        <Button variant='outline' className='demo-wheel-sheet-open' onClick={() => setSheetOpen(true)}>
+          弹层选择日期
+        </Button>
+        <Text className='text-sm text-muted-foreground'>已确认：{sheetConfirmed}</Text>
+        <WheelPickerSheet
+          open={sheetOpen}
+          onOpenChange={setSheetOpen}
+          title='选择日期'
+          columns={[{ items: yearList }, { items: monthList }, { items: dayList }]}
+          defaultValue={[2, 11, 28]}
+          onConfirm={(_i, labels) => setSheetConfirmed(labels.join('-'))}
+        />
+      </View>
+
       <WheelPicker
         columns={[{ items: ['北京', '上海', '广州', '深圳'] }, { items: ['朝阳区', '海淀区', '浦东新区', '南山区'] }]}
         defaultValue={[0, 0]}
@@ -896,6 +943,22 @@ function ContextMenuDemo() {
           <View className='flex h-11 w-11 items-center justify-center'>
             <Icon name='ellipsis' size={20} className='text-muted-foreground' />
           </View>
+        </View>
+      </ContextMenu>
+      <ContextMenu
+        className='demo-ctx-anchor-trigger'
+        placement='anchor'
+        trigger='click'
+        items={[
+          { label: '置顶', value: 'pin', icon: 'arrow-up' },
+          { label: '归档', value: 'archive', icon: 'inbox' },
+          { label: '删除', value: 'delete', destructive: true, separatorBefore: true },
+        ]}
+        onSelect={setLast}
+      >
+        <View className='flex min-h-14 items-center justify-between rounded-lg border border-border bg-card px-4'>
+          <Text className='text-sm text-foreground'>placement='anchor'：贴元素弹出</Text>
+          <Icon name='ellipsis' size={18} className='text-muted-foreground' />
         </View>
       </ContextMenu>
       <Text className='text-sm text-muted-foreground'>上次选择：{last}</Text>
@@ -1394,7 +1457,7 @@ function SheetDemo() {
   )
 }
 
-export type DemoCategory = '表单' | '展示' | '弹层' | '折叠与导航' | '反馈与状态' | '容器与排版' | '图标' | 'AI 对话' | '定制组件'
+export type DemoCategory = '表单' | '展示' | '弹层' | '折叠与导航' | '反馈与状态' | '容器与排版' | '图标' | 'AI 对话'
 
 export interface DemoEntry {
   title: string
@@ -1420,10 +1483,10 @@ export const DEMOS: Record<string, DemoEntry> = {
   'input-otp': { title: 'Input OTP', description: '验证码输入（6 格）', category: '表单', Demo: InputOTPDemo },
   'input-group': { title: 'Input Group', description: '输入框组：图标/前后缀 addon', category: '表单', Demo: InputGroupDemo },
   slider: { title: 'Slider', description: '滑块（触摸拖拽）', category: '表单', Demo: SliderDemo },
-  'wheel-picker': { title: 'WheelPicker（定制）', description: '滚轮选择器：useWheel 惯性 + 吸附，多列联动（级联）', category: '定制组件', Demo: WheelPickerDemo },
-  'number-keyboard': { title: 'NumberKeyboard（定制）', description: '数字键盘：底部滑入 + 安全区 + 金额输入', category: '定制组件', Demo: NumberKeyboardDemo },
+  'wheel-picker': { title: 'WheelPicker', description: '滚轮选择器：useWheel 惯性 + 吸附，多列联动（级联）', category: '表单', Demo: WheelPickerDemo },
+  'number-keyboard': { title: 'NumberKeyboard', description: '数字键盘：底部滑入 + 安全区 + 金额输入', category: '表单', Demo: NumberKeyboardDemo },
   segmented: { title: 'Segmented', description: '分段控制：flex-1 等分 + 滑动指示块', category: '表单', Demo: SegmentedDemo },
-  'context-menu': { title: 'Context Menu', description: '长按 / 点击三个点触发底部浮层菜单（危险项/禁用项/分隔线）', category: '弹层', Demo: ContextMenuDemo },
+  'context-menu': { title: 'Context Menu', description: '长按 / 点击三点触发；placement=bottom（默认）或 anchor 贴元素弹出', category: '弹层', Demo: ContextMenuDemo },
   dialog: { title: 'Dialog', description: 'Dialog：RootPortal + 淡入缩放 + 滚动锁，footer 纵向堆叠', category: '弹层', Demo: DialogDemo },
   'alert-dialog': { title: 'Alert Dialog', description: '需要用户响应的打断式弹窗（操作区纵向通栏）', category: '弹层', Demo: AlertDialogDemo },
   'bottom-sheet': { title: 'BottomSheet', description: '底部弹层：RootPortal + 原生 pocket-sheet（WXS 拖拽）+ 进出场动效', category: '弹层', Demo: BottomSheetDemo },
@@ -1431,7 +1494,7 @@ export const DEMOS: Record<string, DemoEntry> = {
   popover: { title: 'Popover', description: '点触发器 → 锚定浮层（自动上下避让）', category: '弹层', Demo: PopoverDemo },
   tooltip: { title: 'Tooltip', description: '长按显示提示气泡，自动隐藏', category: '弹层', Demo: TooltipDemo },
   command: { title: 'Command', description: '命令面板：搜索过滤 + 分组 + 快捷键提示', category: '弹层', Demo: CommandDemo },
-  combobox: { title: 'Combobox', description: '输入框 + 可搜索下拉列表（输入过滤/回填）', category: '表单', Demo: ComboboxDemo },
+  combobox: { title: 'Combobox', description: '触发器 + BottomSheet 浮层（搜索输入 + 过滤选项）', category: '表单', Demo: ComboboxDemo },
   sidebar: { title: 'Sidebar', description: '左侧 / 右侧抽屉导航（触发器 + SideSheet）', category: '折叠与导航', Demo: SidebarDemo },
   'hover-card': { title: 'Hover Card', description: '点按触发卡片浮层（移动端替代 hover）', category: '弹层', Demo: HoverCardDemo },
   'code-block': { title: 'Code Block', description: '等宽代码块 + 行号 + 复制按钮', category: '容器与排版', Demo: CodeBlockDemo },
@@ -1444,7 +1507,7 @@ export const DEMOS: Record<string, DemoEntry> = {
   marker: { title: 'Marker', description: '对话内联标记（日期分隔/状态/思考步数）', category: 'AI 对话', Demo: MarkerDemo },
   trace: { title: 'Trace', description: 'AI 思考/工具调用折叠块（步骤状态/详情/耗时）', category: 'AI 对话', Demo: TraceDemo },
   questionnaire: { title: 'Questionnaire', description: '多步问卷（单选/多选/文本、必填、可跳过、提交）', category: 'AI 对话', Demo: QuestionnaireDemo },
-  'dropdown-menu': { title: 'Dropdown Menu', description: '点击触发器 → 底部菜单（复用 ContextMenu 浮层）', category: '弹层', Demo: DropdownMenuDemo },
+  'dropdown-menu': { title: 'Dropdown Menu', description: '点击触发器 → 菜单；placement=bottom（默认）或 anchor 贴元素', category: '弹层', Demo: DropdownMenuDemo },
   toast: { title: 'Toast', description: 'Toast 队列（并发/替换/自动消失 + 底部上滑动效）', category: '弹层', Demo: ToastDemo },
   badge: { title: 'Badge', description: '徽标：cva 4 variants', category: '展示', Demo: BadgeDemo },
   skeleton: { title: 'Skeleton', description: '骨架屏占位', category: '展示', Demo: SkeletonDemo },
@@ -1472,4 +1535,4 @@ export const DEMOS: Record<string, DemoEntry> = {
   icons: { title: 'Icons（lucide）', description: 'lucide 图标：SVG mask + currentColor', category: '图标', Demo: IconsDemo },
 }
 
-export const DEMO_CATEGORIES: DemoCategory[] = ['表单', '弹层', '展示', '折叠与导航', '反馈与状态', '容器与排版', '图标', 'AI 对话', '定制组件']
+export const DEMO_CATEGORIES: DemoCategory[] = ['表单', '弹层', '展示', '折叠与导航', '反馈与状态', '容器与排版', '图标', 'AI 对话']

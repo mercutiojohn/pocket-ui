@@ -24,6 +24,8 @@ export interface WheelPickerProps {
   confirmText?: string
   onCancel?: () => void
   onConfirm?: (indexes: number[], labels: string[]) => void
+  /** 是否画外边框/底色（默认 true；放进 BottomSheet 内用 false） */
+  bordered?: boolean
   className?: string
 }
 
@@ -87,6 +89,7 @@ export function WheelPicker({
   confirmText = '确定',
   onCancel,
   onConfirm,
+  bordered = true,
   className,
 }: WheelPickerProps) {
   const [current, setCurrent] = useControllableState<number[]>({
@@ -115,7 +118,7 @@ export function WheelPicker({
   }
 
   return (
-    <View className={cn('w-full overflow-hidden rounded-lg border border-border bg-card', className)}>
+    <View className={cn('w-full overflow-hidden', bordered ? 'rounded-lg border border-border bg-card' : '', className)}>
       {showHeader ? (
         <View className='flex h-12 items-center justify-between border-b border-border px-2'>
           <View
