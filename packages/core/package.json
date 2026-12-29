@@ -1,8 +1,31 @@
 {
   "name": "@pocket-ui/core",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
   "description": "pocket-ui 无头核心：受控状态 / 有限状态机 / 手势抽象（与端无关）",
+  "keywords": [
+    "pocket-ui",
+    "headless",
+    "hooks",
+    "taro",
+    "miniprogram"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/mercutiojohn/pocket-ui#readme",
+  "bugs": {
+    "url": "https://github.com/mercutiojohn/pocket-ui/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mercutiojohn/pocket-ui.git",
+    "directory": "packages/core"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "files": [
     "dist",
     "src"

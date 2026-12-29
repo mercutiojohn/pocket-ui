@@ -2,6 +2,7 @@
   "name": "demo-weapp",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "pocket-ui 门店场景 demo 小程序",
   "templateInfo": {
     "name": "default",

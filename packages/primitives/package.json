@@ -1,8 +1,30 @@
 {
   "name": "@pocket-ui/primitives",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
   "description": "pocket-ui 无头原语（headless）：只管状态、事件、手势、可访问属性",
+  "keywords": [
+    "pocket-ui",
+    "headless",
+    "primitives",
+    "taro"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/mercutiojohn/pocket-ui#readme",
+  "bugs": {
+    "url": "https://github.com/mercutiojohn/pocket-ui/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mercutiojohn/pocket-ui.git",
+    "directory": "packages/primitives"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "files": [
     "dist",
     "src"

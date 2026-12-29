@@ -9,6 +9,7 @@ const docsRoot = resolve(here, '..')
 const repoRoot = resolve(docsRoot, '../..')
 const dest = join(docsRoot, 'public/playground')
 const ifMissing = process.argv.includes('--if-missing')
+const basePath = process.env.NEXT_BASE_PATH || ''
 
 if (ifMissing && existsSync(join(dest, 'index.html'))) {
   console.log('[docs] playground already built, skip (rm public/playground to rebuild)')
@@ -18,7 +19,7 @@ if (ifMissing && existsSync(join(dest, 'index.html'))) {
 const res = spawnSync('pnpm', ['--filter', 'demo-weapp', 'build:h5'], {
   cwd: repoRoot,
   stdio: 'inherit',
-  env: { ...process.env, PLAYGROUND_BUILD: '1' },
+  env: { ...process.env, PLAYGROUND_BUILD: '1', PLAYGROUND_PUBLIC_PATH: `${basePath}/playground/` },
 })
 if (res.status !== 0) {
   console.error('[docs] playground build failed')

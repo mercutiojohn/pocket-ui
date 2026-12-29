@@ -1,8 +1,32 @@
 {
   "name": "@pocket-ui/ui",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
-  "description": "pocket-ui \u6837\u5f0f\u5c42\uff1acva variants + cn\uff0c\u5bf9\u9f50 shadcn \u8bed\u4e49\u8272\u7c7b\u540d",
+  "description": "pocket-ui 样式层：cva variants + cn，对齐 shadcn 语义色类名",
+  "keywords": [
+    "pocket-ui",
+    "shadcn",
+    "taro",
+    "ui",
+    "miniprogram",
+    "weapp"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/mercutiojohn/pocket-ui#readme",
+  "bugs": {
+    "url": "https://github.com/mercutiojohn/pocket-ui/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mercutiojohn/pocket-ui.git",
+    "directory": "packages/ui"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "files": [
     "dist",
     "src",

@@ -120,7 +120,8 @@ export default function ComponentDocPage({ params }: { params: { slug: string } 
   const entry = getComponent(params.slug)
   if (!entry) notFound()
   const notes = behaviorNotes(entry)
-  const previewSrc = `/playground/index.html#/pages/components/${entry.previewSlug}/index`
+  const bp = process.env.NEXT_BASE_PATH || ''
+  const previewSrc = `${bp}/playground/index.html#/pages/components/${entry.previewSlug}/index`
 
   return (
     <div className='doc-with-toc'>

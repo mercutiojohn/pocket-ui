@@ -4,7 +4,7 @@
 
 Taro 4 + React 18 + TypeScript（Vite 编译器）；样式走 Tailwind 3 + CSS 变量 Design Tokens（完全兼容 shadcn/ui 的 theme token 约定）。
 
-> 当前处于 **MVP POC 阶段**（Phase 0），核心链路已在微信开发者工具模拟器里实测通过。
+> 当前版本 **v0.1.0**（首个公开预览）：核心链路已在微信开发者工具模拟器与 iOS 真机实测通过；MIT 许可。
 
 ## 仓库结构
 
@@ -23,6 +23,8 @@ examples/
   wxs-spike/          POC-3 纯原生 WXS 跟手拖拽验证
   skyline-spike/      POC-5 最小 Skyline 页面
 docs/adr/             ADR 0001 WXS 驱动 / 0002 Portal 挂载 / 0003 Skyline 现状
+apps/docs/            Next.js App Router 文档站（静态导出，GitHub Pages）
+packages/cli/         pocket-ui CLI：init / add / list / theme
 ```
 
 ## 快速开始
@@ -89,4 +91,13 @@ pnpm build:weapp
 - BottomSheet 已支持 snapPoints/onSnapChange、进出场动效、滚动锁、拖拽接续关闭、页面隐藏自动收起；weapp 返回键无法拦截（系统限制，可用 PageContainer native 变体）。
 - 真机帧率（中端安卓 ≥ 50fps）与真机层级/安全区表现待抽检。
 - 文档站与 CLI 已完成：`apps/docs`（Next.js App Router 静态导出，68 个组件页：H5 iframe 预览 / 安装 / 用法 / API / 手势 / 主题变量 / 源码，含搜索、分类导航与主题切换），`pnpm dev:docs`（http://localhost:8787）/ `pnpm build:docs`；CLI `pocket-ui init/add/list/theme`。
-- 待办：v0.1 发布准备（Changesets/版本/许可/发布前真机抽检复测）。
+- 真机验收：iOS 真机已验证主题深浅跟随、WheelPicker 滚动隔离（页面内与 BottomSheet 内均不带动底层）、BottomSheet 等；中端安卓 ≥50fps 仍待抽检。
+
+## 版本与发布
+
+- 版本由 [Changesets](https://github.com/changesets/changesets) 管理：`pnpm changeset` 记录变更，`pnpm version-packages` 生成版本号与各包 CHANGELOG。
+- 当前 **v0.1.0**（git tag `v0.1.0`）；7 个包均可发布（`@pocket-ui/tokens` / `core` / `adapter-taro` / `primitives` / `icons` / `ui` / `cli`，`publishConfig.access=public`）。
+- 发布前校验：`pnpm publish:dry`（`pnpm -r publish --dry-run`，含 tarball 打包、workspace:* 改写为 0.1.0 校验）。
+- 本版本**尚未 npm publish**，仅完成 dry-run 与打 tag；正式发布时执行 `pnpm -r --filter './packages/*' publish --no-git-checks --access public --registry https://registry.npmjs.org`。
+- 文档站：`https://mercutiojohn.github.io/pocket-ui/`（GitHub Actions `pages.yml` 自动构建部署，basePath `/pocket-ui`）；本地 `pnpm dev:docs`。
+- 许可证：MIT（见 [LICENSE](LICENSE)）。

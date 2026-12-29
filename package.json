@@ -1,7 +1,7 @@
 {
   "name": "pocket-ui",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "小程序端的 headless UI primitives，ShadCN 风格，触屏优先",
   "packageManager": "pnpm@9.12.3",
   "engines": {
@@ -18,11 +18,13 @@
     "version-packages": "changeset version",
     "dev:docs": "pnpm --filter docs dev",
     "build:docs": "pnpm --filter docs build",
-    "preview:weapp": "/Applications/wechatwebdevtools.app/Contents/MacOS/cli preview --project apps/demo-weapp"
+    "preview:weapp": "/Applications/wechatwebdevtools.app/Contents/MacOS/cli preview --project apps/demo-weapp",
+    "publish:dry": "pnpm -r --filter './packages/*' publish --dry-run --no-git-checks --access public"
   },
   "devDependencies": {
     "@changesets/cli": "^3.2.0",
     "turbo": "^2.11.17",
     "typescript": "^5.6.3"
-  }
+  },
+  "license": "MIT"
 }

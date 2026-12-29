@@ -43,6 +43,7 @@ const CATEGORY_ICON: Record<string, string> = {
 }
 
 export default function HomePage() {
+  const bp = process.env.NEXT_BASE_PATH || ''
   const categories = categoriesData as string[]
   const navList = nav as { slug: string; title: string; category: string }[]
   return (
@@ -164,7 +165,7 @@ export default function HomePage() {
         <h2 className='section'>在线预览（Taro H5 Playground）</h2>
         <div className='preview-shell'>
           <div className='phone'>
-            <iframe title='pocket-ui H5 playground' src='/playground/index.html#/pages/index/index' />
+            <iframe title='pocket-ui H5 playground' src={`${bp}/playground/index.html#/pages/index/index`} />
           </div>
           <div className='preview-meta'>
             <strong>每个组件页都内嵌了这个 H5 Playground 的对应示例页。</strong>

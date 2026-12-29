@@ -78,7 +78,7 @@ export default defineConfig<'vite'>(async (merge) => {
       },
     },
     h5: {
-      publicPath: process.env.PLAYGROUND_BUILD ? '/playground/' : '/',
+      publicPath: process.env.PLAYGROUND_PUBLIC_PATH || (process.env.PLAYGROUND_BUILD ? '/playground/' : '/'),
       staticDirectory: 'static',
 
       miniCssExtractPluginOption: {
