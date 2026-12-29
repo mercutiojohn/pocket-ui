@@ -9,3 +9,12 @@ dist/
 *.log
 .env.local
 .artifacts/
+apps/demo-weapp/dist-h5-docs/
+apps/docs/.next/
+apps/docs/out/
+apps/docs/data/
+apps/docs/public/playground/
+apps/docs/app/tokens.css
+apps/docs/next-env.d.ts
+
+*.tsbuildinfo

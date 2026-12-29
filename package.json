@@ -15,7 +15,10 @@
     "dev:h5": "pnpm --filter demo-weapp dev:h5",
     "build:h5": "pnpm --filter demo-weapp build:h5",
     "changeset": "changeset",
-    "version-packages": "changeset version"
+    "version-packages": "changeset version",
+    "dev:docs": "pnpm --filter docs dev",
+    "build:docs": "pnpm --filter docs build",
+    "preview:weapp": "/Applications/wechatwebdevtools.app/Contents/MacOS/cli preview --project apps/demo-weapp"
   },
   "devDependencies": {
     "@changesets/cli": "^3.2.0",

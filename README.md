@@ -88,4 +88,5 @@ pnpm build:weapp
 - 原生组件内拖拽在模拟器无法用自动化 selector 触达（shadow 边界）：需在开发者工具窗口手动拖一下或真机验证。
 - BottomSheet 已支持 snapPoints/onSnapChange、进出场动效、滚动锁、拖拽接续关闭、页面隐藏自动收起；weapp 返回键无法拦截（系统限制，可用 PageContainer native 变体）。
 - 真机帧率（中端安卓 ≥ 50fps）与真机层级/安全区表现待抽检。
-- 文档站（apps/docs）与 CLI（init/add/theme）尚未开始。
+- 文档站与 CLI 已完成：`apps/docs`（Next.js App Router 静态导出，68 个组件页：H5 iframe 预览 / 安装 / 用法 / API / 手势 / 主题变量 / 源码，含搜索、分类导航与主题切换），`pnpm dev:docs`（http://localhost:8787）/ `pnpm build:docs`；CLI `pocket-ui init/add/list/theme`。
+- 待办：v0.1 发布准备（Changesets/版本/许可/发布前真机抽检复测）。

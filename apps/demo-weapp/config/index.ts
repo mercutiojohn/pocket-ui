@@ -20,7 +20,7 @@ export default defineConfig<'vite'>(async (merge) => {
       828: 1.81 / 2
     },
     sourceRoot: 'src',
-    outputRoot: 'dist',
+    outputRoot: process.env.PLAYGROUND_BUILD ? 'dist-h5-docs' : 'dist',
     plugins: [
       "@tarojs/plugin-generator"
     ],
@@ -78,7 +78,7 @@ export default defineConfig<'vite'>(async (merge) => {
       },
     },
     h5: {
-      publicPath: '/',
+      publicPath: process.env.PLAYGROUND_BUILD ? '/playground/' : '/',
       staticDirectory: 'static',
 
       miniCssExtractPluginOption: {
