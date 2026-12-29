@@ -1,16 +1,7 @@
 import { View } from '@tarojs/components'
-import { createContext, useContext, useMemo } from 'react'
-import { useDisclosure } from '@pocket-ui/core'
+import { CollapsibleState, useCollapsible } from '@pocket-ui/primitives'
 
 import { cn } from './cn.js'
-
-interface CollapsibleContextValue {
-  open: boolean
-  toggle: () => void
-  setOpen: (open: boolean) => void
-}
-
-const CollapsibleContext = createContext<CollapsibleContextValue | null>(null)
 
 export interface CollapsibleProps {
   open?: boolean
@@ -20,22 +11,17 @@ export interface CollapsibleProps {
   children?: any
 }
 
-export function Collapsible({ open, defaultOpen = false, onOpenChange, className, children }: CollapsibleProps) {
-  const s = useDisclosure({ open, defaultOpen, onOpenChange })
-  const value = useMemo(
-    () => ({ open: s.isOpen, toggle: s.onToggle, setOpen: s.setOpen }),
-    [s.isOpen, s.onToggle, s.setOpen]
-  )
+/** 样式层：无头状态来自 @pocket-ui/primitives 的 CollapsibleState */
+export function Collapsible({ className, children, ...state }: CollapsibleProps) {
   return (
-    <CollapsibleContext.Provider value={value}>
+    <CollapsibleState {...state}>
       <View className={className}>{children}</View>
-    </CollapsibleContext.Provider>
+    </CollapsibleState>
   )
 }
 
 export function CollapsibleTrigger({ className, children }: { className?: string; children?: any }) {
-  const ctx = useContext(CollapsibleContext)
-  if (!ctx) throw new Error('CollapsibleTrigger must be used within <Collapsible>')
+  const ctx = useCollapsible()
   return (
     <View
       className={cn('flex min-h-11 items-center justify-between', className)}
@@ -50,8 +36,15 @@ export function CollapsibleTrigger({ className, children }: { className?: string
 }
 
 export function CollapsibleContent({ className, children }: { className?: string; children?: any }) {
-  const ctx = useContext(CollapsibleContext)
-  if (!ctx) throw new Error('CollapsibleContent must be used within <Collapsible>')
-  if (!ctx.open) return null
-  return <View className={className}>{children}</View>
+  const ctx = useCollapsible()
+  return (
+    <View
+      className='grid overflow-hidden'
+      style={`grid-template-rows:${ctx.open ? '1fr' : '0fr'};transition:grid-template-rows 240ms cubic-bezier(0.32,0.72,0,1)`}
+    >
+      <View className='min-h-0 overflow-hidden'>
+        <View className={className}>{children}</View>
+      </View>
+    </View>
+  )
 }

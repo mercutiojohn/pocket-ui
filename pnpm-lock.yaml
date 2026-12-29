@@ -232,6 +232,9 @@ importers:
       '@pocket-ui/icons':
         specifier: workspace:*
         version: link:../icons
+      '@pocket-ui/primitives':
+        specifier: workspace:*
+        version: link:../primitives
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1

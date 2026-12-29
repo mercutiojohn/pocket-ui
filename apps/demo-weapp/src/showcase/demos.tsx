@@ -1,0 +1,700 @@
+import { useState } from 'react'
+import { Text, View } from '@tarojs/components'
+import { Icon } from '@pocket-ui/icons'
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+  Alert,
+  AlertDescription,
+  AlertDialog,
+  AlertTitle,
+  AspectRatio,
+  Avatar,
+  Badge,
+  Blockquote,
+  BottomSheet,
+  Button,
+  ButtonGroup,
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  Checkbox,
+  Collapsible,
+  ContextMenu,
+  CollapsibleContent,
+  CollapsibleTrigger,
+  Dialog,
+  Empty,
+  H3,
+  InlineCode,
+  Input,
+  Kbd,
+  Label,
+  List,
+  ListItem,
+  Muted,
+  P,
+  Progress,
+  RadioGroup,
+  RadioGroupItem,
+  ScrollArea,
+  Segmented,
+  Separator,
+  Skeleton,
+  Spinner,
+  Switch,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+  Textarea,
+  useToast,
+  Toggle,
+  ToggleGroup,
+  ToggleGroupItem,
+} from '@pocket-ui/ui'
+
+type DemoComponent = () => any
+
+function ButtonDemo() {
+  return (
+    <View className='flex flex-col gap-2'>
+      <Button>default</Button>
+      <Button variant='secondary'>secondary</Button>
+      <Button variant='outline'>outline</Button>
+      <Button variant='ghost'>ghost</Button>
+      <Button variant='destructive'>destructive</Button>
+      <View className='flex items-center gap-2'>
+        <Button size='sm'>sm</Button>
+        <Button size='md'>md</Button>
+        <Button size='lg'>lg</Button>
+      </View>
+      <Button disabled>disabled</Button>
+    </View>
+  )
+}
+
+function ButtonGroupDemo() {
+  return (
+    <ButtonGroup>
+      <Button size='sm'>确定</Button>
+      <Button size='sm' variant='outline'>
+        取消
+      </Button>
+      <Button size='sm' variant='ghost'>
+        更多
+      </Button>
+    </ButtonGroup>
+  )
+}
+
+function InputDemo() {
+  const [value, setValue] = useState('')
+  return (
+    <View className='flex flex-col gap-3'>
+      <Label>昵称</Label>
+      <Input placeholder='请输入昵称' onValueChange={setValue} />
+      <Input placeholder='禁用态' disabled />
+      <Text className='text-sm text-muted-foreground'>当前值：{value || '空'}</Text>
+    </View>
+  )
+}
+
+function TextareaDemo() {
+  const [value, setValue] = useState('')
+  return (
+    <View className='flex flex-col gap-3'>
+      <Label>备注</Label>
+      <Textarea placeholder='请输入备注' onValueChange={setValue} />
+      <Text className='text-sm text-muted-foreground'>当前值：{value || '空'}</Text>
+    </View>
+  )
+}
+
+function LabelDemo() {
+  return (
+    <View className='flex flex-col gap-2'>
+      <Label>表单标签</Label>
+      <Muted>Label 用于标注表单控件（text-sm font-medium）</Muted>
+    </View>
+  )
+}
+
+function SwitchDemo() {
+  const [on, setOn] = useState(false)
+  return (
+    <View className='flex items-center justify-between'>
+      <Text className='text-sm text-foreground'>接收通知：{on ? '开' : '关'}</Text>
+      <Switch onCheckedChange={setOn} />
+    </View>
+  )
+}
+
+function CheckboxDemo() {
+  const [checked, setChecked] = useState(false)
+  return (
+    <Checkbox onCheckedChange={setChecked}>
+      记住我（{checked ? '已选' : '未选'}）
+    </Checkbox>
+  )
+}
+
+function RadioGroupDemo() {
+  const [value, setValue] = useState('a')
+  return (
+    <View className='flex flex-col gap-1'>
+      <RadioGroup value={value} onValueChange={setValue}>
+        <RadioGroupItem value='a'>选项 A</RadioGroupItem>
+        <RadioGroupItem value='b'>选项 B</RadioGroupItem>
+        <RadioGroupItem value='c'>选项 C</RadioGroupItem>
+      </RadioGroup>
+      <Text className='text-sm text-muted-foreground'>当前：{value}</Text>
+    </View>
+  )
+}
+
+function SegmentedDemo() {
+  const [value, setValue] = useState('day')
+  return (
+    <View className='flex flex-col gap-3'>
+      <Segmented
+        options={[
+          { label: '日', value: 'day' },
+          { label: '周', value: 'week' },
+          { label: '月', value: 'month' },
+        ]}
+        value={value}
+        onValueChange={setValue}
+      />
+      <Text className='text-sm text-muted-foreground'>当前：{value}</Text>
+      <View>
+        <Segmented
+          options={[
+            { label: '今日', value: 'today' },
+            { label: '本周', value: 'week' },
+          ]}
+        />
+      </View>
+    </View>
+  )
+}
+
+function ContextMenuDemo() {
+  const [last, setLast] = useState('-')
+  return (
+    <View className='flex flex-col gap-3'>
+      <ContextMenu
+        className='demo-ctx-target'
+        items={[
+          { label: '复制', value: 'copy', icon: 'copy' },
+          { label: '收藏', value: 'star', icon: 'star' },
+          { label: '分享', value: 'share', icon: 'share' },
+          { label: '删除', value: 'delete', destructive: true, separatorBefore: true },
+          { label: '不可用项', value: 'disabled', disabled: true },
+        ]}
+        onSelect={setLast}
+      >
+        <View className='flex h-24 items-center justify-center rounded-lg border border-dashed border-border bg-muted'>
+          <Text className='text-sm text-muted-foreground'>长按此区域打开 Context Menu</Text>
+        </View>
+      </ContextMenu>
+      <ContextMenu
+        items={[
+          { label: '编辑', value: 'edit', icon: 'pencil' },
+          { label: '复制', value: 'copy', icon: 'copy' },
+          { label: '删除', value: 'delete', destructive: true, separatorBefore: true },
+        ]}
+        trigger='click'
+        onSelect={setLast}
+      >
+        <View className='flex min-h-14 items-center justify-between rounded-lg border border-border bg-card px-4'>
+          <Text className='text-sm text-foreground'>点击右侧 ⋯ 弹出菜单</Text>
+          <View className='flex h-11 w-11 items-center justify-center'>
+            <Icon name='ellipsis' size={20} className='text-muted-foreground' />
+          </View>
+        </View>
+      </ContextMenu>
+      <Text className='text-sm text-muted-foreground'>上次选择：{last}</Text>
+    </View>
+  )
+}
+
+function DialogDemo() {
+  const [open, setOpen] = useState(false)
+  return (
+    <View>
+      <Button className='demo-dialog-open' onClick={() => setOpen(true)}>
+        打开 Dialog
+      </Button>
+      <Dialog
+        open={open}
+        onOpenChange={setOpen}
+        title='确认操作'
+        description='Dialog 使用 RootPortal 挂载，带淡入缩放与退场动画。'
+        footer={
+          <>
+            <Button variant='outline' size='sm' className='w-full' onClick={() => setOpen(false)}>
+              取消
+            </Button>
+            <Button size='sm' className='w-full' onClick={() => setOpen(false)}>
+              确定
+            </Button>
+          </>
+        }
+      />
+    </View>
+  )
+}
+
+function AlertDialogDemo() {
+  const [open, setOpen] = useState(false)
+  return (
+    <View>
+      <Button variant='destructive' className='demo-alert-dialog-open' onClick={() => setOpen(true)}>
+        删除数据
+      </Button>
+      <AlertDialog
+        open={open}
+        onOpenChange={setOpen}
+        title='确认删除？'
+        description='删除后将无法恢复，请谨慎操作。'
+        actions={
+          <>
+            <Button variant='destructive' size='sm' className='w-full' onClick={() => setOpen(false)}>
+              删除
+            </Button>
+            <Button variant='outline' size='sm' className='w-full' onClick={() => setOpen(false)}>
+              取消
+            </Button>
+          </>
+        }
+      />
+    </View>
+  )
+}
+
+function BottomSheetDemo() {
+  const [open, setOpen] = useState(false)
+  return (
+    <View>
+      <Button className='demo-bottom-sheet-open' onClick={() => setOpen(true)}>
+        打开 BottomSheet
+      </Button>
+      <BottomSheet open={open} onOpenChange={setOpen} title='底部弹层（WXS 拖拽）'>
+        <Text className='mt-1 block text-sm text-muted-foreground'>下拉把手关闭，或点遮罩关闭</Text>
+        <Button className='mt-3' size='sm' variant='outline' onClick={() => setOpen(false)}>
+          关闭
+        </Button>
+      </BottomSheet>
+    </View>
+  )
+}
+
+function ToastDemo() {
+  const { toast } = useToast()
+  return (
+    <View className='flex flex-col gap-2'>
+      <Button className='demo-toast' onClick={() => toast({ title: '已保存', description: '设置已更新' })}>
+        显示 Toast
+      </Button>
+      <Button
+        variant='destructive'
+        className='demo-toast-error'
+        onClick={() => toast({ variant: 'destructive', title: '操作失败', description: '网络异常，请重试' })}
+      >
+        错误 Toast
+      </Button>
+    </View>
+  )
+}
+
+function BadgeDemo() {
+  return (
+    <View className='flex flex-wrap items-center gap-2'>
+      <Badge>default</Badge>
+      <Badge variant='secondary'>secondary</Badge>
+      <Badge variant='outline'>outline</Badge>
+      <Badge variant='destructive'>destructive</Badge>
+    </View>
+  )
+}
+
+function SkeletonDemo() {
+  return (
+    <View className='flex flex-col gap-3'>
+      <View className='flex items-center gap-3'>
+        <Skeleton className='h-11 w-11 rounded-full' />
+        <View className='flex flex-col gap-2'>
+          <Skeleton className='h-4 w-32' />
+          <Skeleton className='h-3 w-24' />
+        </View>
+      </View>
+      <Skeleton className='h-4 w-full' />
+    </View>
+  )
+}
+
+function AvatarDemo() {
+  return (
+    <View className='flex items-center gap-3'>
+      <Avatar fallback='A' />
+      <Avatar fallback='张' />
+      <Avatar fallback='M' className='h-14 w-14' />
+    </View>
+  )
+}
+
+function SeparatorDemo() {
+  return (
+    <View className='flex flex-col gap-2'>
+      <Text className='text-sm text-foreground'>上方内容</Text>
+      <Separator />
+      <Text className='text-sm text-foreground'>下方内容</Text>
+    </View>
+  )
+}
+
+function ListDemo() {
+  const [last, setLast] = useState('-')
+  return (
+    <View className='flex flex-col gap-3'>
+      <List>
+        <ListItem title='账户资料' description='头像、昵称' showArrow onClick={() => setLast('账户资料')} />
+        <ListItem title='通知设置' description='推送与提醒' extra='已开启' showArrow onClick={() => setLast('通知设置')} />
+        <ListItem title='不可用项' description='展示禁用态' disabled />
+      </List>
+      <Text className='text-sm text-muted-foreground'>上次点击：{last}</Text>
+    </View>
+  )
+}
+
+function CardDemo() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>卡片标题</CardTitle>
+        <CardDescription>卡片描述文字</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <Text className='text-sm text-foreground'>卡片内容区域。</Text>
+      </CardContent>
+      <CardFooter>
+        <Button size='sm'>操作</Button>
+      </CardFooter>
+    </Card>
+  )
+}
+
+function IconsDemo() {
+  return (
+    <View className='flex flex-col gap-3'>
+      <View className='flex items-center gap-3 text-foreground'>
+        <Icon name='check' size={20} />
+        <Icon name='x' size={20} />
+        <Icon name='chevron-down' size={20} />
+        <Icon name='chevron-right' size={20} />
+        <Icon name='search' size={20} />
+        <Icon name='settings' size={20} />
+        <Icon name='star' size={20} />
+        <Icon name='heart' size={20} />
+        <Icon name='bell' size={20} />
+        <Icon name='house' size={20} />
+      </View>
+      <View className='flex items-center gap-3'>
+        <Icon name='search' size={24} className='text-primary' />
+        <Icon name='calendar' size={24} className='text-muted-foreground' />
+        <Icon name='trash' size={24} className='text-destructive' />
+        <Icon name='sun' size={24} className='text-foreground' />
+        <Icon name='moon' size={24} className='text-foreground' />
+        <Icon name='user' size={24} className='text-foreground' />
+        <Icon name='lock' size={24} className='text-foreground' />
+        <Icon name='qr-code' size={24} className='text-foreground' />
+      </View>
+    </View>
+  )
+}
+
+function AccordionDemo() {
+  return (
+    <Accordion type='single' defaultValue={['a']}>
+      <AccordionItem value='a'>
+        <AccordionTrigger>Accordion 标题一</AccordionTrigger>
+        <AccordionContent>
+          <Text className='text-sm text-muted-foreground'>手风琴内容一（滑动展开/收起）</Text>
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value='b'>
+        <AccordionTrigger className='demo-acc-b'>Accordion 标题二</AccordionTrigger>
+        <AccordionContent>
+          <Text className='text-sm text-muted-foreground'>手风琴内容二</Text>
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  )
+}
+
+function CollapsibleDemo() {
+  return (
+    <Collapsible>
+      <CollapsibleTrigger className='w-full'>
+        <Text className='text-sm font-medium text-foreground'>Collapsible 展开/收起</Text>
+        <Icon name='chevron-down' size={16} className='text-muted-foreground' />
+      </CollapsibleTrigger>
+      <CollapsibleContent>
+        <Text className='block py-2 text-sm text-muted-foreground'>Collapsible 内容</Text>
+      </CollapsibleContent>
+    </Collapsible>
+  )
+}
+
+function TabsDemo() {
+  return (
+    <View className='flex flex-col gap-6'>
+      <Tabs defaultValue='one'>
+        <TabsList>
+          <TabsTrigger value='one'>标签一</TabsTrigger>
+          <TabsTrigger value='two'>标签二</TabsTrigger>
+          <TabsTrigger value='three'>标签三</TabsTrigger>
+        </TabsList>
+        <TabsContent value='one'>
+          <Text className='text-sm text-muted-foreground'>标签一的内容</Text>
+        </TabsContent>
+        <TabsContent value='two'>
+          <Text className='text-sm text-muted-foreground'>标签二的内容</Text>
+        </TabsContent>
+        <TabsContent value='three'>
+          <Text className='text-sm text-muted-foreground'>标签三的内容</Text>
+        </TabsContent>
+      </Tabs>
+      <Tabs defaultValue='one' variant='pill'>
+        <TabsList>
+          <TabsTrigger value='one'>标签一</TabsTrigger>
+          <TabsTrigger value='two'>标签二</TabsTrigger>
+        </TabsList>
+        <TabsContent value='one'>
+          <Text className='text-sm text-muted-foreground'>pill 形态内容一</Text>
+        </TabsContent>
+        <TabsContent value='two'>
+          <Text className='text-sm text-muted-foreground'>pill 形态内容二</Text>
+        </TabsContent>
+      </Tabs>
+    </View>
+  )
+}
+
+function ToggleDemo() {
+  const [pressed, setPressed] = useState(false)
+  return (
+    <Toggle variant='outline' pressed={pressed} onPressedChange={setPressed}>
+      <Icon name='star' size={16} />
+      <Text className='text-sm'>{pressed ? '已收藏' : '收藏'}</Text>
+    </Toggle>
+  )
+}
+
+function ToggleGroupDemo() {
+  const [single, setSingle] = useState('left')
+  return (
+    <View className='flex flex-col gap-3'>
+      <ToggleGroup type='single' value={single} onValueChange={setSingle} variant='outline'>
+        <ToggleGroupItem value='left'>
+          <Text className='text-sm'>左</Text>
+        </ToggleGroupItem>
+        <ToggleGroupItem value='center'>
+          <Text className='text-sm'>中</Text>
+        </ToggleGroupItem>
+        <ToggleGroupItem value='right'>
+          <Text className='text-sm'>右</Text>
+        </ToggleGroupItem>
+      </ToggleGroup>
+      <Text className='text-sm text-muted-foreground'>当前：{single}</Text>
+    </View>
+  )
+}
+
+function AlertDemo() {
+  return (
+    <View className='flex flex-col gap-3'>
+      <Alert>
+        <AlertTitle>提示</AlertTitle>
+        <AlertDescription>这是一条默认提示。</AlertDescription>
+      </Alert>
+      <Alert variant='destructive'>
+        <AlertTitle>错误</AlertTitle>
+        <AlertDescription>操作失败，请稍后重试。</AlertDescription>
+      </Alert>
+    </View>
+  )
+}
+
+function ProgressDemo() {
+  return (
+    <View className='flex flex-col gap-3'>
+      <Progress value={40} />
+      <Progress value={70} />
+      <Progress value={100} />
+    </View>
+  )
+}
+
+function SpinnerDemo() {
+  return (
+    <View className='flex items-center gap-3'>
+      <Spinner />
+      <Spinner size={28} />
+      <Text className='text-sm text-muted-foreground'>加载中…</Text>
+    </View>
+  )
+}
+
+function KbdDemo() {
+  return (
+    <View className='flex items-center gap-2'>
+      <Kbd>⌘</Kbd>
+      <Kbd>K</Kbd>
+      <Text className='text-sm text-muted-foreground'>用于展示快捷键</Text>
+    </View>
+  )
+}
+
+function EmptyDemo() {
+  return <Empty description='没有找到相关内容' />
+}
+
+function AspectRatioDemo() {
+  return (
+    <AspectRatio ratio={16 / 9}>
+      <View className='flex h-full w-full items-center justify-center rounded-md bg-muted'>
+        <Text className='text-sm text-muted-foreground'>16 : 9</Text>
+      </View>
+    </AspectRatio>
+  )
+}
+
+function TypographyDemo() {
+  return (
+    <View className='flex flex-col gap-2'>
+      <H3>Typography 标题</H3>
+      <P>正文段落文字示例。</P>
+      <Muted>弱化说明文字。</Muted>
+      <Blockquote>引用风格的说明。</Blockquote>
+      <P>
+        行内代码：<InlineCode>pnpm dev:h5</InlineCode>
+      </P>
+    </View>
+  )
+}
+
+function TableDemo() {
+  return (
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>名称</TableHead>
+          <TableHead>价格</TableHead>
+          <TableHead>状态</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell>美式</TableCell>
+          <TableCell>¥18</TableCell>
+          <TableCell>在售</TableCell>
+        </TableRow>
+        <TableRow>
+          <TableCell>拿铁</TableCell>
+          <TableCell>¥24</TableCell>
+          <TableCell>在售</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  )
+}
+
+function ScrollAreaDemo() {
+  return (
+    <ScrollArea className='h-40 rounded-md border border-border p-2'>
+      <View className='flex flex-col gap-2'>
+        {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+          <Text key={i} className='text-sm text-muted-foreground'>
+            滚动项 {i}
+          </Text>
+        ))}
+      </View>
+    </ScrollArea>
+  )
+}
+
+function SheetDemo() {
+  const [open, setOpen] = useState(false)
+  return (
+    <View className='flex flex-col gap-2'>
+      <Muted>Sheet / Drawer 在移动端由 BottomSheet 承担（别名导出）。</Muted>
+      <Button onClick={() => setOpen(true)}>打开 Sheet</Button>
+      <BottomSheet open={open} onOpenChange={setOpen} title='Sheet（BottomSheet 别名）'>
+        <Text className='text-sm text-muted-foreground'>Sheet 内容</Text>
+      </BottomSheet>
+    </View>
+  )
+}
+
+export type DemoCategory = '表单' | '展示' | '弹层' | '折叠与导航' | '反馈与状态' | '容器与排版' | '图标'
+
+export interface DemoEntry {
+  title: string
+  description: string
+  category: DemoCategory
+  Demo: DemoComponent
+}
+
+export const DEMOS: Record<string, DemoEntry> = {
+  button: { title: 'Button', description: '按钮：cva variants × sizes，按压反馈，88rpx 触控目标', category: '表单', Demo: ButtonDemo },
+  'button-group': { title: 'Button Group', description: '按钮组（触屏形态：横向 gap）', category: '表单', Demo: ButtonGroupDemo },
+  input: { title: 'Input', description: '输入框：受控/非受控统一', category: '表单', Demo: InputDemo },
+  textarea: { title: 'Textarea', description: '多行文本输入', category: '表单', Demo: TextareaDemo },
+  label: { title: 'Label', description: '表单标签', category: '表单', Demo: LabelDemo },
+  switch: { title: 'Switch', description: '开关：受控/非受控统一', category: '表单', Demo: SwitchDemo },
+  checkbox: { title: 'Checkbox', description: '复选框（lucide check 图标）', category: '表单', Demo: CheckboxDemo },
+  'radio-group': { title: 'Radio Group', description: '单选组（context 受控）', category: '表单', Demo: RadioGroupDemo },
+  segmented: { title: 'Segmented', description: '分段控制：flex-1 等分 + 滑动指示块', category: '表单', Demo: SegmentedDemo },
+  'context-menu': { title: 'Context Menu', description: '长按 / 点击三个点触发底部浮层菜单（危险项/禁用项/分隔线）', category: '弹层', Demo: ContextMenuDemo },
+  dialog: { title: 'Dialog', description: 'Dialog：RootPortal + 淡入缩放 + 滚动锁，footer 纵向堆叠', category: '弹层', Demo: DialogDemo },
+  'alert-dialog': { title: 'Alert Dialog', description: '需要用户响应的打断式弹窗（操作区纵向通栏）', category: '弹层', Demo: AlertDialogDemo },
+  'bottom-sheet': { title: 'BottomSheet', description: '底部弹层：RootPortal + 原生 pocket-sheet（WXS 拖拽）+ 进出场动效', category: '弹层', Demo: BottomSheetDemo },
+  sheet: { title: 'Sheet / Drawer', description: 'Sheet / Drawer（移动端由 BottomSheet 承担）', category: '弹层', Demo: SheetDemo },
+  toast: { title: 'Toast', description: 'Toast 队列（并发/替换/自动消失 + 动效）', category: '弹层', Demo: ToastDemo },
+  badge: { title: 'Badge', description: '徽标：cva 4 variants', category: '展示', Demo: BadgeDemo },
+  skeleton: { title: 'Skeleton', description: '骨架屏占位', category: '展示', Demo: SkeletonDemo },
+  avatar: { title: 'Avatar', description: '头像（图/回退字）', category: '展示', Demo: AvatarDemo },
+  separator: { title: 'Separator', description: '分隔线（横/纵）', category: '展示', Demo: SeparatorDemo },
+  list: { title: 'List', description: '列表与列表项（触屏 56px 行高，底色按压反馈）', category: '展示', Demo: ListDemo },
+  card: { title: 'Card', description: '卡片家族：Header/Title/Description/Content/Footer', category: '展示', Demo: CardDemo },
+  accordion: { title: 'Accordion', description: '手风琴（single/multiple），滑动展开收起', category: '折叠与导航', Demo: AccordionDemo },
+  collapsible: { title: 'Collapsible', description: '无头状态来自 primitives/CollapsibleState，滑动展开收起', category: '折叠与导航', Demo: CollapsibleDemo },
+  tabs: { title: 'Tabs', description: '默认 line 形态（滑动下划线），可切 pill', category: '折叠与导航', Demo: TabsDemo },
+  toggle: { title: 'Toggle', description: '双态按钮', category: '折叠与导航', Demo: ToggleDemo },
+  'toggle-group': { title: 'Toggle Group', description: '双态按钮组（single/multiple）', category: '折叠与导航', Demo: ToggleGroupDemo },
+  alert: { title: 'Alert', description: '提示条：default / destructive', category: '反馈与状态', Demo: AlertDemo },
+  progress: { title: 'Progress', description: '进度条 0-100', category: '反馈与状态', Demo: ProgressDemo },
+  spinner: { title: 'Spinner', description: '加载指示（lucide loader-circle）', category: '反馈与状态', Demo: SpinnerDemo },
+  kbd: { title: 'Kbd', description: '键盘按键展示', category: '反馈与状态', Demo: KbdDemo },
+  empty: { title: 'Empty', description: '空状态（图标 + 标题 + 描述）', category: '反馈与状态', Demo: EmptyDemo },
+  'aspect-ratio': { title: 'Aspect Ratio', description: '固定比例容器', category: '容器与排版', Demo: AspectRatioDemo },
+  typography: { title: 'Typography', description: 'H1-H4 / P / Muted / Blockquote / InlineCode', category: '容器与排版', Demo: TypographyDemo },
+  table: { title: 'Table', description: '轻量表格', category: '容器与排版', Demo: TableDemo },
+  'scroll-area': { title: 'Scroll Area', description: '滚动区域（Taro ScrollView 封装）', category: '容器与排版', Demo: ScrollAreaDemo },
+  icons: { title: 'Icons（lucide）', description: 'lucide 图标：SVG mask + currentColor', category: '图标', Demo: IconsDemo },
+}
+
+export const DEMO_CATEGORIES: DemoCategory[] = ['表单', '弹层', '展示', '折叠与导航', '反馈与状态', '容器与排版', '图标']

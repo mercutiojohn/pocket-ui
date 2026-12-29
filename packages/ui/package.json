@@ -29,7 +29,8 @@
     "clsx": "^2.1.1",
     "tailwind-merge": "^2.6.0",
     "@pocket-ui/core": "workspace:*",
-    "@pocket-ui/icons": "workspace:*"
+    "@pocket-ui/icons": "workspace:*",
+    "@pocket-ui/primitives": "workspace:*"
   },
   "peerDependencies": {
     "@tarojs/components": ">=4",

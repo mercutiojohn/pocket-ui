@@ -82,6 +82,15 @@ export function AccordionContent({ className, children }: { className?: string; 
   const ctx = useContext(AccordionContext)
   const value = useContext(ItemContext)
   if (!ctx) throw new Error('AccordionContent must be used within <Accordion>')
-  if (!ctx.openValues.includes(value)) return null
-  return <View className={cn('pb-3', className)}>{children}</View>
+  const open = ctx.openValues.includes(value)
+  return (
+    <View
+      className='grid overflow-hidden'
+      style={`grid-template-rows:${open ? '1fr' : '0fr'};transition:grid-template-rows 240ms cubic-bezier(0.32,0.72,0,1)`}
+    >
+      <View className='min-h-0 overflow-hidden'>
+        <View className={cn('pb-3', className)}>{children}</View>
+      </View>
+    </View>
+  )
 }

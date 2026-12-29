@@ -1,5 +1,31 @@
-/* 按压反馈（小程序 hover-class 用；H5 可同时生效于 active: 类） */
+/* 按压反馈（小程序 hover-class 用）
+ * 对齐 shadcn hover 语义（触屏无 hover，用 hover-class 承载）：
+ *   default → bg-primary/90 · secondary → bg-secondary/80 · destructive → bg-destructive/90
+ *   outline / ghost → bg-accent + text-accent-foreground
+ */
+.pp-btn-default {
+  background-color: hsl(var(--primary) / 0.9);
+}
+.pp-btn-secondary {
+  background-color: hsl(var(--secondary) / 0.8);
+}
+.pp-btn-destructive {
+  background-color: hsl(var(--destructive) / 0.9);
+}
+.pp-btn-outline,
+.pp-btn-ghost {
+  background-color: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+}
+/* 列表行 / 通用浅底按压（muted 行底色） */
+.pp-row {
+  background-color: hsl(var(--muted));
+}
+/* 其他控件的通用轻反馈（不做缩放） */
 .pocket-pressed {
-  opacity: 0.85;
-  transform: scale(0.97);
+  filter: brightness(0.92);
+}
+/* 菜单项按压（对齐 shadcn focus:bg-accent） */
+.pp-menu-item {
+  background-color: hsl(var(--accent));
 }

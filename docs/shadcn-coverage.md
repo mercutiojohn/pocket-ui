@@ -15,9 +15,11 @@
 | Badge | ✅ | `Badge` cva 4 variants |
 | Button | ✅ | `Button` cva 5 variants × 3 sizes（88rpx+，hover-class 按压反馈） |
 | Button Group | ✅ | `ButtonGroup`（触屏形态：横向 gap，不做桌面连体边框） |
+| List / ListItem | ✅ | `List` / `ListItem`（移动端常用列表：56px 行高、分隔线、右箭头/附加文案、底色按压反馈） |
 | Card | ✅ | `Card/Header/Title/Description/Content/Footer` |
 | Checkbox | ✅ | `Checkbox`（lucide check 图标） |
 | Collapsible | ✅ | `Collapsible/Trigger/Content`（useDisclosure） |
+| Context Menu | ✅ | `ContextMenu`（移动端形态：长按 → 底部浮层菜单，支持危险项/禁用项/分隔线） |
 | Dialog | ✅ | `Dialog`（RootPortal + 淡入缩放 + usePresence 退场 + 滚动锁；footer 纵向堆叠） |
 | Drawer / Sheet | ✅ | 由 `BottomSheet` 承担（`Sheet`/`Drawer` 别名导出；WXS 渲染层拖拽 + 滑入滑出 + 拖拽接续关闭） |
 | Empty | ✅ | `Empty`（图标 + 标题 + 描述 + 操作） |
@@ -77,7 +79,6 @@
 
 | shadcn 组件 | 处理 |
 |---|---|
-| Context Menu | 长按 → ActionSheet / 自定义 Menu（计划） |
 | Dropdown Menu | 底部 ActionSheet / 弹出菜单（计划） |
 | Hover Card | 点按 Popover |
 | Sidebar | 抽屉导航（BottomSheet） |

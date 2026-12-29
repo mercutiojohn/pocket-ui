@@ -15,7 +15,7 @@
     "dev:weapp": "npm run build:weapp -- --watch",
     "build:h5": "node scripts/sync-pkgs.mjs && taro build --type h5",
     "dev:h5": "npm run build:h5 -- --watch",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "node scripts/sync-pkgs.mjs && tsc --noEmit",
     "sync:pkgs": "node scripts/sync-pkgs.mjs"
   },
   "browserslist": [

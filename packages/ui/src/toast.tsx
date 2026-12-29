@@ -26,7 +26,10 @@ export function ToastProvider({ children, limit = 3 }: ToastProviderProps) {
   return (
     <ToastContext.Provider value={value}>
       {children}
-      <View className='pointer-events-none fixed inset-x-0 top-16 z-[100] flex flex-col items-center gap-2 px-4'>
+      <View
+        className='pointer-events-none fixed inset-x-0 z-[100] flex flex-col items-center gap-2 px-4'
+        style='bottom:calc(env(safe-area-inset-bottom) + 24px)'
+      >
         {toasts.map((t) => (
           <View
             key={t.id}

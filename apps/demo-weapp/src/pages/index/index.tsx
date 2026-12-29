@@ -52,7 +52,7 @@ function HomeContent() {
           variant='outline'
           onClick={() => Taro.navigateTo({ url: '/pages/components/index' })}
         >
-          组件展台 →
+          组件列表 →
         </Button>
         <Button
           className='nav-portal'
