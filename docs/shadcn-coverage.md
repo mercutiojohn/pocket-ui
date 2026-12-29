@@ -3,7 +3,7 @@
 > 对照 shadcn/ui Components 目录（2026-12）。路线：**先搬 shadcn → 移动端 / 触屏适配（参考 Vant 触摸实现）→ 自定义组件**。
 > 状态：✅ 已搬并适配（模拟器验证）｜🚧 进行中｜📋 计划搬（已定移动端方案）｜🔀 移动替代映射｜— 桌面专属不搬（写明替代）
 
-## 已覆盖（56 个家族，含 List/ListItem、Context Menu）
+## 已覆盖（63 个家族 + SideSheet 补充；shadcn 目录已全量覆盖）
 
 | shadcn 组件 | 状态 | 我们的实现 / 说明 |
 |---|---|---|
@@ -24,13 +24,21 @@
 | Drawer / Sheet | ✅ | 由 `BottomSheet` 承担（`Sheet`/`Drawer` 别名导出；WXS 渲染层拖拽 + 滑入滑出 + 拖拽接续关闭） |
 | Empty | ✅ | `Empty`（图标 + 标题 + 描述 + 操作） |
 | Input | ✅ | `Input`（受控/非受控统一，h-12） |
+| Attachment | ✅ | `Attachment`（缩略图/文件图标 + 状态/进度 + 移除） |
+| Bubble | ✅ | `Bubble`（variants × align） |
+| Marker | ✅ | `Marker`（对话内联标记/分隔条） |
+| Message | ✅ | `Message`（role 对齐 + 头像/名字时间/footer） |
+| Message Scroller | ✅ | `MessageScroller`（固定高度滚动 + 自动锚底） |
+| Questionnaire | ✅ | `Questionnaire`（多步：单选/多选/文本、必填、可跳过、提交） |
+| Trace | ✅ | `Trace`（AI 思考/工具调用折叠，步骤状态/详情/耗时） |
+| Side Sheet（补充） | ✅ | `SideSheet`（左/右侧抽屉，Sidebar 与 Sheet 侧边形态共用） |
 | Chart | ✅ | `Chart`（轻量 Canvas 2D：柱状/折线） |
 | Code Block | ✅ | `CodeBlock`（等宽 + 行号 + 复制） |
 | Combobox | ✅ | `Combobox`（输入框 + 可搜索下拉） |
 | Command | ✅ | `Command`（搜索 + 分组 + 快捷键） |
 | Data Table | ✅ | `DataTable`（移动端卡片行：搜索 + 排序 + render 单元格） |
 | Hover Card | ✅ | `HoverCard`（移动端 = 点按 Popover） |
-| Sidebar | ✅ | `Sidebar`（移动端抽屉导航 = 触发器 + BottomSheet 菜单） |
+| Sidebar | ✅ | `Sidebar`（触发器 + 左/右侧抽屉 SideSheet，active/badge/icon） |
 | Carousel | ✅ | `Carousel`（Taro Swiper 手势 + 自绘指示点） |
 | Dropdown Menu | ✅ | `DropdownMenu`（点击触发底部菜单，复用 ContextMenu 浮层） |
 | Popover | ✅ | `Popover/PopoverTrigger/PopoverContent`（锚定浮层，自动上下避让） |
@@ -68,13 +76,6 @@
 
 | shadcn 组件 | 批次 | 移动端方案 |
 |---|---|---|
-| Message | Batch5 | 聊天消息容器（头像/头尾/对齐） |
-| Bubble | Batch5 | 聊天气泡（对齐/分组/变体） |
-| Attachment | Batch5 | 聊天附件卡（媒体缩略图 + 文件信息 + 上传状态） |
-| Message Scroller | Batch5 | 聊天滚动容器（锚定/回到底部/加载历史） |
-| Marker | Batch5 | 对话内联状态/分隔标记 |
-| Trace | Batch5 | AI 思考/工具调用折叠（基于 Collapsible） |
-| Questionnaire | Batch5 | 多步问卷（单选/多选/问答/可跳过） |
 
 ## 🔀 移动替代映射
 

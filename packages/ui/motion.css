@@ -110,3 +110,55 @@
 .pocket-toast-exit {
   animation: pocket-toast-out 200ms ease both;
 }
+
+@keyframes pocket-side-in-left {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pocket-side-out-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+@keyframes pocket-side-in-right {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pocket-side-out-right {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.pocket-side-left-enter {
+  animation: pocket-side-in-left 240ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.pocket-side-left-exit {
+  animation: pocket-side-out-left 240ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.pocket-side-right-enter {
+  animation: pocket-side-in-right 240ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.pocket-side-right-exit {
+  animation: pocket-side-out-right 240ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}

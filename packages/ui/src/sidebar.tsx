@@ -4,7 +4,7 @@ import { useControllableState } from '@pocket-ui/core'
 import { Icon } from '@pocket-ui/icons'
 import type { IconName } from '@pocket-ui/icons'
 
-import { BottomSheet } from './bottom-sheet.js'
+import { SideSheet } from './side-sheet.js'
 import { cn } from './cn.js'
 
 export interface SidebarItem {
@@ -20,31 +20,29 @@ export interface SidebarProps {
   defaultValue?: string
   onValueChange?: (value: string) => void
   title?: string
-  /** 自定义触发内容；默认渲染菜单按钮 */
+  /** 抽屉从哪侧展开（默认左；右用于筛选/工具类面板） */
+  side?: 'left' | 'right'
+  /** 自定义触发内容；默认渲染汉堡按钮 */
   trigger?: any
   className?: string
 }
 
-/**
- * Sidebar（移动端形态）：触发器 + BottomSheet 抽屉导航。
- * 使用页面的 usingComponents 需要注册：'pocket-sheet': '<path>/native/pocket-sheet/index'。
- */
-export function Sidebar({ items, value, defaultValue = '', onValueChange, title = '导航', trigger, className }: SidebarProps) {
+/** Sidebar（移动端形态）：触发器 + 左/右侧抽屉（SideSheet）导航 */
+export function Sidebar({ items, value, defaultValue = '', onValueChange, title = '导航', side = 'left', trigger, className }: SidebarProps) {
   const [current, setCurrent] = useControllableState<string>({ value, defaultValue, onChange: onValueChange })
   const [open, setOpen] = useState(false)
   return (
-    <View className={className}>
+    <View className={className} onClick={() => setOpen(true)}>
       <View
         className='flex h-11 w-11 items-center justify-center rounded-md border border-input bg-background'
         hoverClass='pp-btn-outline'
         hoverStartTime={10}
         hoverStayTime={60}
-        onClick={() => setOpen(true)}
       >
         {trigger ?? <Icon name='menu' size={20} className='text-foreground' />}
       </View>
-      <BottomSheet open={open} onOpenChange={setOpen} title={title}>
-        <View className='mt-2 flex flex-col gap-1'>
+      <SideSheet open={open} onOpenChange={setOpen} side={side} title={title}>
+        <View className='flex flex-col gap-1'>
           {items.map((it) => {
             const active = it.value === current
             return (
@@ -70,7 +68,7 @@ export function Sidebar({ items, value, defaultValue = '', onValueChange, title 
             )
           })}
         </View>
-      </BottomSheet>
+      </SideSheet>
     </View>
   )
 }

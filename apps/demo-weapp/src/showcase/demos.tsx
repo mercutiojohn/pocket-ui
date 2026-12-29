@@ -12,8 +12,10 @@ import {
   AlertTitle,
   AspectRatio,
   Avatar,
+  Attachment,
   Badge,
   Blockquote,
+  Bubble,
   BottomSheet,
   Breadcrumb,
   Button,
@@ -51,6 +53,9 @@ import {
   InputOTP,
   Kbd,
   Label,
+  Marker,
+  Message,
+  MessageScroller,
   List,
   ListItem,
   Muted,
@@ -58,6 +63,7 @@ import {
   P,
   Pagination,
   Popover,
+  Questionnaire,
   PopoverContent,
   PopoverTrigger,
   Progress,
@@ -67,6 +73,7 @@ import {
   Segmented,
   Select,
   Separator,
+  SideSheet,
   Sidebar,
   Skeleton,
   Slider,
@@ -88,6 +95,7 @@ import {
   ToggleGroup,
   ToggleGroupItem,
   Tooltip,
+  Trace,
 } from '@pocket-ui/ui'
 
 type DemoComponent = () => any
@@ -458,19 +466,43 @@ function ComboboxDemo() {
 
 function SidebarDemo() {
   const [value, setValue] = useState('home')
+  const [filter, setFilter] = useState('all')
   return (
     <View className='flex flex-col gap-3'>
-      <Sidebar
-        value={value}
-        onValueChange={setValue}
-        items={[
-          { label: '首页', value: 'home', icon: 'house' },
-          { label: '订单', value: 'orders', icon: 'shopping-cart', badge: '3' },
-          { label: '会员', value: 'members', icon: 'user' },
-          { label: '设置', value: 'settings', icon: 'settings' },
-        ]}
-      />
-      <Text className='text-sm text-muted-foreground'>当前导航：{value}</Text>
+      <View className='flex items-center gap-4'>
+        <View className='flex flex-col items-center gap-1'>
+          <Sidebar
+            className='demo-sidebar-left'
+            value={value}
+            onValueChange={setValue}
+            items={[
+              { label: '首页', value: 'home', icon: 'house' },
+              { label: '订单', value: 'orders', icon: 'shopping-cart', badge: '3' },
+              { label: '会员', value: 'members', icon: 'user' },
+              { label: '设置', value: 'settings', icon: 'settings' },
+            ]}
+          />
+          <Text className='text-xs text-muted-foreground'>左侧抽屉</Text>
+        </View>
+        <View className='flex flex-col items-center gap-1'>
+          <Sidebar
+            className='demo-sidebar-right'
+            side='right'
+            title='筛选'
+            value={filter}
+            onValueChange={setFilter}
+            items={[
+              { label: '全部', value: 'all', icon: 'funnel' },
+              { label: '待制作', value: 'making', icon: 'clock' },
+              { label: '待取餐', value: 'ready', icon: 'bell' },
+            ]}
+          />
+          <Text className='text-xs text-muted-foreground'>右侧抽屉</Text>
+        </View>
+      </View>
+      <Text className='text-sm text-muted-foreground'>
+        当前导航：{value} · 当前筛选：{filter}
+      </Text>
     </View>
   )
 }
@@ -556,6 +588,175 @@ function DataTableDemo() {
     { key: 'status' as const, title: '状态' },
   ]
   return <DataTable columns={columns} data={data} searchPlaceholder='搜索商品…' />
+}
+
+function MessageDemo() {
+  return (
+    <View className='flex flex-col gap-4'>
+      <Message role='assistant' name='pocket 助手' time='10:24'>
+        <Bubble>你好，请问想点什么？</Bubble>
+      </Message>
+      <Message role='user' name='我' time='10:25'>
+        <Bubble variant='primary' align='end'>
+          来一杯生椰拿铁
+        </Bubble>
+      </Message>
+    </View>
+  )
+}
+
+function BubbleDemo() {
+  return (
+    <View className='flex flex-col gap-2'>
+      <Bubble>默认气泡（assistant / bg-muted）</Bubble>
+      <Bubble align='end' variant='primary'>
+        主色气泡（user 侧）
+      </Bubble>
+      <Bubble variant='secondary'>secondary 气泡</Bubble>
+      <Bubble variant='outline'>outline 气泡</Bubble>
+      <Bubble variant='destructive'>destructive 气泡</Bubble>
+    </View>
+  )
+}
+
+function AttachmentDemo() {
+  const [items, setItems] = useState([
+    { name: '菜单-2026.pdf', size: '1.2 MB', type: 'file' as const, state: 'done' as const },
+    { name: '门店照片.jpg', size: '860 KB', type: 'image' as const, state: 'uploading' as const, progress: 62 },
+    { name: '宣传片.mp4', size: '18 MB', type: 'video' as const, state: 'error' as const },
+    { name: '待上传报价单.xlsx', size: '240 KB', type: 'file' as const, state: 'idle' as const },
+  ])
+  return (
+    <View className='flex flex-col gap-2'>
+      {items.map((it) => (
+        <Attachment
+          key={it.name}
+          name={it.name}
+          size={it.size}
+          type={it.type}
+          state={it.state}
+          progress={it.progress}
+          onRemove={() => setItems((cur) => cur.filter((x) => x.name !== it.name))}
+        />
+      ))}
+    </View>
+  )
+}
+
+function MessageScrollerDemo() {
+  return (
+    <MessageScroller height={280}>
+      <Marker>今天 10:24</Marker>
+      <Message role='assistant' name='pocket 助手'>
+        <Bubble>有什么可以帮您？</Bubble>
+      </Message>
+      <Message role='user'>
+        <Bubble variant='primary' align='end'>
+          帮我预约明天下午 3 点的美甲
+        </Bubble>
+      </Message>
+      <Message role='assistant' name='pocket 助手'>
+        <Bubble>好的，正在为您查询明天下午的可约时段…</Bubble>
+        <Trace
+          defaultOpen
+          title='工具调用'
+          steps={[
+            { title: '解析意图', status: 'done', duration: '0.2s' },
+            { title: '查询可约时段', status: 'done', duration: '0.8s', detail: 'bench_available_slots({ date: "2026-12-30", period: "pm" })' },
+            { title: '生成回复', status: 'running' },
+          ]}
+        />
+      </Message>
+      <Message role='assistant' name='pocket 助手'>
+        <Bubble>明天 14:00–16:00 都有空位，您想约几点？</Bubble>
+      </Message>
+      <Message role='user'>
+        <Bubble variant='primary' align='end'>
+          15:00 可以
+        </Bubble>
+      </Message>
+    </MessageScroller>
+  )
+}
+
+function MarkerDemo() {
+  return (
+    <View className='flex flex-col gap-2'>
+      <Marker>今天</Marker>
+      <Marker icon='check' variant='muted' dividers={false}>
+        已读
+      </Marker>
+      <Marker icon='sparkles'>AI 已思考 3 步</Marker>
+    </View>
+  )
+}
+
+function TraceDemo() {
+  return (
+    <View className='flex flex-col gap-3'>
+      <Trace
+        defaultOpen
+        steps={[
+          { title: '解析意图', status: 'done', duration: '0.2s' },
+          { title: '调用 search_orders', status: 'done', duration: '0.6s', detail: 'search_orders({ status: "paid", limit: 5 })' },
+          { title: '生成回复', status: 'running' },
+          { title: '结果回传', status: 'pending' },
+        ]}
+      />
+      <Trace
+        title='思考过程'
+        steps={[
+          { title: '检索门店知识库', status: 'done', duration: '0.4s' },
+          { title: '校验营业时间', status: 'error', duration: '0.1s', detail: '接口超时，已降级为本地缓存' },
+        ]}
+      />
+    </View>
+  )
+}
+
+function QuestionnaireDemo() {
+  const [result, setResult] = useState('')
+  return (
+    <View className='flex flex-col gap-3'>
+      <Questionnaire
+        onSubmit={(answers) => setResult(JSON.stringify(answers))}
+        questions={[
+          {
+            id: 'satisfaction',
+            title: '您对本次服务满意吗？',
+            description: '单选，必填',
+            type: 'single',
+            required: true,
+            options: [
+              { label: '非常满意', value: '5' },
+              { label: '满意', value: '4' },
+              { label: '一般', value: '3' },
+              { label: '不满意', value: '1' },
+            ],
+          },
+          {
+            id: 'tags',
+            title: '哪些环节体验较好？',
+            type: 'multiple',
+            skippable: true,
+            options: [
+              { label: '点单', value: 'order' },
+              { label: '等待时间', value: 'wait' },
+              { label: '出品质量', value: 'quality' },
+              { label: '门店环境', value: 'env' },
+            ],
+          },
+          {
+            id: 'comment',
+            title: '还有什么想告诉我们？',
+            type: 'text',
+            skippable: true,
+          },
+        ]}
+      />
+      {result ? <Text className='text-xs text-muted-foreground'>已提交：{result}</Text> : null}
+    </View>
+  )
 }
 
 function SegmentedDemo() {
@@ -1055,18 +1256,47 @@ function ScrollAreaDemo() {
 
 function SheetDemo() {
   const [open, setOpen] = useState(false)
+  const [sideOpen, setSideOpen] = useState(false)
+  const [side, setSide] = useState<'left' | 'right'>('left')
   return (
     <View className='flex flex-col gap-2'>
-      <Muted>Sheet / Drawer 在移动端由 BottomSheet 承担（别名导出）。</Muted>
-      <Button onClick={() => setOpen(true)}>打开 Sheet</Button>
+      <Muted>Sheet 支持底部（BottomSheet，WXS 拖拽）与左/右侧（SideSheet）；Drawer 为 BottomSheet 别名。</Muted>
+      <Button onClick={() => setOpen(true)}>打开底部 Sheet</Button>
+      <View className='flex items-center gap-2'>
+        <Button
+          variant='outline'
+          size='sm'
+          className='demo-side-left'
+          onClick={() => {
+            setSide('left')
+            setSideOpen(true)
+          }}
+        >
+          左侧 Sheet
+        </Button>
+        <Button
+          variant='outline'
+          size='sm'
+          className='demo-side-right'
+          onClick={() => {
+            setSide('right')
+            setSideOpen(true)
+          }}
+        >
+          右侧 Sheet
+        </Button>
+      </View>
       <BottomSheet open={open} onOpenChange={setOpen} title='Sheet（BottomSheet 别名）'>
         <Text className='text-sm text-muted-foreground'>Sheet 内容</Text>
       </BottomSheet>
+      <SideSheet open={sideOpen} onOpenChange={setSideOpen} side={side} title={side === 'left' ? '左侧抽屉' : '右侧抽屉'}>
+        <Text className='text-sm text-muted-foreground'>这是从{side === 'left' ? '左' : '右'}侧滑出的 SideSheet。</Text>
+      </SideSheet>
     </View>
   )
 }
 
-export type DemoCategory = '表单' | '展示' | '弹层' | '折叠与导航' | '反馈与状态' | '容器与排版' | '图标'
+export type DemoCategory = '表单' | '展示' | '弹层' | '折叠与导航' | '反馈与状态' | '容器与排版' | '图标' | 'AI 对话'
 
 export interface DemoEntry {
   title: string
@@ -1097,16 +1327,23 @@ export const DEMOS: Record<string, DemoEntry> = {
   dialog: { title: 'Dialog', description: 'Dialog：RootPortal + 淡入缩放 + 滚动锁，footer 纵向堆叠', category: '弹层', Demo: DialogDemo },
   'alert-dialog': { title: 'Alert Dialog', description: '需要用户响应的打断式弹窗（操作区纵向通栏）', category: '弹层', Demo: AlertDialogDemo },
   'bottom-sheet': { title: 'BottomSheet', description: '底部弹层：RootPortal + 原生 pocket-sheet（WXS 拖拽）+ 进出场动效', category: '弹层', Demo: BottomSheetDemo },
-  sheet: { title: 'Sheet / Drawer', description: 'Sheet / Drawer（移动端由 BottomSheet 承担）', category: '弹层', Demo: SheetDemo },
+  sheet: { title: 'Sheet / Drawer', description: 'Sheet：底部 BottomSheet（WXS 拖拽）+ 左/右侧 SideSheet', category: '弹层', Demo: SheetDemo },
   popover: { title: 'Popover', description: '点触发器 → 锚定浮层（自动上下避让）', category: '弹层', Demo: PopoverDemo },
   tooltip: { title: 'Tooltip', description: '长按显示提示气泡，自动隐藏', category: '弹层', Demo: TooltipDemo },
   command: { title: 'Command', description: '命令面板：搜索过滤 + 分组 + 快捷键提示', category: '弹层', Demo: CommandDemo },
   combobox: { title: 'Combobox', description: '输入框 + 可搜索下拉列表（输入过滤/回填）', category: '表单', Demo: ComboboxDemo },
-  sidebar: { title: 'Sidebar', description: '移动端抽屉导航（触发器 + BottomSheet 菜单）', category: '折叠与导航', Demo: SidebarDemo },
+  sidebar: { title: 'Sidebar', description: '左侧 / 右侧抽屉导航（触发器 + SideSheet）', category: '折叠与导航', Demo: SidebarDemo },
   'hover-card': { title: 'Hover Card', description: '点按触发卡片浮层（移动端替代 hover）', category: '弹层', Demo: HoverCardDemo },
   'code-block': { title: 'Code Block', description: '等宽代码块 + 行号 + 复制按钮', category: '容器与排版', Demo: CodeBlockDemo },
   chart: { title: 'Chart', description: '轻量 Canvas 2D 图表（柱状/折线）', category: '展示', Demo: ChartDemo },
   'data-table': { title: 'Data Table', description: '移动端数据列表：搜索 + 排序 + 卡片行', category: '展示', Demo: DataTableDemo },
+  message: { title: 'Message', description: '对话消息容器（role 对齐/头像/名字时间/footer）', category: 'AI 对话', Demo: MessageDemo },
+  bubble: { title: 'Bubble', description: '对话气泡（variants × align）', category: 'AI 对话', Demo: BubbleDemo },
+  attachment: { title: 'Attachment', description: '附件卡片（缩略图/大小/上传状态进度/移除）', category: 'AI 对话', Demo: AttachmentDemo },
+  'message-scroller': { title: 'Message Scroller', description: '聊天滚动容器（固定高度/自动锚定底部）', category: 'AI 对话', Demo: MessageScrollerDemo },
+  marker: { title: 'Marker', description: '对话内联标记（日期分隔/状态/思考步数）', category: 'AI 对话', Demo: MarkerDemo },
+  trace: { title: 'Trace', description: 'AI 思考/工具调用折叠块（步骤状态/详情/耗时）', category: 'AI 对话', Demo: TraceDemo },
+  questionnaire: { title: 'Questionnaire', description: '多步问卷（单选/多选/文本、必填、可跳过、提交）', category: 'AI 对话', Demo: QuestionnaireDemo },
   'dropdown-menu': { title: 'Dropdown Menu', description: '点击触发器 → 底部菜单（复用 ContextMenu 浮层）', category: '弹层', Demo: DropdownMenuDemo },
   toast: { title: 'Toast', description: 'Toast 队列（并发/替换/自动消失 + 底部上滑动效）', category: '弹层', Demo: ToastDemo },
   badge: { title: 'Badge', description: '徽标：cva 4 variants', category: '展示', Demo: BadgeDemo },
@@ -1135,4 +1372,4 @@ export const DEMOS: Record<string, DemoEntry> = {
   icons: { title: 'Icons（lucide）', description: 'lucide 图标：SVG mask + currentColor', category: '图标', Demo: IconsDemo },
 }
 
-export const DEMO_CATEGORIES: DemoCategory[] = ['表单', '弹层', '展示', '折叠与导航', '反馈与状态', '容器与排版', '图标']
+export const DEMO_CATEGORIES: DemoCategory[] = ['表单', '弹层', '展示', '折叠与导航', '反馈与状态', '容器与排版', '图标', 'AI 对话']
