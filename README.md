@@ -1,0 +1,74 @@
+# pocket-ui（暂定名）
+
+**小程序端的 headless UI primitives，ShadCN 风格，触屏优先。**
+
+Taro 4 + React 18 + TypeScript（Vite 编译器）；样式走 Tailwind 3 + CSS 变量 Design Tokens（完全兼容 shadcn/ui 的 theme token 约定）。
+
+> 当前处于 **MVP POC 阶段**（Phase 0），核心链路已在微信开发者工具模拟器里实测通过。
+
+## 仓库结构
+
+```
+apps/
+  demo-weapp/         Taro 4 + React 18 + TS 微信小程序 Demo（weapp + h5）
+packages/
+  tokens/             tokens.json → tokens.css（shadcn 语义变量）+ tailwind-preset.cjs + TS
+  core/               无头核心 hooks（useControllableState / useDisclosure）
+  adapter-taro/       Taro 适配层（ThemeProvider / useTheme；Portal / GestureDriver 随后）
+  primitives/         无头原语（Disclosure）
+  ui/                 ShadCN 风格样式层（cn / Button / BottomSheet，cva variants）
+examples/
+  wxs-spike/          POC-3 纯原生 WXS 跟手拖拽验证
+  skyline-spike/      POC-5 最小 Skyline 页面
+docs/adr/             ADR 0001 WXS 驱动 / 0002 Portal 挂载 / 0003 Skyline 现状
+```
+
+## 快速开始
+
+```bash
+pnpm install
+pnpm turbo run build        # 构建 packages（tokens 生成、tsc）
+pnpm turbo run typecheck
+
+# H5 实时预览（http://localhost:10086）
+pnpm dev:h5
+
+# 微信小程序产物（dev 时持续重建 dist/）
+pnpm dev:weapp
+
+# 一次性构建
+pnpm build:weapp
+```
+
+- 微信小程序：用微信开发者工具打开 `apps/demo-weapp`（`project.config.json` 已配测试号 appid，`miniprogramRoot: ./dist`）。
+- 改 `*.config.ts`（页面注册 / usingComponents）后**需重启 `dev:weapp`**：Taro vite 的 watch 进程会缓存配置。
+- **monorepo 注意**：每次 dev/build 前 `apps/demo-weapp/scripts/sync-pkgs.mjs` 会把 `packages/*` 的 `dist` 拷成 app `node_modules/@pocket-ui/*` 的真实目录（替代 pnpm 软链），避免 Taro vite 多平台解析把 workspace 包误改写成 `index.h5.js`。改了 packages 源码后需 `pnpm turbo run build` 同步。
+
+## 主题（shadcn 兼容）
+
+- `packages/tokens/tokens.json` 定义两套主题：**`frost` = 浅色默认**、**`graphite` = 深色**；全量 shadcn 语义 token（background/foreground/card/popover/primary/secondary/muted/accent/destructive(+foreground)/border/input/ring、chart-1..5、sidebar-*、--radius(-sm/md/lg/xl)）；另按 shadcn 惯例输出 `.dark` 变量别名 = 深色色板。
+- `packages/tokens/scripts/generate.mjs` 生成 `tokens.css`（HSL 通道值，`hsl(var(--token))`）、`tailwind-preset.cjs`（与 shadcn 相同的映射）与 TS 常量。
+- `ThemeProvider`（`@pocket-ui/adapter-taro`）在子树根节点挂 `.theme-<name>`（默认 `frost` 浅色）；`useTheme()` 读写主题。
+- 原生组件 wxss 里消费语义色必须写 `hsl(var(--token))`（token 存的是 HSL 通道值，不能直接当颜色用）。
+- 按压反馈：weapp 用 `hover-class='pocket-pressed'`（`packages/ui/pressed.css`），H5 用 Tailwind `active:` 类。
+- 对比度门禁：`node packages/tokens/scripts/check-contrast.mjs`（WCAG AA 4.5:1，当前两套主题全部通过）。
+- 触控目标：Button 尺寸 sm/md/lg = 88/96/112rpx（h-11/12/14，≥ 88rpx 基线）。
+
+## 已验证（POC 结论）
+
+| POC | 结论 | 证据 / ADR |
+|---|---|---|
+| POC-1 monorepo 骨架 | pnpm + Turborepo + Taro 4.3.3 Vite；install/typecheck/weapp build 通过 | — |
+| POC-2 Tailwind + tokens | weapp 产物含 cva 动态类名与 `hsl(var(--x))`；H5 与模拟器实测主题切换 | MERC-417 |
+| POC-3 WXS 手势 | 渲染层 WXS 改 transform 跟手，单手势跨层通信 2 次；Taro 侧用原生自定义组件 + usingComponents + slot 透传 React 子节点 | ADR-0001 |
+| POC-4 弹层挂载 | RootPortal 可逃逸 overflow/transform 裁剪；PageContainer 可作原生半屏壳 | ADR-0002 |
+| POC-5 Skyline | 配置门槛高、自动化工具不兼容、与 WXS 基线冲突 → Phase 1 不投入 | ADR-0003 |
+| POC-6 tokens/ThemeProvider | 全量 shadcn token、双主题、ThemeProvider/useTheme 模拟器实测切换；对比度/触控目标门禁 | MERC-421 |
+| POC-7 BottomSheet | RootPortal + overlay + 原生 pocket-sheet（WXS 拖拽 + slot 内容）；打开/点遮罩关闭实测；WXS 拖拽逻辑在 raw spike 实测 | MERC-422 |
+
+## 待验证 / 已知限制
+
+- 原生组件内拖拽在模拟器无法用自动化 selector 触达（shadow 边界）：需在开发者工具窗口手动拖一下或真机验证。
+- BottomSheet 的 snap points、滚动锁（useScrollLock）、离开动画（usePresence）、返回键拦截尚未实现。
+- 真机帧率（中端安卓 ≥ 50fps）与真机层级/安全区表现待抽检。
+- 文档站（apps/docs）与 CLI（init/add/theme）尚未开始。

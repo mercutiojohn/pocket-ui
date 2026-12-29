@@ -1,0 +1,4 @@
+<view style="padding: 40rpx; background: #0b0b0c; color: #f5f5f7;">
+  <text style="font-size: 40rpx;">Skyline 渲染正常</text>
+  <view style="margin-top: 24rpx; height: 120rpx; background: #0a84ff; border-radius: 16rpx;"></view>
+</view>

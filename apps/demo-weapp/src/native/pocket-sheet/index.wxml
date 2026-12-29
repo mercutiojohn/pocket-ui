@@ -1,0 +1,80 @@
+<wxs module="drag">
+var startY = 0
+var lastY = 0
+var startT = 0
+var dragging = 0
+
+function touchstart(e, ownerInstance) {
+  var touch = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0])
+  if (!touch) return false
+  startY = touch.clientY
+  lastY = startY
+  startT = e.timeStamp || 0
+  dragging = 1
+  var panel = ownerInstance.selectComponent('.pocket-sheet')
+  if (panel) panel.setStyle({ transition: 'none' })
+  return false
+}
+
+function touchmove(e, ownerInstance) {
+  if (!dragging) return false
+  var touch = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0])
+  if (!touch) return false
+  var dy = touch.clientY - startY
+  if (dy < 0) dy = 0
+  var panel = ownerInstance.selectComponent('.pocket-sheet')
+  if (panel) panel.setStyle({ transform: 'translate3d(0,' + dy + 'px,0)' })
+  lastY = touch.clientY
+  return false
+}
+
+function touchend(e, ownerInstance) {
+  if (!dragging) return false
+  dragging = 0
+  var touch = e.changedTouches && e.changedTouches[0]
+  var dy = (touch ? touch.clientY : lastY) - startY
+  if (dy < 0) dy = 0
+  var endT = e.timeStamp || startT
+  var dt = endT - startT
+  if (dt <= 0) dt = 1
+  var velocity = dy / dt
+  // 位移超阈值，或短距离快速下滑（fling）
+  var close = dy > 120 || (dy > 40 && velocity > 0.8)
+  var panel = ownerInstance.selectComponent('.pocket-sheet')
+  if (close) {
+    // 接续当前拖拽位移继续滑出：从 dy 直接过渡到 100%，不要先回弹到 0 再播退场动画
+    if (panel) panel.setStyle({
+      transition: 'transform 240ms cubic-bezier(0.32,0.72,0,1)',
+      transform: 'translate3d(0,100%,0)'
+    })
+  } else {
+    if (panel) panel.setStyle({
+      transition: 'transform 240ms cubic-bezier(0.32,0.72,0,1)',
+      transform: 'translate3d(0,0,0)'
+    })
+  }
+  ownerInstance.callMethod('onSettle', { dy: dy, close: close })
+  return false
+}
+
+module.exports = {
+  touchstart: touchstart,
+  touchmove: touchmove,
+  touchend: touchend
+}
+</wxs>
+
+<view class="pocket-sheet">
+  <view
+    class="pocket-sheet__handle"
+    catchtouchstart="{{drag.touchstart}}"
+    catchtouchmove="{{drag.touchmove}}"
+    catchtouchend="{{drag.touchend}}"
+    catchtouchcancel="{{drag.touchend}}"
+  >
+    <view class="pocket-sheet__bar"></view>
+  </view>
+  <view class="pocket-sheet__content">
+    <slot />
+  </view>
+</view>

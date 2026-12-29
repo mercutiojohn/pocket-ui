@@ -1,0 +1,12 @@
+.wrap { padding: 24rpx; }
+.hint { color: #8e8e93; font-size: 24rpx; margin-bottom: 16rpx; }
+.log { font-size: 28rpx; margin-top: 24rpx; line-height: 1.6; }
+.drag-area { height: 500rpx; }
+.inner {
+  padding: 24rpx;
+  border-radius: 16rpx;
+  background: #1c1c1e;
+  border: 1rpx solid #2c2c2e;
+  will-change: transform;
+}
+.bar { width: 72rpx; height: 8rpx; border-radius: 999rpx; background: #48484a; margin: 0 auto 16rpx; }

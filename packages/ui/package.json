@@ -1,0 +1,44 @@
+{
+  "name": "@pocket-ui/ui",
+  "version": "0.0.0",
+  "type": "module",
+  "description": "pocket-ui 样式层：cva variants + cn，对齐 shadcn 语义色类名",
+  "files": [
+    "dist",
+    "src",
+    "pressed.css",
+    "motion.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./pressed.css": "./pressed.css",
+    "./motion.css": "./motion.css"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^2.6.0",
+    "@pocket-ui/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "@tarojs/components": ">=4",
+    "react": ">=18",
+    "@tarojs/taro": ">=4"
+  },
+  "devDependencies": {
+    "@tarojs/components": "4.3.3",
+    "@types/react": "^18.0.0",
+    "react": "^18.0.0",
+    "@tarojs/taro": "4.3.3"
+  }
+}

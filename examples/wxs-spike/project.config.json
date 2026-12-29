@@ -1,0 +1,13 @@
+{
+  "appid": "wx867afbaf2799d6d5",
+  "projectname": "pocket-ui-wxs-spike",
+  "compileType": "miniprogram",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": false
+  },
+  "libVersion": "3.0.0"
+}

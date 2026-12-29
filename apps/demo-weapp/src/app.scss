@@ -1,0 +1,6 @@
+
+/* POC-4 portal spike：制造裁剪上下文（overflow:hidden + transform） */
+.clip-box {
+  height: 120rpx;
+  transform: translateZ(0);
+}

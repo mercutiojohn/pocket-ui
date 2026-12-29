@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "demo-h5",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "demo-weapp", "dev:h5"],
+      "port": 10086
+    }
+  ]
+}

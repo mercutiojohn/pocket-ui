@@ -1,0 +1,29 @@
+.pocket-sheet {
+  width: 100%;
+  border-radius: 28rpx 28rpx 0 0;
+  background-color: hsl(var(--card, 240 5% 8%));
+  color: hsl(var(--card-foreground, 240 11% 96%));
+  border-top: 1rpx solid hsl(var(--border, 240 5% 16%));
+  box-sizing: border-box;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.pocket-sheet__handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+}
+
+.pocket-sheet__bar {
+  width: 96rpx;
+  height: 12rpx;
+  border-radius: 999rpx;
+  background-color: hsl(var(--muted-foreground, 240 2% 57%));
+  opacity: 0.55;
+}
+
+.pocket-sheet__content {
+  padding-bottom: env(safe-area-inset-bottom);
+}

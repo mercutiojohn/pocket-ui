@@ -1,0 +1,5 @@
+/* 按压反馈（小程序 hover-class 用；H5 可同时生效于 active: 类） */
+.pocket-pressed {
+  opacity: 0.85;
+  transform: scale(0.97);
+}

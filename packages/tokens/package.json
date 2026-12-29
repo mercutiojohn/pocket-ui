@@ -1,0 +1,29 @@
+{
+  "name": "@pocket-ui/tokens",
+  "version": "0.0.0",
+  "type": "module",
+  "description": "pocket-ui design tokens：shadcn 兼容的主题令牌（tokens.json → tokens.css / tailwind-preset.cjs / TS）",
+  "files": [
+    "dist",
+    "src",
+    "tokens.css",
+    "tailwind-preset.cjs"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./tokens.css": "./tokens.css",
+    "./tailwind-preset": "./tailwind-preset.cjs"
+  },
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "build": "node scripts/generate.mjs && tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "check:contrast": "node scripts/check-contrast.mjs"
+  }
+}

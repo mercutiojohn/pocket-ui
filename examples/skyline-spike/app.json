@@ -1,0 +1,16 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "renderer": "skyline",
+  "componentFramework": "glass-easel",
+  "rendererOptions": {
+    "skyline": {
+      "defaultDisplayBlock": true
+    }
+  },
+  "window": {
+    "navigationBarTitleText": "Skyline Spike"
+  },
+  "lazyCodeLoading": "requiredComponents"
+}

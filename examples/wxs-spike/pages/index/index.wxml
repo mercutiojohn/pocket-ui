@@ -1,0 +1,55 @@
+<wxs module="drag">
+var startY = 0
+var lastY = 0
+var dragging = 0
+
+function touchstart(e, ownerInstance) {
+  var touch = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0])
+  if (!touch) return false
+  startY = touch.clientY
+  lastY = startY
+  dragging = 1
+  ownerInstance.callMethod('onDragStart', { y: startY })
+  return false
+}
+
+function touchmove(e, ownerInstance) {
+  if (!dragging) return false
+  var touch = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0])
+  if (!touch) return false
+  var dy = touch.clientY - startY
+  var inner = ownerInstance.selectComponent('.inner')
+  if (inner) inner.setStyle({ transform: 'translate3d(0,' + dy + 'px,0)' })
+  lastY = touch.clientY
+  return false
+}
+
+function touchend(e, ownerInstance) {
+  if (!dragging) return false
+  dragging = 0
+  var touch = e.changedTouches && e.changedTouches[0]
+  var dy = (touch ? touch.clientY : lastY) - startY
+  var inner = ownerInstance.selectComponent('.inner')
+  if (inner) inner.setStyle({ transform: 'translate3d(0,0,0)' })
+  ownerInstance.callMethod('onSettle', { dy: dy })
+  return false
+}
+
+module.exports = {
+  touchstart: touchstart,
+  touchmove: touchmove,
+  touchend: touchend
+}
+</wxs>
+
+<view class="wrap">
+  <view class="hint">渲染层 WXS 拖拽：按住灰色卡片上下拖动</view>
+  <view class="drag-area">
+    <view class="inner" catchtouchstart="{{drag.touchstart}}" catchtouchmove="{{drag.touchmove}}" catchtouchend="{{drag.touchend}}" catchtouchcancel="{{drag.touchend}}">
+      <view class="bar"></view>
+      <view>pocket-ui WXS drag spike</view>
+    </view>
+  </view>
+  <view class="log">log: {{log}}</view>
+  <view class="log">logicCalls: {{logicCalls}}</view>
+</view>

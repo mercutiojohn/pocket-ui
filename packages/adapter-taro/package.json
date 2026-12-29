@@ -1,0 +1,38 @@
+{
+  "name": "@pocket-ui/adapter-taro",
+  "version": "0.0.0",
+  "type": "module",
+  "description": "pocket-ui Taro 平台适配层：ThemeProvider / Portal / GestureDriver",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@pocket-ui/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "@tarojs/components": ">=4",
+    "react": ">=18",
+    "@tarojs/taro": ">=4"
+  },
+  "devDependencies": {
+    "@tarojs/components": "4.3.3",
+    "@types/node": "^18.0.0",
+    "@types/react": "^18.0.0",
+    "react": "^18.0.0",
+    "@tarojs/taro": "4.3.3"
+  }
+}

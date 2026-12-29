@@ -1,0 +1,25 @@
+{
+  "name": "pocket-ui",
+  "private": true,
+  "version": "0.0.0",
+  "description": "小程序端的 headless UI primitives，ShadCN 风格，触屏优先",
+  "packageManager": "pnpm@9.12.3",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "dev:weapp": "pnpm --filter demo-weapp dev:weapp",
+    "build:weapp": "pnpm --filter demo-weapp build:weapp",
+    "dev:h5": "pnpm --filter demo-weapp dev:h5",
+    "build:h5": "pnpm --filter demo-weapp build:h5",
+    "changeset": "changeset",
+    "version-packages": "changeset version"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.2.0",
+    "turbo": "^2.11.17",
+    "typescript": "^5.6.3"
+  }
+}
