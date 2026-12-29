@@ -881,16 +881,36 @@ function AlertDialogDemo() {
 
 function BottomSheetDemo() {
   const [open, setOpen] = useState(false)
+  const [snapOpen, setSnapOpen] = useState(false)
+  const [snap, setSnap] = useState(1)
   return (
-    <View>
+    <View className='flex flex-col gap-2'>
       <Button className='demo-bottom-sheet-open' onClick={() => setOpen(true)}>
         打开 BottomSheet
       </Button>
+      <Button variant='outline' className='demo-bottom-sheet-snap' onClick={() => setSnapOpen(true)}>
+        打开带 snap points 的 BottomSheet
+      </Button>
+      <Text className='text-sm text-muted-foreground'>上次吸附点 index：{snap}</Text>
       <BottomSheet open={open} onOpenChange={setOpen} title='底部弹层（WXS 拖拽）'>
         <Text className='mt-1 block text-sm text-muted-foreground'>下拉把手关闭，或点遮罩关闭</Text>
         <Button className='mt-3' size='sm' variant='outline' onClick={() => setOpen(false)}>
           关闭
         </Button>
+      </BottomSheet>
+      <BottomSheet
+        open={snapOpen}
+        onOpenChange={setSnapOpen}
+        title='BottomSheet snapPoints=[0.5, 1]'
+        snapPoints={[0.5, 1]}
+        onSnapChange={setSnap}
+      >
+        <Text className='mt-1 block text-sm text-muted-foreground'>向上拖到顶（1）或半高（0.5）吸附，继续下拉关闭。</Text>
+        {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+          <Text key={i} className='mt-2 block text-sm text-card-foreground'>
+            内容行 {i}
+          </Text>
+        ))}
       </BottomSheet>
     </View>
   )

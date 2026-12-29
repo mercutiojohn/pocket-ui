@@ -85,6 +85,6 @@ pnpm build:weapp
 ## 待验证 / 已知限制
 
 - 原生组件内拖拽在模拟器无法用自动化 selector 触达（shadow 边界）：需在开发者工具窗口手动拖一下或真机验证。
-- BottomSheet 的 snap points、滚动锁（useScrollLock）、离开动画（usePresence）、返回键拦截尚未实现。
+- BottomSheet 已支持 snapPoints/onSnapChange、进出场动效、滚动锁、拖拽接续关闭、页面隐藏自动收起；weapp 返回键无法拦截（系统限制，可用 PageContainer native 变体）。
 - 真机帧率（中端安卓 ≥ 50fps）与真机层级/安全区表现待抽检。
 - 文档站（apps/docs）与 CLI（init/add/theme）尚未开始。

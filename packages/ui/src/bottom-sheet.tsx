@@ -1,5 +1,5 @@
 import { RootPortal, Text, View } from '@tarojs/components'
-import Taro from '@tarojs/taro'
+import Taro, { useDidHide } from '@tarojs/taro'
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useOverlay } from '@pocket-ui/primitives'
@@ -13,6 +13,10 @@ export interface BottomSheetProps {
   open: boolean
   onOpenChange: (open: boolean) => void
   title?: string
+  /** 吸附点（0~1 的可见高度比例，升序），如 [0.5, 1]；不传 = 仅全开/关闭 */
+  snapPoints?: number[]
+  /** 吸附点切换回调（index 对应升序后的 snapPoints） */
+  onSnapChange?: (index: number) => void
   className?: string
   children?: ReactNode
 }
@@ -27,9 +31,23 @@ interface SheetSettlePayload {
  * 使用页面的 usingComponents 需要注册：'pocket-sheet': '<path>/native/pocket-sheet/index'。
  * overlay 逻辑（presence 退场 + 滚动锁 + Esc/遮罩关闭）来自 primitives/useOverlay。
  */
-export function BottomSheet({ open, onOpenChange, title, className, children }: BottomSheetProps) {
+export function BottomSheet({
+  open,
+  onOpenChange,
+  title,
+  snapPoints,
+  onSnapChange,
+  className,
+  children,
+}: BottomSheetProps) {
   const { mounted, exiting, catchMove, close } = useOverlay({ open, onOpenChange, motionMs: MOTION_MS })
   const [dragClosing, setDragClosing] = useState(false)
+  const snapKey = snapPoints && snapPoints.length ? snapPoints.join(',') : ''
+
+  // 页面隐藏（跳走/切后台）时自动收起，避免回来时弹层残留
+  useDidHide(() => {
+    if (open) onOpenChange(false)
+  })
 
   useEffect(() => {
     if (open) setDragClosing(false)
@@ -40,6 +58,10 @@ export function BottomSheet({ open, onOpenChange, title, className, children }: 
     const app = Taro.getApp() as any
     if (!app) return
     app.globalData = app.globalData || {}
+    // 吸附点配置：原生组件 attached 时从 globalData 读取（React→原生组件 props 传递不稳）
+    app.globalData.__pocketSheetConfig = snapKey
+      ? { snapPoints: snapKey.split(',').map((v) => Number(v)) }
+      : null
     // MVP 桥接：原生组件逻辑层无法直接把事件 bind 回 Taro React，先用 globalData 回调
     app.globalData.__pocketSheetSettle = (payload: SheetSettlePayload) => {
       if (payload && payload.close) {
@@ -48,12 +70,16 @@ export function BottomSheet({ open, onOpenChange, title, className, children }: 
         onOpenChange(false)
       }
     }
+    app.globalData.__pocketSheetSnap = (payload: { index?: number }) => {
+      if (payload && typeof payload.index === 'number') onSnapChange?.(payload.index)
+    }
     return () => {
-      if (app.globalData && app.globalData.__pocketSheetSettle) {
+      if (app.globalData) {
         delete app.globalData.__pocketSheetSettle
+        delete app.globalData.__pocketSheetSnap
       }
     }
-  }, [open, onOpenChange])
+  }, [open, onOpenChange, snapKey, onSnapChange])
 
   if (!mounted) return null
 

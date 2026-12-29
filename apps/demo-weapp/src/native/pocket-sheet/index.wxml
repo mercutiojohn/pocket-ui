@@ -3,6 +3,7 @@ var startY = 0
 var lastY = 0
 var startT = 0
 var dragging = 0
+var settledY = 0
 
 function touchstart(e, ownerInstance) {
   var touch = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0])
@@ -20,7 +21,7 @@ function touchmove(e, ownerInstance) {
   if (!dragging) return false
   var touch = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0])
   if (!touch) return false
-  var dy = touch.clientY - startY
+  var dy = settledY + (touch.clientY - startY)
   if (dy < 0) dy = 0
   var panel = ownerInstance.selectComponent('.pocket-sheet')
   if (panel) panel.setStyle({ transform: 'translate3d(0,' + dy + 'px,0)' })
@@ -28,30 +29,123 @@ function touchmove(e, ownerInstance) {
   return false
 }
 
+function parseSnapOffsets(snapStr, height) {
+  var offs = []
+  if (!snapStr || !height) return offs
+  var parts = snapStr.split(',')
+  for (var i = 0; i < parts.length; i++) {
+    var v = parseInt(parts[i], 10)
+    if (!isNaN(v) && v > 0 && v <= 100) {
+      offs.push(Math.round((height * (100 - v)) / 100))
+    }
+  }
+  // 冒泡排序（升序：越靠上 offset 越小）
+  for (var a = 0; a < offs.length; a++) {
+    for (var b = a + 1; b < offs.length; b++) {
+      if (offs[b] < offs[a]) {
+        var t = offs[a]
+        offs[a] = offs[b]
+        offs[b] = t
+      }
+    }
+  }
+  return offs
+}
+
+function indexOf(arr, val) {
+  for (var i = 0; i < arr.length; i++) {
+    if (arr[i] === val) return i
+  }
+  return -1
+}
+
 function touchend(e, ownerInstance) {
   if (!dragging) return false
   dragging = 0
   var touch = e.changedTouches && e.changedTouches[0]
-  var dy = (touch ? touch.clientY : lastY) - startY
+  var dy = settledY + ((touch ? touch.clientY : lastY) - startY)
   if (dy < 0) dy = 0
   var endT = e.timeStamp || startT
   var dt = endT - startT
   if (dt <= 0) dt = 1
-  var velocity = dy / dt
-  // 位移超阈值，或短距离快速下滑（fling）
-  var close = dy > 120 || (dy > 40 && velocity > 0.8)
+  var velocity = (dy - settledY) / dt
+
   var panel = ownerInstance.selectComponent('.pocket-sheet')
+  if (!panel) {
+    ownerInstance.callMethod('onSettle', { dy: dy, close: dy > 120 })
+    return false
+  }
+
+  var snapStr = ''
+  var height = 0
+  if (panel.getDataset) {
+    var ds = panel.getDataset()
+    snapStr = (ds && ds.snapStr) || ''
+    height = (ds && ds.sheetHeight) || 0
+  }
+  var offs = parseSnapOffsets(snapStr, height)
+
+  if (offs.length > 0) {
+    // 有 snap points：候选 = 各吸附位 + 关闭位（height）
+    var target = height
+    var targetIndex = -1
+    var i
+    if (velocity < -0.5) {
+      // 快速上滑：去最近的上方位
+      for (i = offs.length - 1; i >= 0; i--) {
+        if (offs[i] < dy - 1) {
+          target = offs[i]
+          targetIndex = i
+          break
+        }
+      }
+      if (targetIndex < 0) {
+        target = offs[0]
+        targetIndex = 0
+      }
+    } else if (velocity > 0.5) {
+      // 快速下滑：去最近的下方位，没有则关闭
+      for (i = 0; i < offs.length; i++) {
+        if (offs[i] > dy + 1) {
+          target = offs[i]
+          targetIndex = i
+          break
+        }
+      }
+    } else {
+      // 就近吸附（含关闭位）
+      var best = height
+      var bestDist = height - dy
+      if (bestDist < 0) bestDist = -bestDist
+      for (i = 0; i < offs.length; i++) {
+        var d = offs[i] - dy
+        if (d < 0) d = -d
+        if (d < bestDist) {
+          best = offs[i]
+          bestDist = d
+          targetIndex = i
+        }
+      }
+      target = best
+    }
+    if (targetIndex < 0 || target >= height) {
+      panel.setStyle({ transition: 'transform 240ms cubic-bezier(0.32,0.72,0,1)', transform: 'translate3d(0,' + height + 'px,0)' })
+      ownerInstance.callMethod('onSettle', { dy: dy, close: true })
+    } else {
+      settledY = target
+      panel.setStyle({ transition: 'transform 240ms cubic-bezier(0.32,0.72,0,1)', transform: 'translate3d(0,' + target + 'px,0)' })
+      ownerInstance.callMethod('onSnap', { index: targetIndex })
+    }
+    return false
+  }
+
+  // 无 snap points：向下拖过阈值/快速下滑则关闭，否则回弹
+  var close = dy > 120 || (dy > 40 && velocity > 0.8)
   if (close) {
-    // 接续当前拖拽位移继续滑出：从 dy 直接过渡到 100%，不要先回弹到 0 再播退场动画
-    if (panel) panel.setStyle({
-      transition: 'transform 240ms cubic-bezier(0.32,0.72,0,1)',
-      transform: 'translate3d(0,100%,0)'
-    })
+    panel.setStyle({ transition: 'transform 240ms cubic-bezier(0.32,0.72,0,1)', transform: 'translate3d(0,100%,0)' })
   } else {
-    if (panel) panel.setStyle({
-      transition: 'transform 240ms cubic-bezier(0.32,0.72,0,1)',
-      transform: 'translate3d(0,0,0)'
-    })
+    settledY = 0
+    panel.setStyle({ transition: 'transform 240ms cubic-bezier(0.32,0.72,0,1)', transform: 'translate3d(0,0,0)' })
   }
   ownerInstance.callMethod('onSettle', { dy: dy, close: close })
   return false
@@ -64,7 +158,7 @@ module.exports = {
 }
 </wxs>
 
-<view class="pocket-sheet">
+<view class="pocket-sheet" data-snap-str="{{snapStr}}" data-sheet-height="{{sheetHeight}}">
   <view
     class="pocket-sheet__handle"
     catchtouchstart="{{drag.touchstart}}"
