@@ -1,6 +1,7 @@
-import { Canvas, View } from '@tarojs/components'
+import { Canvas, Text, View } from '@tarojs/components'
 import Taro from '@tarojs/taro'
-import { useEffect, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
+import { tokens } from '@pocket-ui/tokens'
 
 import { cn } from './cn.js'
 
@@ -9,21 +10,110 @@ export interface ChartDatum {
   value: number
 }
 
+/** 兼容旧用法：{ label, value } 单系列数据 */
+export type ChartRow = Record<string, string | number>
+
+export interface ChartConfigEntry {
+  label: string
+  color: string
+}
+
+/** shadcn ChartConfig 语义：系列/类目 key → { label, color } 映射 */
+export type ChartConfig = Record<string, ChartConfigEntry>
+
+export type ChartType = 'bar' | 'line' | 'area' | 'pie' | 'radar'
+
 export interface ChartProps {
-  type?: 'bar' | 'line'
-  data: ChartDatum[]
+  type?: ChartType
+  data: ChartRow[]
+  /** 类目字段，默认 'label'（兼容 {label,value}） */
+  labelKey?: string
+  /** 数值系列字段（不传 = 数据里除 labelKey 外的数值字段，按列顺序） */
+  series?: string[]
+  /** 系列/类目 → 标签与颜色映射（不传用内部 chart-1..5 调色板） */
+  config?: ChartConfig
+  /** bar 堆叠 */
+  stacked?: boolean
   height?: number
-  /** 主色（Canvas 2D 画布内无法直接读 CSS 变量，默认取 Frost primary） */
+  /** 单系列快捷色（兼容旧用法） */
   color?: string
+  showLegend?: boolean
+  showGrid?: boolean
   className?: string
 }
 
+/** 默认调色板 = tokens 里的 chart-1..5（Frost 浅色主题） */
+export const CHART_COLORS: string[] = ['chart-1', 'chart-2', 'chart-3', 'chart-4', 'chart-5'].map(
+  (k) => (tokens.themes.frost as unknown as Record<string, string>)[k] ?? '#2563eb'
+)
+
+const GRID = '#e4e4e7'
+const AXIS = '#71717a'
+const TEXT = '#71717a'
+
+function toRgba(hex: string, alpha: number): string {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim())
+  if (!m) return hex
+  const h = m[1]!
+  const r = parseInt(h.slice(0, 2), 16)
+  const g = parseInt(h.slice(2, 4), 16)
+  const b = parseInt(h.slice(4, 6), 16)
+  return `rgba(${r},${g},${b},${alpha})`
+}
+
 /**
- * Chart（轻量 Canvas 2D）：柱状 / 折线，网格 + 刻度 + 标签。
- * 小程序没有 Recharts；这里手绘最常用的两类图，够用于门店看板。
+ * Chart（轻量 Canvas 2D）：bar / line / area / pie / radar。
+ * - config 对齐 shadcn ChartConfig（key → {label, color}），未配置走 tokens chart-1..5 调色板
+ * - 兼容旧数据 {label, value}[] 单系列用法；多系列为行数据 { label, a: 1, b: 2 }
+ * - 小程序无 Recharts（DOM/SVG），这里手绘常用图形；legend 用原生 View 渲染
  */
-export function Chart({ type = 'bar', data, height = 180, color = '#2563eb', className }: ChartProps) {
+export function Chart({
+  type = 'bar',
+  data,
+  labelKey = 'label',
+  series,
+  config,
+  stacked = false,
+  height = 180,
+  color,
+  showLegend,
+  showGrid = true,
+  className,
+}: ChartProps) {
   const idRef = useRef(`p-chart-${Math.random().toString(36).slice(2, 8)}`)
+
+  const model = useMemo(() => {
+    const labels = data.map((r) => String(r[labelKey] ?? ''))
+    let seriesKeys = series
+    if (!seriesKeys) {
+      const keys = new Set<string>()
+      for (const row of data) {
+        for (const k of Object.keys(row)) {
+          if (k !== labelKey && typeof row[k] === 'number') keys.add(k)
+        }
+      }
+      seriesKeys = Array.from(keys)
+    }
+    const resolved = seriesKeys.map((key, i) => ({
+      key,
+      label: config?.[key]?.label ?? key,
+      color: config?.[key]?.color ?? (seriesKeys!.length === 1 && color ? color : CHART_COLORS[i % CHART_COLORS.length]!),
+    }))
+    const values = (sKey: string) => data.map((r) => Number(r[sKey] ?? 0))
+    return { labels, resolved, values }
+  }, [data, labelKey, series, config, color])
+
+  const legendItems = useMemo(() => {
+    if (type === 'pie') {
+      return model.labels.map((l, i) => ({
+        label: config?.[l]?.label ?? l,
+        color: config?.[l]?.color ?? CHART_COLORS[i % CHART_COLORS.length]!,
+      }))
+    }
+    return model.resolved.map((s) => ({ label: s.label, color: s.color }))
+  }, [type, model, config])
+
+  const withLegend = showLegend ?? (type === 'pie' ? true : model.resolved.length > 1)
 
   useEffect(() => {
     let cancelled = false
@@ -44,79 +134,200 @@ export function Chart({ type = 'bar', data, height = 180, color = '#2563eb', cla
           canvas.height = h * dpr
           ctx.scale(dpr, dpr)
           ctx.clearRect(0, 0, width, h)
-          if (!data.length) return
-
-          const pad = { l: 30, r: 12, t: 12, b: 24 }
-          const cw = width - pad.l - pad.r
-          const ch = h - pad.t - pad.b
-          const max = Math.max(...data.map((d) => d.value), 1)
-
-          // 网格 + y 轴刻度
-          ctx.strokeStyle = '#e4e4e7'
-          ctx.lineWidth = 1
-          ctx.fillStyle = '#71717a'
+          const { labels, resolved, values } = model
+          if (!labels.length) return
           ctx.font = '10px sans-serif'
-          for (let i = 0; i <= 3; i++) {
-            const y = pad.t + (ch * i) / 3
+
+          if (type === 'pie') {
+            const s = resolved[0]
+            if (!s) return
+            const vals = values(s.key)
+            const total = vals.reduce((a, b) => a + b, 0) || 1
+            const cx = width / 2
+            const cy = h / 2
+            const r = Math.max(10, Math.min(width, h) / 2 - 6)
+            let start = -Math.PI / 2
+            vals.forEach((v, i) => {
+              const angle = (v / total) * Math.PI * 2
+              const sliceColor = config?.[labels[i]!]?.color ?? CHART_COLORS[i % CHART_COLORS.length]!
+              ctx.beginPath()
+              ctx.moveTo(cx, cy)
+              ctx.arc(cx, cy, r, start, start + angle)
+              ctx.closePath()
+              ctx.fillStyle = sliceColor
+              ctx.fill()
+              start += angle
+            })
+            // donut 中心
             ctx.beginPath()
-            ctx.moveTo(pad.l, y)
-            ctx.lineTo(width - pad.r, y)
-            ctx.stroke()
-            ctx.fillText(String(Math.round(max * (1 - i / 3))), 2, y + 3)
+            ctx.arc(cx, cy, r * 0.55, 0, Math.PI * 2)
+            ctx.fillStyle = '#ffffff'
+            ctx.fill()
+            return
           }
 
-          const n = data.length
+          if (type === 'radar') {
+            const axes = labels.length
+            const maxVal = Math.max(...resolved.flatMap((s) => values(s.key)), 1)
+            const cx = width / 2
+            const cy = h / 2
+            const r = Math.max(12, Math.min(width, h) / 2 - 22)
+            const pt = (i: number, ratio: number): [number, number] => {
+              const a = -Math.PI / 2 + (i * Math.PI * 2) / axes
+              return [cx + Math.cos(a) * r * ratio, cy + Math.sin(a) * r * ratio]
+            }
+            // 网格环 + 轴线
+            ctx.strokeStyle = GRID
+            ctx.lineWidth = 1
+            for (let ring = 1; ring <= 4; ring++) {
+              ctx.beginPath()
+              for (let i = 0; i < axes; i++) {
+                const [x, y] = pt(i, ring / 4)
+                if (i === 0) ctx.moveTo(x, y)
+                else ctx.lineTo(x, y)
+              }
+              ctx.closePath()
+              ctx.stroke()
+            }
+            for (let i = 0; i < axes; i++) {
+              const [x, y] = pt(i, 1)
+              ctx.beginPath()
+              ctx.moveTo(cx, cy)
+              ctx.lineTo(x, y)
+              ctx.stroke()
+            }
+            ctx.fillStyle = TEXT
+            for (let i = 0; i < axes; i++) {
+              const [x, y] = pt(i, 1.15)
+              const label = labels[i] ?? ''
+              ctx.fillText(label, x - label.length * 5, y + 3)
+            }
+            resolved.forEach((s) => {
+              const vals = values(s.key)
+              ctx.beginPath()
+              vals.forEach((v, i) => {
+                const [x, y] = pt(i, v / maxVal)
+                if (i === 0) ctx.moveTo(x, y)
+                else ctx.lineTo(x, y)
+              })
+              ctx.closePath()
+              ctx.fillStyle = toRgba(s.color, 0.16)
+              ctx.fill()
+              ctx.strokeStyle = s.color
+              ctx.lineWidth = 2
+              ctx.stroke()
+            })
+            return
+          }
+
+          // 直角坐标：bar / line / area
+          const pad = { l: 32, r: 10, t: 10, b: 24 }
+          const cw = width - pad.l - pad.r
+          const ch = h - pad.t - pad.b
+          const n = labels.length
+          let yMax = 1
+          if (stacked && type === 'bar') {
+            for (let i = 0; i < n; i++) {
+              yMax = Math.max(yMax, resolved.reduce((sum, s) => sum + Number(values(s.key)[i] ?? 0), 0))
+            }
+          } else {
+            for (const s of resolved) for (const v of values(s.key)) yMax = Math.max(yMax, v)
+          }
+
+          if (showGrid) {
+            ctx.strokeStyle = GRID
+            ctx.lineWidth = 1
+            ctx.fillStyle = AXIS
+            for (let i = 0; i <= 3; i++) {
+              const y = pad.t + (ch * i) / 3
+              ctx.beginPath()
+              ctx.moveTo(pad.l, y)
+              ctx.lineTo(width - pad.r, y)
+              ctx.stroke()
+              ctx.fillText(String(Math.round(yMax * (1 - i / 3))), 2, y + 3)
+            }
+          }
+
           const step = cw / n
           const labelEvery = n <= 8 ? 1 : Math.ceil(n / 6)
+          const xAt = (i: number) => pad.l + step * i + step / 2
+          labels.forEach((l, i) => {
+            if (i % labelEvery === 0) {
+              ctx.fillStyle = AXIS
+              ctx.fillText(l, xAt(i) - String(l).length * 3, h - 8)
+            }
+          })
 
           if (type === 'bar') {
-            const barW = Math.min(24, step * 0.55)
-            data.forEach((d, i) => {
-              const bh = (d.value / max) * ch
-              const x = pad.l + step * i + (step - barW) / 2
-              const y = pad.t + ch - bh
-              ctx.fillStyle = color
-              ctx.fillRect(x, y, barW, bh)
-              if (i % labelEvery === 0) {
-                ctx.fillStyle = '#71717a'
-                ctx.fillText(d.label, x - 2, h - 8)
-              }
-            })
-          } else {
-            ctx.strokeStyle = color
-            ctx.lineWidth = 2
+            const groupW = step * 0.7
+            const barW = stacked ? groupW : groupW / Math.max(resolved.length, 1)
+            for (let i = 0; i < n; i++) {
+              let acc = 0
+              resolved.forEach((s, j) => {
+                const v = Number(values(s.key)[i] ?? 0)
+                const bh = (v / yMax) * ch
+                const x = stacked ? pad.l + step * i + (step - groupW) / 2 : pad.l + step * i + (step - groupW) / 2 + j * barW
+                const y = stacked ? pad.t + ch - ((acc + v) / yMax) * ch : pad.t + ch - bh
+                ctx.fillStyle = s.color
+                ctx.fillRect(x, y, barW, bh)
+                acc += v
+              })
+            }
+            return
+          }
+
+          // line / area
+          resolved.forEach((s) => {
+            const vals = values(s.key)
+            const pts = vals.map((v, i) => [xAt(i), pad.t + ch - (v / yMax) * ch] as [number, number])
+            if (type === 'area') {
+              ctx.beginPath()
+              ctx.moveTo(pts[0]![0], pad.t + ch)
+              pts.forEach(([x, y]) => ctx.lineTo(x, y))
+              ctx.lineTo(pts[pts.length - 1]![0], pad.t + ch)
+              ctx.closePath()
+              ctx.fillStyle = toRgba(s.color, 0.16)
+              ctx.fill()
+            }
             ctx.beginPath()
-            data.forEach((d, i) => {
-              const x = pad.l + step * i + step / 2
-              const y = pad.t + ch - (d.value / max) * ch
+            pts.forEach(([x, y], i) => {
               if (i === 0) ctx.moveTo(x, y)
               else ctx.lineTo(x, y)
             })
+            ctx.strokeStyle = s.color
+            ctx.lineWidth = 2
             ctx.stroke()
-            data.forEach((d, i) => {
-              const x = pad.l + step * i + step / 2
-              const y = pad.t + ch - (d.value / max) * ch
-              ctx.fillStyle = color
+            ctx.fillStyle = s.color
+            pts.forEach(([x, y]) => {
               ctx.beginPath()
               ctx.arc(x, y, 2.5, 0, Math.PI * 2)
               ctx.fill()
-              if (i % labelEvery === 0) {
-                ctx.fillStyle = '#71717a'
-                ctx.fillText(d.label, x - 6, h - 8)
-              }
             })
-          }
+          })
         })
     }, 60)
     return () => {
       cancelled = true
       clearTimeout(timer)
     }
-  }, [type, data, color])
+  }, [type, model, stacked, showGrid, config, height])
 
   return (
     <View className={cn('w-full', className)}>
       <Canvas type='2d' id={idRef.current} canvasId={idRef.current} className='w-full' style={`height:${height}px`} />
+      {withLegend ? (
+        <View className='mt-2 flex flex-wrap items-center gap-x-3 gap-y-1'>
+          {legendItems.map((it, i) => (
+            <View key={`${it.label}-${i}`} className='flex items-center gap-1'>
+              <View
+                className='rounded-full'
+                style={`width:8px;height:8px;background-color:${it.color}`}
+              />
+              <Text className='text-xs text-muted-foreground'>{it.label}</Text>
+            </View>
+          ))}
+        </View>
+      ) : null}
     </View>
   )
 }

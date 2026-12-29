@@ -32,7 +32,7 @@
 | Questionnaire | ✅ | `Questionnaire`（多步：单选/多选/文本、必填、可跳过、提交） |
 | Trace | ✅ | `Trace`（AI 思考/工具调用折叠，步骤状态/详情/耗时） |
 | Side Sheet（补充） | ✅ | `SideSheet`（左/右侧抽屉，Sidebar 与 Sheet 侧边形态共用） |
-| Chart | ✅ | `Chart`（轻量 Canvas 2D：柱状/折线） |
+| Chart | ✅ | `Chart`（轻量 Canvas 2D：bar/line/area/pie/radar + shadcn 风格 `config` 颜色映射 + 多系列/堆叠/图例） |
 | Code Block | ✅ | `CodeBlock`（等宽 + 行号 + 复制） |
 | Combobox | ✅ | `Combobox`（输入框 + 可搜索下拉） |
 | Command | ✅ | `Command`（搜索 + 分组 + 快捷键） |

@@ -570,7 +570,7 @@ function CodeBlockDemo() {
 }
 
 function ChartDemo() {
-  const [bar] = useState([
+  const [week] = useState([
     { label: '周一', value: 32 },
     { label: '周二', value: 45 },
     { label: '周三', value: 38 },
@@ -579,23 +579,85 @@ function ChartDemo() {
     { label: '周六', value: 78 },
     { label: '周日', value: 66 },
   ])
-  const [line] = useState([
-    { label: '1月', value: 12 },
-    { label: '2月', value: 18 },
-    { label: '3月', value: 15 },
-    { label: '4月', value: 24 },
-    { label: '5月', value: 31 },
-    { label: '6月', value: 28 },
+  const [sales] = useState([
+    { label: '1月', 线上: 120, 门店: 86 },
+    { label: '2月', 线上: 148, 门店: 92 },
+    { label: '3月', 线上: 131, 门店: 104 },
+    { label: '4月', 线上: 176, 门店: 98 },
+    { label: '5月', 线上: 205, 门店: 112 },
   ])
+  const [traffic] = useState([
+    { label: '1月', 访问: 12, 下单: 4 },
+    { label: '2月', 访问: 18, 下单: 6 },
+    { label: '3月', 访问: 15, 下单: 5 },
+    { label: '4月', 访问: 24, 下单: 9 },
+    { label: '5月', 访问: 31, 下单: 12 },
+  ])
+  const [category] = useState([
+    { label: '咖啡', value: 52 },
+    { label: '茶饮', value: 24 },
+    { label: '烘焙', value: 15 },
+    { label: '其他', value: 9 },
+  ])
+  const [radar] = useState([
+    { label: '速度', 当前: 86, 上期: 64 },
+    { label: '稳定', 当前: 72, 上期: 80 },
+    { label: '省电', 当前: 90, 上期: 75 },
+    { label: '颜值', 当前: 68, 上期: 58 },
+    { label: '价格', 当前: 55, 上期: 70 },
+  ])
+  const salesConfig = {
+    线上: { label: '线上', color: '#2563eb' },
+    门店: { label: '门店', color: '#16a34a' },
+  }
+  const trafficConfig = {
+    访问: { label: '访问量', color: '#9333ea' },
+    下单: { label: '下单量', color: '#d97706' },
+  }
+  const categoryConfig = {
+    咖啡: { label: '咖啡', color: '#2563eb' },
+    茶饮: { label: '茶饮', color: '#16a34a' },
+    烘焙: { label: '烘焙', color: '#d97706' },
+    其他: { label: '其他', color: '#a1a1aa' },
+  }
+  const radarConfig = {
+    当前: { label: '本季', color: '#2563eb' },
+    上期: { label: '上季', color: '#9333ea' },
+  }
   return (
     <View className='flex flex-col gap-6'>
       <View>
-        <Text className='mb-2 block text-sm font-medium text-foreground'>周销量（柱状）</Text>
-        <Chart type='bar' data={bar} />
+        <Text className='mb-2 block text-sm font-medium text-foreground'>周销量（单系列柱状，兼容旧用法）</Text>
+        <Chart type='bar' data={week} />
       </View>
       <View>
-        <Text className='mb-2 block text-sm font-medium text-foreground'>月访问（折线）</Text>
-        <Chart type='line' data={line} color='#16a34a' />
+        <Text className='mb-2 block text-sm font-medium text-foreground'>多渠道销量（分组柱状 + config 映射）</Text>
+        <Chart type='bar' data={sales} config={salesConfig} />
+      </View>
+      <View>
+        <Text className='mb-2 block text-sm font-medium text-foreground'>多渠道销量（堆叠柱状）</Text>
+        <Chart type='bar' stacked data={sales} config={salesConfig} />
+      </View>
+      <View>
+        <Text className='mb-2 block text-sm font-medium text-foreground'>访问 / 下单（面积图 + config 映射）</Text>
+        <Chart type='area' data={traffic} config={trafficConfig} />
+      </View>
+      <View>
+        <Text className='mb-2 block text-sm font-medium text-foreground'>访问 / 下单（多系列折线）</Text>
+        <Chart type='line' data={traffic} config={trafficConfig} />
+      </View>
+      <View>
+        <Text className='mb-2 block text-sm font-medium text-foreground'>品类占比（饼图 + 按类目色映射）</Text>
+        <Chart
+          type='pie'
+          height={200}
+          data={category}
+          config={categoryConfig}
+        />
+      </View>
+      <View>
+        <Text className='mb-2 block text-sm font-medium text-foreground'>能力对比（雷达图 + config 映射）</Text>
+        <Chart type='radar' height={220} data={radar} config={radarConfig} />
       </View>
     </View>
   )
@@ -1527,7 +1589,7 @@ export const DEMOS: Record<string, DemoEntry> = {
   sidebar: { title: 'Sidebar', description: '左侧 / 右侧抽屉导航（触发器 + SideSheet）', category: '折叠与导航', Demo: SidebarDemo },
   'hover-card': { title: 'Hover Card', description: '点按触发卡片浮层（移动端替代 hover）', category: '弹层', Demo: HoverCardDemo },
   'code-block': { title: 'Code Block', description: '等宽代码块 + 行号 + 复制按钮', category: '容器与排版', Demo: CodeBlockDemo },
-  chart: { title: 'Chart', description: '轻量 Canvas 2D 图表（柱状/折线）', category: '展示', Demo: ChartDemo },
+  chart: { title: 'Chart', description: '轻量 Canvas 2D 图表：柱状/折线/面积/饼/雷达 + config 颜色映射', category: '展示', Demo: ChartDemo },
   'data-table': { title: 'Data Table', description: '移动端数据列表：搜索 + 排序 + 卡片行', category: '展示', Demo: DataTableDemo },
   message: { title: 'Message', description: '对话消息容器（role 对齐/头像/名字时间/footer）', category: 'AI 对话', Demo: MessageDemo },
   bubble: { title: 'Bubble', description: '对话气泡（variants × align）', category: 'AI 对话', Demo: BubbleDemo },

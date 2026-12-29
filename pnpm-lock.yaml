@@ -248,6 +248,9 @@ importers:
       '@pocket-ui/primitives':
         specifier: workspace:*
         version: link:../primitives
+      '@pocket-ui/tokens':
+        specifier: workspace:*
+        version: link:../tokens
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1

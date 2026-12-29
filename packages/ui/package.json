@@ -27,22 +27,23 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@pocket-ui/core": "workspace:*",
+    "@pocket-ui/icons": "workspace:*",
+    "@pocket-ui/primitives": "workspace:*",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "tailwind-merge": "^2.6.0",
-    "@pocket-ui/core": "workspace:*",
-    "@pocket-ui/icons": "workspace:*",
-    "@pocket-ui/primitives": "workspace:*"
+    "@pocket-ui/tokens": "workspace:*"
   },
   "peerDependencies": {
     "@tarojs/components": ">=4",
-    "react": ">=18",
-    "@tarojs/taro": ">=4"
+    "@tarojs/taro": ">=4",
+    "react": ">=18"
   },
   "devDependencies": {
     "@tarojs/components": "4.3.3",
+    "@tarojs/taro": "4.3.3",
     "@types/react": "^18.0.0",
-    "react": "^18.0.0",
-    "@tarojs/taro": "4.3.3"
+    "react": "^18.0.0"
   }
 }
