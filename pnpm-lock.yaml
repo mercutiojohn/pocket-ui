@@ -175,6 +175,24 @@ importers:
         specifier: ^18.3.1
         version: 18.3.1(react@18.3.1)
     devDependencies:
+      '@pocket-ui/adapter-taro':
+        specifier: workspace:*
+        version: link:../../packages/adapter-taro
+      '@pocket-ui/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@pocket-ui/icons':
+        specifier: workspace:*
+        version: link:../../packages/icons
+      '@pocket-ui/primitives':
+        specifier: workspace:*
+        version: link:../../packages/primitives
+      '@pocket-ui/tokens':
+        specifier: workspace:*
+        version: link:../../packages/tokens
+      '@pocket-ui/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       '@types/node':
         specifier: ^18.0.0
         version: 18.19.130

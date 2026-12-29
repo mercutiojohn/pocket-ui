@@ -19,6 +19,12 @@
     "@types/node": "^18.0.0",
     "@types/react": "^18.0.0",
     "@types/react-dom": "^18.0.0",
-    "typescript": "^5.6.3"
+    "typescript": "^5.6.3",
+    "@pocket-ui/core": "workspace:*",
+    "@pocket-ui/primitives": "workspace:*",
+    "@pocket-ui/adapter-taro": "workspace:*",
+    "@pocket-ui/icons": "workspace:*",
+    "@pocket-ui/tokens": "workspace:*",
+    "@pocket-ui/ui": "workspace:*"
   }
 }
