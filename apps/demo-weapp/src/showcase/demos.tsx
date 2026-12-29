@@ -20,6 +20,10 @@ import {
   Carousel,
   ButtonGroup,
   Calendar,
+  Chart,
+  CodeBlock,
+  Combobox,
+  Command,
   DatePicker,
   type DateRange,
   Card,
@@ -33,10 +37,12 @@ import {
   ContextMenu,
   CollapsibleContent,
   CollapsibleTrigger,
+  DataTable,
   Dialog,
   DropdownMenu,
   Empty,
   H3,
+  HoverCard,
   InlineCode,
   Field,
   Input,
@@ -61,6 +67,7 @@ import {
   Segmented,
   Select,
   Separator,
+  Sidebar,
   Skeleton,
   Slider,
   Spinner,
@@ -411,6 +418,144 @@ function CarouselDemo() {
       <Text className='text-center text-sm text-muted-foreground'>当前：{idx + 1} / 3</Text>
     </View>
   )
+}
+
+function CommandDemo() {
+  const [last, setLast] = useState('-')
+  return (
+    <View className='flex flex-col gap-3'>
+      <Command
+        onSelect={(v) => setLast(v)}
+        items={[
+          { value: 'new-order', label: '新建订单', icon: 'plus', group: '推荐', shortcut: '⌘N' },
+          { value: 'search-goods', label: '搜索商品', icon: 'search', group: '推荐', shortcut: '/' },
+          { value: 'theme', label: '切换主题', icon: 'sun', group: '设置', keywords: 'theme dark light' },
+          { value: 'settings', label: '打开设置', icon: 'settings', group: '设置', shortcut: '⌘,' },
+          { value: 'locked', label: '不可用命令', icon: 'lock', group: '设置', disabled: true },
+        ]}
+      />
+      <Text className='text-sm text-muted-foreground'>上次执行：{last}</Text>
+    </View>
+  )
+}
+
+function ComboboxDemo() {
+  const [value, setValue] = useState('latte')
+  const options = [
+    { label: '美式', value: 'americano', description: '¥18' },
+    { label: '拿铁', value: 'latte', description: '¥24' },
+    { label: '生椰拿铁', value: 'coconut-latte', description: '¥28' },
+    { label: '摩卡', value: 'mocha', description: '¥26' },
+    { label: '冷萃', value: 'cold-brew', description: '¥22', disabled: true },
+  ]
+  return (
+    <View className='flex flex-col gap-3'>
+      <Combobox options={options} value={value} onValueChange={setValue} placeholder='搜索饮品…' />
+      <Text className='text-sm text-muted-foreground'>当前：{value}</Text>
+    </View>
+  )
+}
+
+function SidebarDemo() {
+  const [value, setValue] = useState('home')
+  return (
+    <View className='flex flex-col gap-3'>
+      <Sidebar
+        value={value}
+        onValueChange={setValue}
+        items={[
+          { label: '首页', value: 'home', icon: 'house' },
+          { label: '订单', value: 'orders', icon: 'shopping-cart', badge: '3' },
+          { label: '会员', value: 'members', icon: 'user' },
+          { label: '设置', value: 'settings', icon: 'settings' },
+        ]}
+      />
+      <Text className='text-sm text-muted-foreground'>当前导航：{value}</Text>
+    </View>
+  )
+}
+
+function HoverCardDemo() {
+  return (
+    <HoverCard
+      className='inline-flex'
+      content={
+        <View className='flex items-center gap-3'>
+          <Avatar fallback='张' />
+          <View className='flex flex-col'>
+            <Text className='text-sm font-medium text-popover-foreground'>张小丘</Text>
+            <Text className='text-xs text-muted-foreground'>pocket-ui 作者 · 咖啡店店主</Text>
+          </View>
+        </View>
+      }
+    >
+      <Text className='text-sm font-medium text-primary'>点我查看用户卡片</Text>
+    </HoverCard>
+  )
+}
+
+function CodeBlockDemo() {
+  return (
+    <CodeBlock
+      title='安装组件'
+      language='bash'
+      showLineNumbers
+      code={`pnpm add @pocket-ui/ui
+
+// 在页面 usingComponents 注册
+<pocket-sheet>
+  <Button>确定</Button>
+</pocket-sheet>`}
+    />
+  )
+}
+
+function ChartDemo() {
+  const [bar] = useState([
+    { label: '周一', value: 32 },
+    { label: '周二', value: 45 },
+    { label: '周三', value: 38 },
+    { label: '周四', value: 52 },
+    { label: '周五', value: 61 },
+    { label: '周六', value: 78 },
+    { label: '周日', value: 66 },
+  ])
+  const [line] = useState([
+    { label: '1月', value: 12 },
+    { label: '2月', value: 18 },
+    { label: '3月', value: 15 },
+    { label: '4月', value: 24 },
+    { label: '5月', value: 31 },
+    { label: '6月', value: 28 },
+  ])
+  return (
+    <View className='flex flex-col gap-6'>
+      <View>
+        <Text className='mb-2 block text-sm font-medium text-foreground'>周销量（柱状）</Text>
+        <Chart type='bar' data={bar} />
+      </View>
+      <View>
+        <Text className='mb-2 block text-sm font-medium text-foreground'>月访问（折线）</Text>
+        <Chart type='line' data={line} color='#16a34a' />
+      </View>
+    </View>
+  )
+}
+
+function DataTableDemo() {
+  const data = [
+    { name: '美式', price: 18, stock: 120, status: '在售' },
+    { name: '拿铁', price: 24, stock: 6, status: '紧张' },
+    { name: '生椰拿铁', price: 28, stock: 0, status: '售罄' },
+    { name: '摩卡', price: 26, stock: 40, status: '在售' },
+  ]
+  const columns = [
+    { key: 'name' as const, title: '商品', primary: true },
+    { key: 'price' as const, title: '价格', sortable: true, render: (row: any) => <Text className='text-xs text-card-foreground'>¥{row.price}</Text> },
+    { key: 'stock' as const, title: '库存', sortable: true },
+    { key: 'status' as const, title: '状态' },
+  ]
+  return <DataTable columns={columns} data={data} searchPlaceholder='搜索商品…' />
 }
 
 function SegmentedDemo() {
@@ -955,6 +1100,13 @@ export const DEMOS: Record<string, DemoEntry> = {
   sheet: { title: 'Sheet / Drawer', description: 'Sheet / Drawer（移动端由 BottomSheet 承担）', category: '弹层', Demo: SheetDemo },
   popover: { title: 'Popover', description: '点触发器 → 锚定浮层（自动上下避让）', category: '弹层', Demo: PopoverDemo },
   tooltip: { title: 'Tooltip', description: '长按显示提示气泡，自动隐藏', category: '弹层', Demo: TooltipDemo },
+  command: { title: 'Command', description: '命令面板：搜索过滤 + 分组 + 快捷键提示', category: '弹层', Demo: CommandDemo },
+  combobox: { title: 'Combobox', description: '输入框 + 可搜索下拉列表（输入过滤/回填）', category: '表单', Demo: ComboboxDemo },
+  sidebar: { title: 'Sidebar', description: '移动端抽屉导航（触发器 + BottomSheet 菜单）', category: '折叠与导航', Demo: SidebarDemo },
+  'hover-card': { title: 'Hover Card', description: '点按触发卡片浮层（移动端替代 hover）', category: '弹层', Demo: HoverCardDemo },
+  'code-block': { title: 'Code Block', description: '等宽代码块 + 行号 + 复制按钮', category: '容器与排版', Demo: CodeBlockDemo },
+  chart: { title: 'Chart', description: '轻量 Canvas 2D 图表（柱状/折线）', category: '展示', Demo: ChartDemo },
+  'data-table': { title: 'Data Table', description: '移动端数据列表：搜索 + 排序 + 卡片行', category: '展示', Demo: DataTableDemo },
   'dropdown-menu': { title: 'Dropdown Menu', description: '点击触发器 → 底部菜单（复用 ContextMenu 浮层）', category: '弹层', Demo: DropdownMenuDemo },
   toast: { title: 'Toast', description: 'Toast 队列（并发/替换/自动消失 + 底部上滑动效）', category: '弹层', Demo: ToastDemo },
   badge: { title: 'Badge', description: '徽标：cva 4 variants', category: '展示', Demo: BadgeDemo },

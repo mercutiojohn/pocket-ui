@@ -3,7 +3,7 @@
 > 对照 shadcn/ui Components 目录（2026-12）。路线：**先搬 shadcn → 移动端 / 触屏适配（参考 Vant 触摸实现）→ 自定义组件**。
 > 状态：✅ 已搬并适配（模拟器验证）｜🚧 进行中｜📋 计划搬（已定移动端方案）｜🔀 移动替代映射｜— 桌面专属不搬（写明替代）
 
-## 已覆盖（49 个家族，含 List/ListItem、Context Menu）
+## 已覆盖（56 个家族，含 List/ListItem、Context Menu）
 
 | shadcn 组件 | 状态 | 我们的实现 / 说明 |
 |---|---|---|
@@ -24,6 +24,13 @@
 | Drawer / Sheet | ✅ | 由 `BottomSheet` 承担（`Sheet`/`Drawer` 别名导出；WXS 渲染层拖拽 + 滑入滑出 + 拖拽接续关闭） |
 | Empty | ✅ | `Empty`（图标 + 标题 + 描述 + 操作） |
 | Input | ✅ | `Input`（受控/非受控统一，h-12） |
+| Chart | ✅ | `Chart`（轻量 Canvas 2D：柱状/折线） |
+| Code Block | ✅ | `CodeBlock`（等宽 + 行号 + 复制） |
+| Combobox | ✅ | `Combobox`（输入框 + 可搜索下拉） |
+| Command | ✅ | `Command`（搜索 + 分组 + 快捷键） |
+| Data Table | ✅ | `DataTable`（移动端卡片行：搜索 + 排序 + render 单元格） |
+| Hover Card | ✅ | `HoverCard`（移动端 = 点按 Popover） |
+| Sidebar | ✅ | `Sidebar`（移动端抽屉导航 = 触发器 + BottomSheet 菜单） |
 | Carousel | ✅ | `Carousel`（Taro Swiper 手势 + 自绘指示点） |
 | Dropdown Menu | ✅ | `DropdownMenu`（点击触发底部菜单，复用 ContextMenu 浮层） |
 | Popover | ✅ | `Popover/PopoverTrigger/PopoverContent`（锚定浮层，自动上下避让） |
@@ -61,13 +68,6 @@
 
 | shadcn 组件 | 批次 | 移动端方案 |
 |---|---|---|
-| Command | Batch4 | 全屏搜索命令面板（移动端形态） |
-| Combobox | Batch4 | Input + 列表弹层（搜索/过滤） |
-| Sidebar | Batch4 | 移动端抽屉导航（BottomSheet 菜单 / Drawer） |
-| Hover Card | Batch4 | 移动端 = 点按 Popover |
-| Code Block | Batch4 | 等宽 Text + 复制按钮（语法高亮后置） |
-| Chart | Batch4 | 小程序无 Recharts：Canvas 2D 轻量图表 |
-| Data Table | Batch4 | 不搬 TanStack 桌面表：移动端列表/卡片 + 排序筛选 |
 | Message | Batch5 | 聊天消息容器（头像/头尾/对齐） |
 | Bubble | Batch5 | 聊天气泡（对齐/分组/变体） |
 | Attachment | Batch5 | 聊天附件卡（媒体缩略图 + 文件信息 + 上传状态） |
