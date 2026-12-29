@@ -1,6 +1,7 @@
 import { RootPortal, Text, View } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import { useOverlay } from '@pocket-ui/primitives'
+import { useThemeClassName } from '@pocket-ui/adapter-taro'
 import { Icon } from '@pocket-ui/icons'
 
 import { cn } from './cn.js'
@@ -24,6 +25,7 @@ export interface SideSheetProps {
  */
 export function SideSheet({ open, onOpenChange, side = 'left', title, className, children }: SideSheetProps) {
   const { mounted, exiting, catchMove, close } = useOverlay({ open, onOpenChange, motionMs: MOTION_MS })
+  const themeCls = useThemeClassName()
   if (!mounted) return null
 
   const left = side === 'left'
@@ -36,7 +38,7 @@ export function SideSheet({ open, onOpenChange, side = 'left', title, className,
       : 'pocket-side-right-enter'
 
   const content = (
-    <View className='fixed inset-0 z-50'>
+    <View className={cn(themeCls, 'fixed inset-0 z-50')}>
       <View
         className={cn('absolute inset-0 bg-black/40', exiting ? 'pocket-overlay-exit' : 'pocket-overlay-enter')}
         catchMove={catchMove}

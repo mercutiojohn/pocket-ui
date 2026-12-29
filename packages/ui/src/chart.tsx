@@ -2,6 +2,7 @@ import { Canvas, Text, View } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import { useEffect, useMemo, useRef } from 'react'
 import { tokens } from '@pocket-ui/tokens'
+import { useThemeState } from '@pocket-ui/adapter-taro'
 
 import { cn } from './cn.js'
 
@@ -42,14 +43,21 @@ export interface ChartProps {
   className?: string
 }
 
-/** 默认调色板 = tokens 里的 chart-1..5（Frost 浅色主题） */
-export const CHART_COLORS: string[] = ['chart-1', 'chart-2', 'chart-3', 'chart-4', 'chart-5'].map(
-  (k) => (tokens.themes.frost as unknown as Record<string, string>)[k] ?? '#2563eb'
-)
+const paletteOf = (palette: Record<string, string>): string[] =>
+  ['chart-1', 'chart-2', 'chart-3', 'chart-4', 'chart-5'].map((k) => palette[k] ?? '#2563eb')
 
-const GRID = '#e4e4e7'
-const AXIS = '#71717a'
-const TEXT = '#71717a'
+/** 默认调色板 = tokens 里的 chart-1..5（Frost 浅色 / 深色两套） */
+export const CHART_COLORS: string[] = paletteOf(tokens.themes.frost.light as unknown as Record<string, string>)
+export const CHART_COLORS_DARK: string[] = paletteOf(tokens.themes.frost.dark as unknown as Record<string, string>)
+
+interface ChartPalette {
+  colors: string[]
+  grid: string
+  axis: string
+  background: string
+}
+const PALETTE_LIGHT: ChartPalette = { colors: CHART_COLORS, grid: '#e4e4e7', axis: '#71717a', background: '#ffffff' }
+const PALETTE_DARK: ChartPalette = { colors: CHART_COLORS_DARK, grid: '#1e293b', axis: '#94a3b8', background: '#0b1220' }
 
 function toRgba(hex: string, alpha: number): string {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim())
@@ -81,6 +89,9 @@ export function Chart({
   className,
 }: ChartProps) {
   const idRef = useRef(`p-chart-${Math.random().toString(36).slice(2, 8)}`)
+  const { resolvedMode } = useThemeState()
+  const pal = resolvedMode === 'dark' ? PALETTE_DARK : PALETTE_LIGHT
+  const palette = pal.colors
 
   const model = useMemo(() => {
     const labels = data.map((r) => String(r[labelKey] ?? ''))
@@ -97,21 +108,21 @@ export function Chart({
     const resolved = seriesKeys.map((key, i) => ({
       key,
       label: config?.[key]?.label ?? key,
-      color: config?.[key]?.color ?? (seriesKeys!.length === 1 && color ? color : CHART_COLORS[i % CHART_COLORS.length]!),
+      color: config?.[key]?.color ?? (seriesKeys!.length === 1 && color ? color : palette[i % palette.length]!),
     }))
     const values = (sKey: string) => data.map((r) => Number(r[sKey] ?? 0))
     return { labels, resolved, values }
-  }, [data, labelKey, series, config, color])
+  }, [data, labelKey, series, config, color, palette])
 
   const legendItems = useMemo(() => {
     if (type === 'pie') {
       return model.labels.map((l, i) => ({
         label: config?.[l]?.label ?? l,
-        color: config?.[l]?.color ?? CHART_COLORS[i % CHART_COLORS.length]!,
+        color: config?.[l]?.color ?? palette[i % palette.length]!,
       }))
     }
     return model.resolved.map((s) => ({ label: s.label, color: s.color }))
-  }, [type, model, config])
+  }, [type, model, config, palette])
 
   const withLegend = showLegend ?? (type === 'pie' ? true : model.resolved.length > 1)
 
@@ -149,7 +160,7 @@ export function Chart({
             let start = -Math.PI / 2
             vals.forEach((v, i) => {
               const angle = (v / total) * Math.PI * 2
-              const sliceColor = config?.[labels[i]!]?.color ?? CHART_COLORS[i % CHART_COLORS.length]!
+              const sliceColor = config?.[labels[i]!]?.color ?? palette[i % palette.length]!
               ctx.beginPath()
               ctx.moveTo(cx, cy)
               ctx.arc(cx, cy, r, start, start + angle)
@@ -161,7 +172,7 @@ export function Chart({
             // donut 中心
             ctx.beginPath()
             ctx.arc(cx, cy, r * 0.55, 0, Math.PI * 2)
-            ctx.fillStyle = '#ffffff'
+            ctx.fillStyle = pal.background
             ctx.fill()
             return
           }
@@ -177,7 +188,7 @@ export function Chart({
               return [cx + Math.cos(a) * r * ratio, cy + Math.sin(a) * r * ratio]
             }
             // 网格环 + 轴线
-            ctx.strokeStyle = GRID
+            ctx.strokeStyle = pal.grid
             ctx.lineWidth = 1
             for (let ring = 1; ring <= 4; ring++) {
               ctx.beginPath()
@@ -196,7 +207,7 @@ export function Chart({
               ctx.lineTo(x, y)
               ctx.stroke()
             }
-            ctx.fillStyle = TEXT
+            ctx.fillStyle = pal.axis
             for (let i = 0; i < axes; i++) {
               const [x, y] = pt(i, 1.15)
               const label = labels[i] ?? ''
@@ -235,9 +246,9 @@ export function Chart({
           }
 
           if (showGrid) {
-            ctx.strokeStyle = GRID
+            ctx.strokeStyle = pal.grid
             ctx.lineWidth = 1
-            ctx.fillStyle = AXIS
+            ctx.fillStyle = pal.axis
             for (let i = 0; i <= 3; i++) {
               const y = pad.t + (ch * i) / 3
               ctx.beginPath()
@@ -253,7 +264,7 @@ export function Chart({
           const xAt = (i: number) => pad.l + step * i + step / 2
           labels.forEach((l, i) => {
             if (i % labelEvery === 0) {
-              ctx.fillStyle = AXIS
+              ctx.fillStyle = pal.axis
               ctx.fillText(l, xAt(i) - String(l).length * 3, h - 8)
             }
           })
@@ -310,7 +321,7 @@ export function Chart({
       cancelled = true
       clearTimeout(timer)
     }
-  }, [type, model, stacked, showGrid, config, height])
+  }, [type, model, stacked, showGrid, config, height, pal, palette])
 
   return (
     <View className={cn('w-full', className)}>

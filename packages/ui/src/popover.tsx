@@ -3,6 +3,7 @@ import Taro from '@tarojs/taro'
 import { createContext, useContext, useMemo, useRef, useState } from 'react'
 import { useControllableState } from '@pocket-ui/core'
 import { useOverlay } from '@pocket-ui/primitives'
+import { useThemeClassName } from '@pocket-ui/adapter-taro'
 
 import { cn } from './cn.js'
 
@@ -78,6 +79,7 @@ export interface PopoverContentProps {
 export function PopoverContent({ side = 'bottom', align = 'start', className, children }: PopoverContentProps) {
   const { open, setOpen, anchor } = usePopover()
   const { mounted, exiting, catchMove, close } = useOverlay({ open, onOpenChange: setOpen, motionMs: 160 })
+  const themeCls = useThemeClassName()
   if (!mounted || !anchor) return null
   const sys = Taro.getSystemInfoSync()
   const winW = sys.windowWidth || 375
@@ -88,7 +90,7 @@ export function PopoverContent({ side = 'bottom', align = 'start', className, ch
   const left = Math.max(8, Math.min(rawLeft, winW - width - 8))
   const top = above ? anchor.top - 8 : anchor.top + anchor.height + 8
   const panel = (
-    <View className='fixed inset-0 z-50'>
+    <View className={cn(themeCls, 'fixed inset-0 z-50')}>
       <View className='absolute inset-0' catchMove={catchMove} onClick={close} />
       <View
         className={cn(

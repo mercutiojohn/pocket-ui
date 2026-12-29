@@ -2,6 +2,7 @@ import { RootPortal, Text, View } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import { useEffect, useRef, useState } from 'react'
 import { useOverlay } from '@pocket-ui/primitives'
+import { useThemeClassName } from '@pocket-ui/adapter-taro'
 
 import { cn } from './cn.js'
 import type { AnchorRect } from './popover.js'
@@ -22,6 +23,7 @@ export function Tooltip({ content, className, duration = 2000, children }: Toolt
   const [anchor, setAnchor] = useState<AnchorRect | null>(null)
   const idRef = useRef(`p-tip-${Math.random().toString(36).slice(2, 8)}`)
   const { mounted, exiting, catchMove, close } = useOverlay({ open, onOpenChange: setOpen, motionMs: 150 })
+  const themeCls = useThemeClassName()
 
   useEffect(() => {
     if (!open) return
@@ -46,7 +48,7 @@ export function Tooltip({ content, className, duration = 2000, children }: Toolt
     const cx = Math.max(72, Math.min(anchor.left + anchor.width / 2, winW - 72))
     const top = Math.max(48, anchor.top - 8)
     return (
-      <View className='fixed inset-0 z-50'>
+      <View className={cn(themeCls, 'fixed inset-0 z-50')}>
         <View className='absolute inset-0' catchMove={catchMove} onClick={close} />
         <View
           className={cn(

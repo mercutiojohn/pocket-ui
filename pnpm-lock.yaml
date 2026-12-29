@@ -168,6 +168,9 @@ importers:
       '@pocket-ui/core':
         specifier: workspace:*
         version: link:../core
+      '@pocket-ui/tokens':
+        specifier: workspace:*
+        version: link:../tokens
     devDependencies:
       '@tarojs/components':
         specifier: 4.3.3
@@ -239,6 +242,9 @@ importers:
 
   packages/ui:
     dependencies:
+      '@pocket-ui/adapter-taro':
+        specifier: workspace:*
+        version: link:../adapter-taro
       '@pocket-ui/core':
         specifier: workspace:*
         version: link:../core

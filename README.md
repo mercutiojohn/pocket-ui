@@ -48,9 +48,10 @@ pnpm build:weapp
 
 ## 主题（shadcn 兼容）
 
-- `packages/tokens/tokens.json` 定义两套主题：**`frost` = 浅色默认**、**`graphite` = 深色**；全量 shadcn 语义 token（background/foreground/card/popover/primary/secondary/muted/accent/destructive(+foreground)/border/input/ring、chart-1..5、sidebar-*、--radius(-sm/md/lg/xl)）；另按 shadcn 惯例输出 `.dark` 变量别名 = 深色色板。
+- **主题（皮肤）× 深浅模式 两个正交维度**：`packages/tokens/tokens.json` 为每个主题（`frost` 蓝 primary、`graphite` 黑白 primary）各自定义 `light` / `dark` 两套完整 token。CSS 选择器：`.theme-<name>` 切皮肤、`.dark` 切深色（`.theme-<name>.dark` 覆盖皮肤深色版；裸 `.dark` = 默认主题的深色，兼容 shadcn）。全量 shadcn 语义 token（background/foreground/card/popover/primary/secondary/muted/accent/destructive(+foreground)/border/input/ring、chart-1..5、sidebar-*、--radius(-sm/md/lg/xl)）。
 - `packages/tokens/scripts/generate.mjs` 生成 `tokens.css`（HSL 通道值，`hsl(var(--token))`）、`tailwind-preset.cjs`（与 shadcn 相同的映射）与 TS 常量。
-- `ThemeProvider`（`@pocket-ui/adapter-taro`）在子树根节点挂 `.theme-<name>`（默认 `frost` 浅色）；`useTheme()` 读写主题。
+- `ThemeProvider`（`@pocket-ui/adapter-taro`）在子树根节点挂 `.theme-<name>` + 深色时 `.dark`；非受控时读写**全局 store**（`setThemeName` / `setColorMode('light' | 'dark' | 'system')`，storage 持久化、跨页共享、默认 `frost` + `light`），并同步原生导航栏颜色。`useTheme()` 得到 `{ theme, setTheme, mode, setMode, resolvedMode }`。
+- RootPortal / 原生自定义组件（BottomSheet、Dialog、侧栏、键盘、菜单等）在主题 View 作用域之外，统一用 `useThemeClassName()` 把 `theme-<name> dark` 挂到浮层根节点。
 - 原生组件 wxss 里消费语义色必须写 `hsl(var(--token))`（token 存的是 HSL 通道值，不能直接当颜色用）。
 - 按压反馈：weapp 用 `hover-class='pocket-pressed'`（`packages/ui/pressed.css`），H5 用 Tailwind `active:` 类。
 - 对比度门禁：`node packages/tokens/scripts/check-contrast.mjs`（WCAG AA 4.5:1，当前两套主题全部通过）。

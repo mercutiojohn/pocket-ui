@@ -39,7 +39,7 @@ function ListContent() {
 
 export default function Components() {
   return (
-    <ThemeProvider defaultTheme='frost'>
+    <ThemeProvider>
       <ListContent />
     </ThemeProvider>
   )

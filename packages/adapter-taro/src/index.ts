@@ -15,3 +15,15 @@ export const isWeapp = (): boolean => getPlatform() === 'weapp'
 
 export { ThemeProvider, useTheme } from './theme.js'
 export type { ThemeProviderProps, ThemeContextValue } from './theme.js'
+export {
+  getThemeState,
+  getThemeClassName,
+  setThemeName,
+  setColorMode,
+  subscribeTheme,
+  syncNavigationBar,
+  themeClassName,
+  useThemeState,
+  useThemeClassName,
+} from './theme-store.js'
+export type { ColorMode, ResolvedMode, ThemeState } from './theme-store.js'

@@ -1,6 +1,7 @@
 import { RootPortal, Text, View } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import { useOverlay } from '@pocket-ui/primitives'
+import { useThemeClassName } from '@pocket-ui/adapter-taro'
 import { Icon } from '@pocket-ui/icons'
 
 import { cn } from './cn.js'
@@ -51,13 +52,14 @@ export function NumberKeyboard({
     },
     motionMs: MOTION_MS,
   })
+  const themeCls = useThemeClassName()
   if (!mounted) return null
 
   const keyCls =
     'flex h-12 items-center justify-center rounded-md bg-background shadow-sm text-xl font-medium text-foreground'
 
   const content = (
-    <View className='fixed inset-0 z-50'>
+    <View className={cn(themeCls, 'fixed inset-0 z-50')}>
       <View
         className={cn(
           'absolute inset-0',

@@ -1,6 +1,7 @@
 import { RootPortal, Text, View } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import { useOverlay } from '@pocket-ui/primitives'
+import { useThemeClassName } from '@pocket-ui/adapter-taro'
 
 import { cn } from './cn.js'
 
@@ -20,10 +21,11 @@ export interface DialogProps {
 /** Dialog（shadcn 居中弹窗；overlay 逻辑来自 primitives/useOverlay：退场 + 滚动锁 + Esc/遮罩关闭） */
 export function Dialog({ open, onOpenChange, title, description, className, children, footer }: DialogProps) {
   const { mounted, exiting, catchMove, close } = useOverlay({ open, onOpenChange, motionMs: MOTION_MS })
+  const themeCls = useThemeClassName()
   if (!mounted) return null
 
   const content = (
-    <View className='fixed inset-0 z-50 flex items-center justify-center p-6'>
+    <View className={cn(themeCls, 'fixed inset-0 z-50 flex items-center justify-center p-6')}>
       <View
         className={cn('absolute inset-0 bg-black/60', exiting ? 'pocket-overlay-exit' : 'pocket-overlay-enter')}
         catchMove={catchMove}

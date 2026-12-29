@@ -203,7 +203,7 @@ function cmdTheme() {
     const dest = join(cwd, 'src', 'styles', 'pocket-ui', 'tokens.css')
     const wrote = copyIfMissing(join(TOKENS_DIR, 'tokens.css'), dest, false)
     console.log(wrote ? `✓ 已写入 ${relative(cwd, dest)}` : `已存在 ${relative(cwd, dest)}（未覆盖）`)
-    console.log(`主题 ${name} 已包含在内；使用 <ThemeProvider defaultTheme="${name}"> 或在根节点加 class="theme-${name}"`)
+    console.log(`主题 ${name} 已包含在内；使用 <ThemeProvider> 配合 setThemeName('${name}')，或在根节点加 class="theme-${name}"（深色再加 .dark）`)
     return
   }
   help()

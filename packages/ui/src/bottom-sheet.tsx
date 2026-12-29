@@ -3,6 +3,7 @@ import Taro, { useDidHide } from '@tarojs/taro'
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useOverlay } from '@pocket-ui/primitives'
+import { useThemeClassName } from '@pocket-ui/adapter-taro'
 
 import { cn } from './cn.js'
 
@@ -41,6 +42,7 @@ export function BottomSheet({
   children,
 }: BottomSheetProps) {
   const { mounted, exiting, catchMove, close } = useOverlay({ open, onOpenChange, motionMs: MOTION_MS })
+  const themeCls = useThemeClassName()
   const [dragClosing, setDragClosing] = useState(false)
   const snapKey = snapPoints && snapPoints.length ? snapPoints.join(',') : ''
 
@@ -87,7 +89,7 @@ export function BottomSheet({
   const panelCls = exiting ? (dragClosing ? '' : 'pocket-sheet-exit') : 'pocket-sheet-enter'
 
   const content = (
-    <View className='fixed inset-0 z-50'>
+    <View className={cn(themeCls, 'fixed inset-0 z-50')}>
       <View
         className={cn('pocket-sheet-overlay absolute inset-0 bg-black/60', overlayCls)}
         catchMove={catchMove}

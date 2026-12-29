@@ -36,13 +36,16 @@ const PAIRS = [
 ]
 
 let failed = 0
-for (const [name, t] of Object.entries(themes)) {
-  console.log(`\n[${name}]`)
-  for (const [fg, bg, min, label] of PAIRS) {
-    const ratio = contrast(t[fg], t[bg])
-    const ok = ratio >= min
-    if (!ok) failed++
-    console.log(`${ok ? 'PASS' : 'FAIL'}  ${ratio.toFixed(2).padStart(5)}:1 (min ${min})  ${fg} on ${bg}  · ${label}`)
+for (const [name, modes] of Object.entries(themes)) {
+  for (const mode of ['light', 'dark']) {
+    const t = modes[mode]
+    console.log(`\n[${name} · ${mode}]`)
+    for (const [fg, bg, min, label] of PAIRS) {
+      const ratio = contrast(t[fg], t[bg])
+      const ok = ratio >= min
+      if (!ok) failed++
+      console.log(`${ok ? 'PASS' : 'FAIL'}  ${ratio.toFixed(2).padStart(5)}:1 (min ${min})  ${fg} on ${bg}  · ${label}`)
+    }
   }
 }
 console.log(failed ? `\n${failed} pair(s) failed` : '\nAll contrast pairs passed')

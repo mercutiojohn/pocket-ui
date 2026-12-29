@@ -6,7 +6,7 @@ import { Disclosure } from '@pocket-ui/primitives'
 import { BottomSheet, Button } from '@pocket-ui/ui'
 
 function HomeContent() {
-  const { theme, setTheme } = useTheme()
+  const { theme, setTheme, mode, setMode, resolvedMode } = useTheme()
   const [sheetOpen, setSheetOpen] = useState(false)
 
   return (
@@ -18,8 +18,15 @@ function HomeContent() {
         </Text>
 
         <View className='mt-4 flex flex-col gap-2'>
-          <Button onClick={() => setTheme(theme === 'frost' ? 'graphite' : 'frost')}>
+          <Button className='toggle-theme' onClick={() => setTheme(theme === 'frost' ? 'graphite' : 'frost')}>
             切换主题：{theme === 'frost' ? 'Frost' : 'Graphite'}
+          </Button>
+          <Button
+            className='toggle-mode'
+            variant='outline'
+            onClick={() => setMode(mode === 'light' ? 'dark' : mode === 'dark' ? 'system' : 'light')}
+          >
+            深浅模式：{mode === 'system' ? `跟随系统（${resolvedMode === 'dark' ? '深色' : '浅色'}）` : resolvedMode === 'dark' ? '深色' : '浅色'}
           </Button>
           <Button variant='secondary'>secondary</Button>
           <Button variant='outline'>outline</Button>
@@ -79,7 +86,7 @@ export default function Index() {
   })
 
   return (
-    <ThemeProvider defaultTheme='frost'>
+    <ThemeProvider>
       <HomeContent />
     </ThemeProvider>
   )

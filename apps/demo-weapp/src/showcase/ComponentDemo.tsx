@@ -19,7 +19,7 @@ export function ComponentDemo({ slug }: ComponentDemoProps) {
   }
   const Demo = entry.Demo
   return (
-    <ThemeProvider defaultTheme='frost'>
+    <ThemeProvider>
       <ToastProvider>
         <View className='min-h-screen bg-background p-4'>
           <Text className='block text-xl font-bold text-foreground'>{entry.title}</Text>

@@ -2,6 +2,7 @@ import { RootPortal, Text, View } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import { useRef, useState } from 'react'
 import { useOverlay } from '@pocket-ui/primitives'
+import { useThemeClassName } from '@pocket-ui/adapter-taro'
 import { Icon } from '@pocket-ui/icons'
 import type { IconName } from '@pocket-ui/icons'
 
@@ -51,6 +52,7 @@ export function ContextMenu({
   const [anchor, setAnchor] = useState<AnchorRect | null>(null)
   const idRef = useRef(`p-ctx-${Math.random().toString(36).slice(2, 8)}`)
   const { mounted, exiting, catchMove, close } = useOverlay({ open, onOpenChange: setOpen, motionMs: MOTION_MS })
+  const themeCls = useThemeClassName()
 
   const openMenu = () => {
     if (disabled) return
@@ -109,7 +111,7 @@ export function ContextMenu({
   if (mounted) {
     if (placement === 'bottom') {
       menu = (
-        <View className='fixed inset-0 z-50'>
+        <View className={cn(themeCls, 'fixed inset-0 z-50')}>
           <View
             className={cn('absolute inset-0 bg-black/50', exiting ? 'pocket-overlay-exit' : 'pocket-overlay-enter')}
             catchMove={catchMove}
@@ -130,7 +132,7 @@ export function ContextMenu({
       const above = anchor.top + anchor.height + estimatedHeight + 8 > winH
       const top = above ? anchor.top - 6 : anchor.top + anchor.height + 6
       menu = (
-        <View className='fixed inset-0 z-50'>
+        <View className={cn(themeCls, 'fixed inset-0 z-50')}>
           <View className='absolute inset-0' catchMove={catchMove} onClick={close} />
           <View
             className='absolute z-10'

@@ -1,5 +1,6 @@
 /* AUTO-GENERATED from tokens.json by scripts/generate.mjs — do not edit. */
 /* shadcn/ui-compatible theme tokens: consume via hsl(var(--token)) */
+/* 两个正交维度：.theme-<name> 决定配色皮肤，.dark 决定浅色/深色模式。 */
 
 :root {
   --background: 0 0% 100%;
@@ -134,7 +135,77 @@ page {
   --sidebar-ring: 221 83% 53%;
 }
 
+.theme-frost.dark {
+  --background: 220 49% 8%;
+  --foreground: 210 40% 98%;
+  --card: 221 46% 12%;
+  --card-foreground: 210 40% 98%;
+  --popover: 221 46% 12%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 221 83% 53%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 217 33% 17%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 217 33% 17%;
+  --muted-foreground: 215 20% 65%;
+  --accent: 217 33% 17%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 217 33% 17%;
+  --input: 217 33% 17%;
+  --ring: 213 94% 68%;
+  --chart-1: 213 94% 68%;
+  --chart-2: 142 69% 58%;
+  --chart-3: 43 96% 56%;
+  --chart-4: 270 95% 75%;
+  --chart-5: 351 95% 71%;
+  --sidebar: 222 47% 11%;
+  --sidebar-foreground: 210 40% 98%;
+  --sidebar-primary: 221 83% 53%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 217 33% 17%;
+  --sidebar-accent-foreground: 210 40% 98%;
+  --sidebar-border: 217 33% 17%;
+  --sidebar-ring: 213 94% 68%;
+}
+
 .theme-graphite {
+  --background: 0 0% 100%;
+  --foreground: 240 10% 4%;
+  --card: 0 0% 100%;
+  --card-foreground: 240 10% 4%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 10% 4%;
+  --primary: 240 6% 10%;
+  --primary-foreground: 0 0% 98%;
+  --secondary: 240 5% 96%;
+  --secondary-foreground: 240 6% 10%;
+  --muted: 240 5% 96%;
+  --muted-foreground: 240 4% 40%;
+  --accent: 240 5% 96%;
+  --accent-foreground: 240 6% 10%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 240 6% 90%;
+  --input: 240 6% 90%;
+  --ring: 240 6% 10%;
+  --chart-1: 240 6% 10%;
+  --chart-2: 240 5% 34%;
+  --chart-3: 240 5% 26%;
+  --chart-4: 240 5% 65%;
+  --chart-5: 240 5% 84%;
+  --sidebar: 0 0% 98%;
+  --sidebar-foreground: 240 10% 4%;
+  --sidebar-primary: 240 6% 10%;
+  --sidebar-primary-foreground: 0 0% 98%;
+  --sidebar-accent: 240 5% 96%;
+  --sidebar-accent-foreground: 240 6% 10%;
+  --sidebar-border: 240 6% 90%;
+  --sidebar-ring: 240 6% 10%;
+}
+
+.theme-graphite.dark {
   --background: 240 3% 6%;
   --foreground: 0 0% 98%;
   --card: 240 2% 9%;
@@ -169,38 +240,38 @@ page {
   --sidebar-ring: 240 5% 84%;
 }
 
-/* shadcn 兼容：.dark 等价于深色主题（graphite） */
+/* shadcn 兼容：裸 .dark 使用默认主题（frost）的深色模式；与 .theme-* 同时出现时由 .theme-x.dark 覆盖 */
 .dark {
-  --background: 240 3% 6%;
-  --foreground: 0 0% 98%;
-  --card: 240 2% 9%;
-  --card-foreground: 0 0% 98%;
-  --popover: 240 2% 9%;
-  --popover-foreground: 0 0% 98%;
-  --primary: 0 0% 98%;
-  --primary-foreground: 240 6% 10%;
-  --secondary: 240 4% 16%;
-  --secondary-foreground: 0 0% 98%;
-  --muted: 240 4% 16%;
-  --muted-foreground: 240 5% 65%;
-  --accent: 240 4% 16%;
-  --accent-foreground: 0 0% 98%;
+  --background: 220 49% 8%;
+  --foreground: 210 40% 98%;
+  --card: 221 46% 12%;
+  --card-foreground: 210 40% 98%;
+  --popover: 221 46% 12%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 221 83% 53%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 217 33% 17%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 217 33% 17%;
+  --muted-foreground: 215 20% 65%;
+  --accent: 217 33% 17%;
+  --accent-foreground: 210 40% 98%;
   --destructive: 0 72% 51%;
   --destructive-foreground: 0 0% 98%;
-  --border: 240 4% 16%;
-  --input: 240 4% 16%;
-  --ring: 240 5% 84%;
-  --chart-1: 240 5% 65%;
-  --chart-2: 240 4% 46%;
-  --chart-3: 240 5% 84%;
-  --chart-4: 240 5% 34%;
-  --chart-5: 240 6% 90%;
-  --sidebar: 240 4% 5%;
-  --sidebar-foreground: 0 0% 98%;
-  --sidebar-primary: 0 0% 98%;
-  --sidebar-primary-foreground: 240 6% 10%;
-  --sidebar-accent: 240 4% 16%;
-  --sidebar-accent-foreground: 0 0% 98%;
-  --sidebar-border: 240 4% 16%;
-  --sidebar-ring: 240 5% 84%;
+  --border: 217 33% 17%;
+  --input: 217 33% 17%;
+  --ring: 213 94% 68%;
+  --chart-1: 213 94% 68%;
+  --chart-2: 142 69% 58%;
+  --chart-3: 43 96% 56%;
+  --chart-4: 270 95% 75%;
+  --chart-5: 351 95% 71%;
+  --sidebar: 222 47% 11%;
+  --sidebar-foreground: 210 40% 98%;
+  --sidebar-primary: 221 83% 53%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 217 33% 17%;
+  --sidebar-accent-foreground: 210 40% 98%;
+  --sidebar-border: 217 33% 17%;
+  --sidebar-ring: 213 94% 68%;
 }

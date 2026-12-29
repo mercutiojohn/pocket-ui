@@ -35,7 +35,10 @@ const themeVars = (palette) =>
   Object.fromEntries(Object.entries(palette).map(([k, v]) => [k, hexToHslChannels(v)]))
 
 const themes = Object.fromEntries(
-  Object.entries(raw.themes).map(([name, palette]) => [name, themeVars(palette)])
+  Object.entries(raw.themes).map(([name, modes]) => [
+    name,
+    { light: themeVars(modes.light), dark: themeVars(modes.dark) },
+  ])
 )
 
 const extraVars = [
@@ -56,28 +59,34 @@ const block = (vars, withExtras = false) => {
 }
 
 const defaultName = raw.defaultTheme
+const themeNames = Object.keys(themes)
 const css = `/* AUTO-GENERATED from tokens.json by scripts/generate.mjs — do not edit. */
 /* shadcn/ui-compatible theme tokens: consume via hsl(var(--token)) */
+/* 两个正交维度：.theme-<name> 决定配色皮肤，.dark 决定浅色/深色模式。 */
 
 :root {
-${block(themes[defaultName], true)}
+${block(themes[defaultName].light, true)}
 }
 
 page {
-${block(themes[defaultName], true)}
+${block(themes[defaultName].light, true)}
 }
-${Object.entries(themes)
+${themeNames
   .map(
-    ([name, vars]) => `
+    (name) => `
 .theme-${name} {
-${block(vars)}
+${block(themes[name].light)}
+}
+
+.theme-${name}.dark {
+${block(themes[name].dark)}
 }`
   )
   .join('\n')}
 
-/* shadcn 兼容：.dark 等价于深色主题（graphite） */
+/* shadcn 兼容：裸 .dark 使用默认主题（${defaultName}）的深色模式；与 .theme-* 同时出现时由 .theme-x.dark 覆盖 */
 .dark {
-${block(themes[raw.darkTheme || 'graphite'])}
+${block(themes[defaultName].dark)}
 }
 `
 writeFileSync(join(root, 'tokens.css'), css)
@@ -155,9 +164,9 @@ writeFileSync(join(root, 'tailwind-preset.cjs'), preset)
 writeFileSync(
   join(root, 'src', 'generated.ts'),
   `// AUTO-GENERATED from tokens.json by scripts/generate.mjs — do not edit.\nexport const tokens = ${JSON.stringify(
-    { themes: raw.themes, defaultTheme: raw.defaultTheme, radius: raw.radius, space: raw.space, size: raw.size, motion: raw.motion },
+    { themes: raw.themes, defaultTheme: raw.defaultTheme, defaultMode: raw.defaultMode, radius: raw.radius, space: raw.space, size: raw.size, motion: raw.motion },
     null,
     2
-  )} as const\nexport type ThemeName = keyof typeof tokens.themes\n`
+  )} as const\nexport type ThemeName = keyof typeof tokens.themes\nexport type ColorMode = 'light' | 'dark'\n`
 )
 console.log('[tokens] generated tokens.css + tailwind-preset.cjs + src/generated.ts')

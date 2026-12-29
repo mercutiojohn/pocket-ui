@@ -2,7 +2,7 @@
   "name": "@pocket-ui/adapter-taro",
   "version": "0.0.0",
   "type": "module",
-  "description": "pocket-ui Taro 平台适配层：ThemeProvider / Portal / GestureDriver",
+  "description": "pocket-ui Taro \u5e73\u53f0\u9002\u914d\u5c42\uff1aThemeProvider / Portal / GestureDriver",
   "files": [
     "dist",
     "src"
@@ -21,7 +21,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@pocket-ui/core": "workspace:*"
+    "@pocket-ui/core": "workspace:*",
+    "@pocket-ui/tokens": "workspace:*"
   },
   "peerDependencies": {
     "@tarojs/components": ">=4",
