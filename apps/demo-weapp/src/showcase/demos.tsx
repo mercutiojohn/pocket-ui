@@ -847,40 +847,67 @@ function WheelPickerDemo() {
 function NumberKeyboardDemo() {
   const [visible, setVisible] = useState(false)
   const [value, setValue] = useState('')
+  const [visible2, setVisible2] = useState(false)
+  const [value2, setValue2] = useState('')
+  const appendKey = (cur: string, k: string): string => {
+    if (k === '.') {
+      if (cur.includes('.')) return cur
+      return (cur || '0') + '.'
+    }
+    const parts = cur.split('.')
+    if (parts[1] && parts[1].length >= 2) return cur
+    return cur + k
+  }
   return (
-    <View className='flex flex-col gap-3'>
-      <View
-        className='flex h-12 items-center rounded-md border border-input bg-background px-3'
-        onClick={() => setVisible(true)}
-      >
-        <Text className={value ? 'text-base text-foreground' : 'text-base text-muted-foreground'}>
-          {value || '点击输入金额'}
-        </Text>
+    <View className='flex flex-col gap-5'>
+      <View className='flex flex-col gap-3'>
+        <Text className='text-sm font-medium text-foreground'>压暗浮层 + 顶部回显 value</Text>
+        <View
+          className='flex h-12 items-center rounded-md border border-input bg-background px-3'
+          onClick={() => setVisible(true)}
+        >
+          <Text className={value ? 'text-base text-foreground' : 'text-base text-muted-foreground'}>
+            {value || '点击输入金额'}
+          </Text>
+        </View>
+        <Button variant='outline' className='demo-kb-open' onClick={() => setVisible(true)}>
+          打开数字键盘（带回显）
+        </Button>
+        <NumberKeyboard
+          visible={visible}
+          title='输入金额'
+          value={value}
+          showConfirm
+          onClose={() => setVisible(false)}
+          onInput={(k) => setValue((v) => appendKey(v, k))}
+          onDelete={() => setValue((v) => v.slice(0, -1))}
+          onConfirm={() => setVisible(false)}
+        />
       </View>
-      <Text className='text-sm text-muted-foreground'>当前金额：{value || '空'}</Text>
-      <Button variant='outline' className='demo-kb-open' onClick={() => setVisible(true)}>
-        打开数字键盘
-      </Button>
-      <NumberKeyboard
-        visible={visible}
-        title='输入金额'
-        value={value}
-        showConfirm
-        onClose={() => setVisible(false)}
-        onInput={(k) =>
-          setValue((v) => {
-            if (k === '.') {
-              if (v.includes('.')) return v
-              return (v || '0') + '.'
-            }
-            const parts = v.split('.')
-            if (parts[1] && parts[1].length >= 2) return v
-            return v + k
-          })
-        }
-        onDelete={() => setValue((v) => v.slice(0, -1))}
-        onConfirm={() => setVisible(false)}
-      />
+
+      <View className='flex flex-col gap-3'>
+        <Text className='text-sm font-medium text-foreground'>压暗浮层 + 无 value 回显</Text>
+        <View
+          className='flex h-12 items-center rounded-md border border-input bg-background px-3'
+          onClick={() => setVisible2(true)}
+        >
+          <Text className={value2 ? 'text-base text-foreground' : 'text-base text-muted-foreground'}>
+            {value2 || '点击输入数量'}
+          </Text>
+        </View>
+        <Button variant='outline' className='demo-kb-open-plain' onClick={() => setVisible2(true)}>
+          打开数字键盘（无回显）
+        </Button>
+        <NumberKeyboard
+          visible={visible2}
+          title='输入数量'
+          showConfirm
+          onClose={() => setVisible2(false)}
+          onInput={(k) => setValue2((v) => (k === '.' ? v : appendKey(v, k).split('.')[0]!.slice(0, 4)))}
+          onDelete={() => setValue2((v) => v.slice(0, -1))}
+          onConfirm={() => setVisible2(false)}
+        />
+      </View>
     </View>
   )
 }
