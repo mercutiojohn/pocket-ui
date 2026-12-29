@@ -17,6 +17,9 @@ import {
   BottomSheet,
   Button,
   ButtonGroup,
+  Calendar,
+  DatePicker,
+  type DateRange,
   Card,
   CardContent,
   CardDescription,
@@ -32,20 +35,27 @@ import {
   Empty,
   H3,
   InlineCode,
+  Field,
   Input,
+  InputGroup,
+  InputGroupInput,
+  InputOTP,
   Kbd,
   Label,
   List,
   ListItem,
   Muted,
+  NativeSelect,
   P,
   Progress,
   RadioGroup,
   RadioGroupItem,
   ScrollArea,
   Segmented,
+  Select,
   Separator,
   Skeleton,
+  Slider,
   Spinner,
   Switch,
   Table,
@@ -159,6 +169,133 @@ function RadioGroupDemo() {
         <RadioGroupItem value='b'>选项 B</RadioGroupItem>
         <RadioGroupItem value='c'>选项 C</RadioGroupItem>
       </RadioGroup>
+      <Text className='text-sm text-muted-foreground'>当前：{value}</Text>
+    </View>
+  )
+}
+
+function CalendarDemo() {
+  const [single, setSingle] = useState('2026-12-29')
+  const [range, setRange] = useState<DateRange>({ from: '2026-12-10', to: '2026-12-14' })
+  return (
+    <View className='flex flex-col gap-6'>
+      <View>
+        <View className='mb-2 flex items-center justify-between'>
+          <Text className='text-sm font-medium text-foreground'>单选</Text>
+          <Text className='text-xs text-muted-foreground'>当前：{single || '-'}</Text>
+        </View>
+        <Calendar mode='single' value={single} onValueChange={setSingle} disabledDate={(iso) => iso < '2026-12-01'} />
+      </View>
+      <View>
+        <View className='mb-2 flex items-center justify-between'>
+          <Text className='text-sm font-medium text-foreground'>区间</Text>
+          <Text className='text-xs text-muted-foreground'>
+            当前：{range.from || '-'} ~ {range.to || '-'}
+          </Text>
+        </View>
+        <Calendar mode='range' value={range} onValueChange={setRange} />
+      </View>
+    </View>
+  )
+}
+
+function DatePickerDemo() {
+  const [single, setSingle] = useState('')
+  const [range, setRange] = useState<DateRange>({})
+  return (
+    <View className='flex flex-col gap-4'>
+      <View>
+        <Label className='mb-2'>单选日期</Label>
+        <DatePicker className='demo-datepicker-trigger' value={single} onValueChange={setSingle} />
+      </View>
+      <View>
+        <Label className='mb-2'>日期区间</Label>
+        <DatePicker mode='range' value={range} onValueChange={setRange} title='选择日期区间' />
+      </View>
+    </View>
+  )
+}
+
+function SelectDemo() {
+  const [value, setValue] = useState('m')
+  return (
+    <View className='flex flex-col gap-3'>
+      <Select
+        className='demo-select-trigger'
+        value={value}
+        onValueChange={setValue}
+        options={[
+          { label: '美式', value: 'm', description: '¥18' },
+          { label: '拿铁', value: 'l', description: '¥24' },
+          { label: '生椰拿铁', value: 'c', description: '¥28' },
+          { label: '售罄项', value: 'x', disabled: true },
+        ]}
+      />
+      <Text className='text-sm text-muted-foreground'>当前：{value}</Text>
+    </View>
+  )
+}
+
+function NativeSelectDemo() {
+  const [value, setValue] = useState('m')
+  return (
+    <View className='flex flex-col gap-3'>
+      <NativeSelect
+        value={value}
+        onValueChange={setValue}
+        options={[
+          { label: '美式', value: 'm' },
+          { label: '拿铁', value: 'l' },
+          { label: '生椰拿铁', value: 'c' },
+        ]}
+      />
+      <Text className='text-sm text-muted-foreground'>当前：{value}</Text>
+    </View>
+  )
+}
+
+function FieldDemo() {
+  return (
+    <View className='flex flex-col gap-4'>
+      <Field label='昵称' description='用于展示在个人主页' required>
+        <Input placeholder='请输入昵称' />
+      </Field>
+      <Field label='手机号' error='手机号格式不正确'>
+        <Input placeholder='请输入手机号' />
+      </Field>
+    </View>
+  )
+}
+
+function InputOTPDemo() {
+  const [value, setValue] = useState('')
+  return (
+    <View className='flex flex-col gap-3'>
+      <InputOTP value={value} onValueChange={setValue} />
+      <Text className='text-sm text-muted-foreground'>当前：{value || '空'}</Text>
+    </View>
+  )
+}
+
+function InputGroupDemo() {
+  return (
+    <View className='flex flex-col gap-3'>
+      <InputGroup icon='search'>
+        <InputGroupInput placeholder='搜索商品' />
+      </InputGroup>
+      <InputGroup prefix={<Text className='text-sm text-muted-foreground'>¥</Text>} suffix={<Text className='text-sm text-muted-foreground'>元</Text>}>
+        <InputGroupInput type='digit' placeholder='金额' />
+      </InputGroup>
+    </View>
+  )
+}
+
+function SliderDemo() {
+  const [value, setValue] = useState(40)
+  return (
+    <View className='flex flex-col gap-3'>
+      <Slider value={value} onValueChange={setValue} />
+      <Slider defaultValue={70} disabled />
       <Text className='text-sm text-muted-foreground'>当前：{value}</Text>
     </View>
   )
@@ -690,6 +827,14 @@ export const DEMOS: Record<string, DemoEntry> = {
   switch: { title: 'Switch', description: '开关：受控/非受控统一', category: '表单', Demo: SwitchDemo },
   checkbox: { title: 'Checkbox', description: '复选框（lucide check 图标）', category: '表单', Demo: CheckboxDemo },
   'radio-group': { title: 'Radio Group', description: '单选组（context 受控）', category: '表单', Demo: RadioGroupDemo },
+  calendar: { title: 'Calendar', description: '日历：单选 / 区间拖选（tap）/ 禁用日，44px 触控格', category: '表单', Demo: CalendarDemo },
+  'date-picker': { title: 'Date Picker', description: '触发器 + BottomSheet 内 Calendar', category: '表单', Demo: DatePickerDemo },
+  select: { title: 'Select', description: '选择器：触发器 + BottomSheet 选择浮层（选中对勾/禁用项）', category: '表单', Demo: SelectDemo },
+  'native-select': { title: 'Native Select', description: 'Taro Picker 原生滚轮选择器封装', category: '表单', Demo: NativeSelectDemo },
+  field: { title: 'Field', description: 'Label + 控件 + 描述/错误（Form 地基）', category: '表单', Demo: FieldDemo },
+  'input-otp': { title: 'Input OTP', description: '验证码输入（6 格）', category: '表单', Demo: InputOTPDemo },
+  'input-group': { title: 'Input Group', description: '输入框组：图标/前后缀 addon', category: '表单', Demo: InputGroupDemo },
+  slider: { title: 'Slider', description: '滑块（触摸拖拽）', category: '表单', Demo: SliderDemo },
   segmented: { title: 'Segmented', description: '分段控制：flex-1 等分 + 滑动指示块', category: '表单', Demo: SegmentedDemo },
   'context-menu': { title: 'Context Menu', description: '长按 / 点击三个点触发底部浮层菜单（危险项/禁用项/分隔线）', category: '弹层', Demo: ContextMenuDemo },
   dialog: { title: 'Dialog', description: 'Dialog：RootPortal + 淡入缩放 + 滚动锁，footer 纵向堆叠', category: '弹层', Demo: DialogDemo },

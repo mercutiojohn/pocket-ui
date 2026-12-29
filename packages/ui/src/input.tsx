@@ -9,10 +9,12 @@ export interface InputProps {
   placeholder?: string
   disabled?: boolean
   className?: string
+  /** 对应 Taro Input 的 type：text / number / digit / idcard 等 */
+  type?: any
   onValueChange?: (value: string) => void
 }
 
-export function Input({ value, defaultValue = '', placeholder, disabled, className, onValueChange }: InputProps) {
+export function Input({ value, defaultValue = '', placeholder, disabled, className, type, onValueChange }: InputProps) {
   const [current, setCurrent] = useControllableState<string>({
     value,
     defaultValue,
@@ -29,6 +31,7 @@ export function Input({ value, defaultValue = '', placeholder, disabled, classNa
       placeholder={placeholder}
       placeholderClass='text-muted-foreground'
       disabled={disabled}
+      type={type}
       onInput={(e: any) => setCurrent(e.detail?.value ?? '')}
     />
   )

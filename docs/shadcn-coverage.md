@@ -3,7 +3,7 @@
 > 对照 shadcn/ui Components 目录（2026-12）。路线：**先搬 shadcn → 移动端 / 触屏适配（参考 Vant 触摸实现）→ 自定义组件**。
 > 状态：✅ 已搬并适配（模拟器验证）｜🚧 进行中｜📋 计划搬（已定移动端方案）｜🔀 移动替代映射｜— 桌面专属不搬（写明替代）
 
-## 已覆盖（35 个家族，含 List/ListItem、Context Menu）
+## 已覆盖（43 个家族，含 List/ListItem、Context Menu）
 
 | shadcn 组件 | 状态 | 我们的实现 / 说明 |
 |---|---|---|
@@ -24,6 +24,14 @@
 | Drawer / Sheet | ✅ | 由 `BottomSheet` 承担（`Sheet`/`Drawer` 别名导出；WXS 渲染层拖拽 + 滑入滑出 + 拖拽接续关闭） |
 | Empty | ✅ | `Empty`（图标 + 标题 + 描述 + 操作） |
 | Input | ✅ | `Input`（受控/非受控统一，h-12） |
+| Calendar | ✅ | `Calendar`（单选/区间 tap 选择/禁用日/min-max；44px 触控格；今天描边） |
+| Date Picker | ✅ | `DatePicker`（触发器 + BottomSheet 内 Calendar 浮层） |
+| Field | ✅ | `Field`（Label + 控件 + 描述/错误，Form 地基） |
+| Input Group | ✅ | `InputGroup` + `InputGroupInput`（图标/前后缀 addon） |
+| Input OTP | ✅ | `InputOTP`（6 格验证码，数字过滤 + 受控序列） |
+| Native Select | ✅ | `NativeSelect`（Taro Picker 原生滚轮封装） |
+| Select | ✅ | `Select`（触发器 + BottomSheet 选择浮层，选中对勾/禁用项） |
+| Slider | ✅ | `Slider`（触摸拖拽，44px 触控轨道；JS 触摸事件 MVP，后续换 WXS） |
 | Kbd | ✅ | `Kbd` |
 | Label | ✅ | `Label` |
 | Progress | ✅ | `Progress`（0-100） |
@@ -47,19 +55,12 @@
 
 | shadcn 组件 | 批次 | 移动端方案 |
 |---|---|---|
-| Select | Batch3 | 底部弹出选择器（列表/Picker 两种形态） |
-| Native Select | Batch3 | Taro Picker 封装（原生滚轮） |
-| Slider | Batch3 | 触摸拖拽（WXS driver + JS fallback，步进/双滑块） |
 | Popover | Batch3 | RootPortal + 锚点定位（上下自动避让） |
 | Tooltip | Batch3 | 长按显示 + 锚点定位 |
 | Dropdown Menu | Batch3 | 底部 ActionSheet 风格菜单（ContextMenu 已具备长按/三点触发基础，可复用） |
-| Input OTP | Batch3 | 6 格验证码（受控序列 + 自动聚焦） |
-| Field | Batch3 | Label + control + 描述/错误 组合，Form 地基 |
 | Breadcrumb | Batch3 | 移动端精简：返回 + 末级标题，或横向滚动路径 |
 | Pagination | Batch3 | 移动端精简：上一页/页码/下一页 + 上拉加载 |
 | Carousel | Batch3 | Taro Swiper + 自绘指示器（手势） |
-| Calendar | Batch3 | `useCalendarRange`：单选/区间拖选/禁用日 |
-| Date Picker | Batch3 | Calendar + BottomSheet；或滚轮选择 |
 | Command | Batch4 | 全屏搜索命令面板（移动端形态） |
 | Combobox | Batch4 | Input + 列表弹层（搜索/过滤） |
 | Sidebar | Batch4 | 移动端抽屉导航（BottomSheet 菜单 / Drawer） |
