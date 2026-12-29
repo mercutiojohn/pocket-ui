@@ -11,6 +11,8 @@ export default defineAppConfig({
     'pages/components/switch/index',
     'pages/components/checkbox/index',
     'pages/components/radio-group/index',
+    'pages/components/wheel-picker/index',
+    'pages/components/number-keyboard/index',
     'pages/components/message/index',
     'pages/components/bubble/index',
     'pages/components/attachment/index',

@@ -60,6 +60,7 @@ import {
   ListItem,
   Muted,
   NativeSelect,
+  NumberKeyboard,
   P,
   Pagination,
   Popover,
@@ -95,6 +96,7 @@ import {
   ToggleGroup,
   ToggleGroupItem,
   Tooltip,
+  WheelPicker,
   Trace,
 } from '@pocket-ui/ui'
 
@@ -759,6 +761,82 @@ function QuestionnaireDemo() {
   )
 }
 
+function WheelPickerDemo() {
+  const [idx, setIdx] = useState([2, 11, 28])
+  const [confirmed, setConfirmed] = useState('-')
+  const yearList = ['2024', '2025', '2026', '2027', '2028']
+  const monthList = Array.from({ length: 12 }, (_, i) => `${i + 1}月`)
+  const year = 2024 + (idx[0] ?? 0)
+  const month = (idx[1] ?? 0) + 1
+  const dim = new Date(year, month, 0).getDate()
+  const dayList = Array.from({ length: dim }, (_, i) => `${i + 1}日`)
+  const safe = [idx[0] ?? 0, Math.min(idx[1] ?? 0, 11), Math.min(idx[2] ?? 0, dim - 1)]
+  return (
+    <View className='flex flex-col gap-3'>
+      <WheelPicker
+        showHeader
+        title='选择日期'
+        columns={[{ items: yearList }, { items: monthList }, { items: dayList }]}
+        value={safe}
+        onChange={(next) => {
+          const y = 2024 + next[0]
+          const m = next[1] + 1
+          const days = new Date(y, m, 0).getDate()
+          setIdx([next[0], next[1], Math.min(next[2], days - 1)])
+        }}
+        onConfirm={(_i, labels) => setConfirmed(labels.join('-'))}
+      />
+      <Text className='text-sm text-muted-foreground'>
+        当前：{year}年{month}月{(safe[2] ?? 0) + 1}日 · 已确认：{confirmed}
+      </Text>
+      <WheelPicker
+        columns={[{ items: ['北京', '上海', '广州', '深圳'] }, { items: ['朝阳区', '海淀区', '浦东新区', '南山区'] }]}
+        defaultValue={[0, 0]}
+      />
+    </View>
+  )
+}
+
+function NumberKeyboardDemo() {
+  const [visible, setVisible] = useState(false)
+  const [value, setValue] = useState('')
+  return (
+    <View className='flex flex-col gap-3'>
+      <View
+        className='flex h-12 items-center rounded-md border border-input bg-background px-3'
+        onClick={() => setVisible(true)}
+      >
+        <Text className={value ? 'text-base text-foreground' : 'text-base text-muted-foreground'}>
+          {value || '点击输入金额'}
+        </Text>
+      </View>
+      <Text className='text-sm text-muted-foreground'>当前金额：{value || '空'}</Text>
+      <Button variant='outline' className='demo-kb-open' onClick={() => setVisible(true)}>
+        打开数字键盘
+      </Button>
+      <NumberKeyboard
+        visible={visible}
+        title='输入金额'
+        showConfirm
+        onClose={() => setVisible(false)}
+        onInput={(k) =>
+          setValue((v) => {
+            if (k === '.') {
+              if (v.includes('.')) return v
+              return (v || '0') + '.'
+            }
+            const parts = v.split('.')
+            if (parts[1] && parts[1].length >= 2) return v
+            return v + k
+          })
+        }
+        onDelete={() => setValue((v) => v.slice(0, -1))}
+        onConfirm={() => setVisible(false)}
+      />
+    </View>
+  )
+}
+
 function SegmentedDemo() {
   const [value, setValue] = useState('day')
   return (
@@ -1316,7 +1394,7 @@ function SheetDemo() {
   )
 }
 
-export type DemoCategory = '表单' | '展示' | '弹层' | '折叠与导航' | '反馈与状态' | '容器与排版' | '图标' | 'AI 对话'
+export type DemoCategory = '表单' | '展示' | '弹层' | '折叠与导航' | '反馈与状态' | '容器与排版' | '图标' | 'AI 对话' | '定制组件'
 
 export interface DemoEntry {
   title: string
@@ -1342,6 +1420,8 @@ export const DEMOS: Record<string, DemoEntry> = {
   'input-otp': { title: 'Input OTP', description: '验证码输入（6 格）', category: '表单', Demo: InputOTPDemo },
   'input-group': { title: 'Input Group', description: '输入框组：图标/前后缀 addon', category: '表单', Demo: InputGroupDemo },
   slider: { title: 'Slider', description: '滑块（触摸拖拽）', category: '表单', Demo: SliderDemo },
+  'wheel-picker': { title: 'WheelPicker（定制）', description: '滚轮选择器：useWheel 惯性 + 吸附，多列联动（级联）', category: '定制组件', Demo: WheelPickerDemo },
+  'number-keyboard': { title: 'NumberKeyboard（定制）', description: '数字键盘：底部滑入 + 安全区 + 金额输入', category: '定制组件', Demo: NumberKeyboardDemo },
   segmented: { title: 'Segmented', description: '分段控制：flex-1 等分 + 滑动指示块', category: '表单', Demo: SegmentedDemo },
   'context-menu': { title: 'Context Menu', description: '长按 / 点击三个点触发底部浮层菜单（危险项/禁用项/分隔线）', category: '弹层', Demo: ContextMenuDemo },
   dialog: { title: 'Dialog', description: 'Dialog：RootPortal + 淡入缩放 + 滚动锁，footer 纵向堆叠', category: '弹层', Demo: DialogDemo },
@@ -1392,4 +1472,4 @@ export const DEMOS: Record<string, DemoEntry> = {
   icons: { title: 'Icons（lucide）', description: 'lucide 图标：SVG mask + currentColor', category: '图标', Demo: IconsDemo },
 }
 
-export const DEMO_CATEGORIES: DemoCategory[] = ['表单', '弹层', '展示', '折叠与导航', '反馈与状态', '容器与排版', '图标', 'AI 对话']
+export const DEMO_CATEGORIES: DemoCategory[] = ['表单', '弹层', '展示', '折叠与导航', '反馈与状态', '容器与排版', '图标', 'AI 对话', '定制组件']

@@ -103,3 +103,12 @@
 - **Batch 3（下一步）**：Select / NativeSelect / Slider / Popover / Tooltip / DropdownMenu(ActionSheet) / InputOTP / Field / Item / Breadcrumb / Pagination / Carousel / Calendar / DatePicker
 - **Batch 4**：Command / Combobox / Sidebar / HoverCard / ContextMenu / CodeBlock / Chart
 - **Batch 5（AI 组件）**：Message / Bubble / Attachment / MessageScroller / Marker / Trace / Questionnaire
+
+## 定制组件（P1-6，touch-first 非 shadcn 直搬）
+
+| 组件 | 状态 | 说明 |
+|---|---|---|
+| useWheel | ✅ | core 无头滚轮逻辑：拖动跟手 + 速度采样 + 惯性投影吸附（inertia=160ms 系数） |
+| WheelPicker | ✅ | 多列滚轮选择器（useWheel 驱动，44px/项，命中带高亮，表头取消/确定；列由外部状态联动实现级联，如年月日） |
+| Segmented | ✅ | 分段控制：flex-1 等分 + SlidingIndicator 滑动指示块 |
+| NumberKeyboard | ✅ | 数字键盘：底部滑入/退场动效 + 安全区 + 删除/小数点/完成键 + 按压反馈 |
