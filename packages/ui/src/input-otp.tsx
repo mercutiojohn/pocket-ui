@@ -1,5 +1,5 @@
 import { Input as TaroInput, Text, View } from '@tarojs/components'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useControllableState } from '@pocket-ui/core'
 
 import { NumberKeyboard } from './number-keyboard.js'
@@ -42,10 +42,14 @@ export function InputOTP({
     onChange: onValueChange,
   })
   const [focused, setFocused] = useState(false)
+  // 记录「打开时已是输满状态」：允许已输满后再点开编辑（删除/修改），只有新输满才自动收起
+  const completeRef = useRef(false)
   const chars = current.slice(0, length).split('')
 
   useEffect(() => {
-    if (numpad && focused && current.length >= length) {
+    if (current.length < length) completeRef.current = false
+    if (numpad && focused && current.length >= length && !completeRef.current) {
+      completeRef.current = true
       setFocused(false)
       onComplete?.(current.slice(0, length))
     }
@@ -62,7 +66,10 @@ export function InputOTP({
       <View
         className='flex items-center gap-2'
         onClick={() => {
-          if (!disabled && numpad) setFocused(true)
+          if (!disabled && numpad) {
+            completeRef.current = current.length >= length
+            setFocused(true)
+          }
         }}
       >
         {Array.from({ length }).map((_, i) => {
