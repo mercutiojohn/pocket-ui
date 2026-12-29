@@ -17,6 +17,7 @@ export { ThemeProvider, useTheme } from './theme.js'
 export type { ThemeProviderProps, ThemeContextValue } from './theme.js'
 export {
   getThemeState,
+  refreshSystemTheme,
   getThemeClassName,
   setThemeName,
   setColorMode,

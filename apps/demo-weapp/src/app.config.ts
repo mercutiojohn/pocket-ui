@@ -1,4 +1,6 @@
 export default defineAppConfig({
+  // 开启微信 DarkMode 适配：wx.getSystemInfoSync().theme / wx.onThemeChange 才反映系统深浅色
+  darkmode: true,
   pages: [
     'pages/index/index',
     'pages/components/index',

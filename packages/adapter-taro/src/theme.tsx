@@ -3,6 +3,7 @@ import { createContext, useContext, useEffect, useMemo } from 'react'
 import type { PropsWithChildren } from 'react'
 
 import {
+  refreshSystemTheme,
   setColorMode,
   setThemeName,
   syncNavigationBar,
@@ -60,6 +61,10 @@ export function ThemeProvider({
     if (mode === undefined) setColorMode(next)
     onModeChange?.(next)
   }
+
+  useEffect(() => {
+    refreshSystemTheme()
+  }, [])
 
   useEffect(() => {
     syncNavigationBar()

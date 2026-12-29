@@ -11,18 +11,29 @@ export interface ThemeState {
 }
 
 const STORAGE_KEY = 'pocket-ui:theme'
-const DEFAULT_STATE: ThemeState = { theme: 'frost', mode: 'light', resolvedMode: 'light' }
+const DEFAULT_STATE: ThemeState = { theme: 'frost', mode: 'system', resolvedMode: 'light' }
 
 let systemListenerBound = false
 const listenerSet = new Set<() => void>()
 
 function readSystemTheme(): ResolvedMode {
   try {
-    const info = Taro.getSystemInfoSync() as any
-    return info && info.theme === 'dark' ? 'dark' : 'light'
+    const api = Taro as any
+    // 小程序需在 app.json 开启 darkmode 才会返回真实系统主题；H5 走 prefers-color-scheme
+    const base = typeof api.getAppBaseInfo === 'function' ? api.getAppBaseInfo() : null
+    const info = base || api.getSystemInfoSync()
+    if (info && (info.theme === 'dark' || info.theme === 'light')) return info.theme
   } catch {
-    return 'light'
+    /* ignore */
   }
+  try {
+    if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    }
+  } catch {
+    /* ignore */
+  }
+  return 'light'
 }
 
 function readStored(): { theme?: string; mode?: ColorMode } {
@@ -52,15 +63,17 @@ export function subscribeTheme(listener: () => void): () => void {
     try {
       const api = Taro as any
       if (typeof api.onThemeChange === 'function') {
-        api.onThemeChange(() => {
-          if (state.mode === 'system') {
-            state = resolve(state.theme, state.mode)
-            notify()
-          }
-        })
+        api.onThemeChange(refreshSystemTheme)
       }
     } catch {
       /* platform has no system theme change event */
+    }
+    try {
+      if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', refreshSystemTheme)
+      }
+    } catch {
+      /* ignore */
     }
   }
   return () => listenerSet.delete(listener)
@@ -77,6 +90,16 @@ function persist() {
 function notify() {
   listenerSet.forEach((l) => l())
   syncNavigationBar()
+}
+
+/** 重新读取系统深浅色（app 启动后系统信息才就绪、或从后台回来时调用） */
+export function refreshSystemTheme() {
+  if (state.mode !== 'system') return
+  const next = readSystemTheme()
+  if (next !== state.resolvedMode) {
+    state = { ...state, resolvedMode: next }
+    notify()
+  }
 }
 
 export function getThemeState(): ThemeState {
