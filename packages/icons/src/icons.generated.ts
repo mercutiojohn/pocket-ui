@@ -63,6 +63,7 @@ export const icons = {
   'wifi': '<path d="M12 20h.01" /><path d="M2 8.82a15 15 0 0 1 20 0" /><path d="M5 12.859a10 10 0 0 1 14 0" /><path d="M8.5 16.429a5 5 0 0 1 7 0" />',
   'battery': '<path d="M22 14v-4" /><rect x="2" y="6" width="16" height="12" rx="2" />',
   'loader-circle': '<path d="M21 12a9 9 0 1 1-6.219-8.56" />',
+  'inbox': '<polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11" />',
 } as const
 
 export type IconName = keyof typeof icons

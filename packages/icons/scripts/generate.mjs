@@ -18,7 +18,7 @@ const NAMES = [
   'pencil', 'trash', 'copy', 'share', 'download', 'upload', 'external-link',
   'funnel', 'sliders-horizontal', 'image', 'camera', 'map-pin', 'phone', 'mail',
   'play', 'pause', 'shopping-cart', 'credit-card', 'ticket', 'qr-code', 'scan',
-  'volume-2', 'volume-x', 'wifi', 'battery', 'loader-circle',
+  'volume-2', 'volume-x', 'wifi', 'battery', 'loader-circle', 'inbox',
 ]
 
 const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;')

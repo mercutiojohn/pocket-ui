@@ -71,8 +71,9 @@ pnpm build:weapp
 ## Phase 1 进展
 
 - core hooks：useControllableState / useDisclosure / usePresence / useScrollLock / useDismissable / useRovingIndex / useDragGesture(JS)
-- 已搬并移动端适配的 shadcn 组件：Button、Dialog、Input/Textarea/Label、Switch、Checkbox、RadioGroup、Segmented（flex-1 等分 + 滑动指示块）、Badge、Skeleton、Avatar、Separator、Card；BottomSheet（WXS）
-- 图标：@pocket-ui/icons（lucide-static）
+- 已搬并移动端适配的 shadcn 组件（Batch 1+2，33 个家族）：Button/ButtonGroup、Dialog/AlertDialog、BottomSheet(Sheet/Drawer)、Toast（队列）、Input/Textarea/Label、Switch、Checkbox、RadioGroup、Segmented、Accordion、Collapsible、Tabs、Toggle/ToggleGroup、Alert、Progress、Spinner、Empty、Kbd、Badge、Skeleton、Avatar、Separator、Card、Table、ScrollArea、AspectRatio、Typography
+- 图标：@pocket-ui/icons（lucide-static，64 图标）
+- **shadcn 全量覆盖清单与批次计划**：`docs/shadcn-coverage.md`
 - 演示：首页入口 → 组件展台 `pages/components/index`、弹层 Spike `pages/portal/index`
 
 ## 待验证 / 已知限制

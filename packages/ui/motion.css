@@ -80,3 +80,33 @@
 .pocket-dialog-exit {
   animation: pocket-dialog-out 200ms ease both;
 }
+
+@keyframes pocket-toast-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pocket-toast-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+.pocket-toast-enter {
+  animation: pocket-toast-in 200ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.pocket-toast-exit {
+  animation: pocket-toast-out 200ms ease both;
+}

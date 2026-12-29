@@ -1,0 +1,102 @@
+# shadcn/ui 全量组件覆盖清单（pocket-ui）
+
+> 对照 shadcn/ui Components 目录（2026-12）。路线：**先搬 shadcn → 移动端 / 触屏适配（参考 Vant 触摸实现）→ 自定义组件**。
+> 状态：✅ 已搬并适配（模拟器验证）｜🚧 进行中｜📋 计划搬（已定移动端方案）｜🔀 移动替代映射｜— 桌面专属不搬（写明替代）
+
+## 已覆盖（33 个家族）
+
+| shadcn 组件 | 状态 | 我们的实现 / 说明 |
+|---|---|---|
+| Accordion | ✅ | `Accordion/Item/Trigger/Content`（single/multiple，chevron 旋转） |
+| Alert | ✅ | `Alert/AlertTitle/AlertDescription`（default / destructive） |
+| Alert Dialog | ✅ | `AlertDialog`（Dialog 变体，操作区纵向通栏） |
+| Aspect Ratio | ✅ | `AspectRatio`（padding-bottom 比例盒） |
+| Avatar | ✅ | `Avatar`（图/回退字） |
+| Badge | ✅ | `Badge` cva 4 variants |
+| Button | ✅ | `Button` cva 5 variants × 3 sizes（88rpx+，hover-class 按压反馈） |
+| Button Group | ✅ | `ButtonGroup`（触屏形态：横向 gap，不做桌面连体边框） |
+| Card | ✅ | `Card/Header/Title/Description/Content/Footer` |
+| Checkbox | ✅ | `Checkbox`（lucide check 图标） |
+| Collapsible | ✅ | `Collapsible/Trigger/Content`（useDisclosure） |
+| Dialog | ✅ | `Dialog`（RootPortal + 淡入缩放 + usePresence 退场 + 滚动锁；footer 纵向堆叠） |
+| Drawer / Sheet | ✅ | 由 `BottomSheet` 承担（`Sheet`/`Drawer` 别名导出；WXS 渲染层拖拽 + 滑入滑出 + 拖拽接续关闭） |
+| Empty | ✅ | `Empty`（图标 + 标题 + 描述 + 操作） |
+| Input | ✅ | `Input`（受控/非受控统一，h-12） |
+| Kbd | ✅ | `Kbd` |
+| Label | ✅ | `Label` |
+| Progress | ✅ | `Progress`（0-100） |
+| Radio Group | ✅ | `RadioGroup/RadioGroupItem`（context 受控） |
+| Scroll Area | ✅ | `ScrollArea`（Taro ScrollView 封装） |
+| Separator | ✅ | `Separator`（横/纵） |
+| Skeleton | ✅ | `Skeleton` |
+| Spinner | ✅ | `Spinner`（lucide loader-circle + animate-spin） |
+| Switch | ✅ | `Switch`（受控/非受控 + 按压反馈） |
+| Table | ✅ | `Table/Header/Body/Row/Head/Cell/Caption`（轻量 View 表格） |
+| Tabs | ✅ | `Tabs/List/Trigger/Content`（context 切换） |
+| Textarea | ✅ | `Textarea` |
+| Toast | ✅ | `ToastProvider/useToast` + core `useToastQueue`（队列/替换/自动消失/堆叠 + 动效） |
+| Toggle | ✅ | `Toggle`（variant × size，pressed 态） |
+| Toggle Group | ✅ | `ToggleGroup/ToggleGroupItem`（single/multiple） |
+| Typography | ✅ | `H1-H4/P/Lead/Muted/Blockquote/InlineCode` |
+| （定制）Segmented | ✅ | touch-first 分段控制（flex-1 等分 + 滑动指示块） |
+| （图标）lucide | ✅ | `@pocket-ui/icons`：lucide-static SVG → CSS mask + currentColor，64 图标 |
+
+## 📋 计划搬（已定移动端适配方向）
+
+| shadcn 组件 | 方案 |
+|---|---|
+| Attachment | 聊天附件卡（媒体缩略图 + 文件名/大小 + 上传状态/操作） |
+| Breadcrumb | 移动端精简：返回 + 末级标题，或横向滚动路径 |
+| Bubble | 聊天气泡（对齐/分组/变体） |
+| Calendar | `useCalendarRange`：单选/区间拖选/禁用日 |
+| Carousel | Taro Swiper + 自绘指示器（手势） |
+| Chart | 小程序无 Recharts：Canvas 2D 轻量图表（后续） |
+| Code Block | 等宽 Text + 复制按钮（语法高亮后置） |
+| Combobox | Input + 列表弹层（搜索/过滤） |
+| Command | 全屏搜索命令面板（移动端形态） |
+| Date Picker | Calendar + BottomSheet；或滚轮选择 |
+| Field | Label + control + 描述/错误 组合，Form 地基 |
+| Hover Card | 移动端 = 点按 Popover |
+| Input Group | Input 前后缀 addon/按钮 |
+| Input OTP | 6 格验证码（受控序列 + 自动聚焦） |
+| Item | 通用列表项（media/title/description/actions） |
+| Marker | 对话内联状态/分隔标记（AI 组件） |
+| Message | 聊天消息容器（头像/头尾/对齐） |
+| Message Scroller | 聊天滚动容器（锚定/回到底部/加载历史） |
+| Native Select | Taro Picker 封装（原生滚轮） |
+| Pagination | 移动端精简：上一页/页码/下一页 + 上拉加载 |
+| Popover | RootPortal + 锚点定位（上下自动避让） |
+| Questionnaire | 多步问卷（单选/多选/问答/可跳过） |
+| Select | 底部弹出选择器（列表/Picker 两种形态） |
+| Sidebar | 移动端抽屉导航（BottomSheet 菜单 / Drawer） |
+| Slider | 触摸拖拽（WXS driver + JS fallback，步进/双滑块） |
+| Tooltip | 长按显示 + 锚点定位 |
+| Trace | AI 思考/工具调用折叠（基于 Collapsible） |
+
+## 🔀 移动替代映射
+
+| shadcn 组件 | 处理 |
+|---|---|
+| Context Menu | 长按 → ActionSheet / 自定义 Menu（计划） |
+| Dropdown Menu | 底部 ActionSheet / 弹出菜单（计划） |
+| Hover Card | 点按 Popover |
+| Sidebar | 抽屉导航（BottomSheet） |
+| Data Table | 不搬 TanStack 桌面表：移动端用 列表/卡片 + 排序筛选（计划 `DataList`） |
+
+## — 桌面专属不搬
+
+| shadcn 组件 | 说明 |
+|---|---|
+| Menubar | 桌面应用菜单栏，小程序无此形态 |
+| Navigation Menu | 桌面站点导航；移动端用 Tabbar/页面导航 |
+| Resizable | 桌面分栏拖拽，无对应移动场景 |
+| Context Menu（原形态） | 右键菜单不存在，见移动替代 |
+| Direction | RTL Provider，低优先（小程序默认 LTR） |
+
+## 批次计划
+
+- **Batch 1（已完成）**：Button / Dialog / Input / Textarea / Label / Switch / Checkbox / RadioGroup / Segmented / Badge / Skeleton / Avatar / Separator / Card / BottomSheet
+- **Batch 2（已完成）**：Toast / Accordion / Alert / AlertDialog / AspectRatio / Collapsible / Empty / Kbd / Progress / Spinner / Table / Tabs / Toggle / ToggleGroup / ButtonGroup / Typography / ScrollArea / Sheet / Drawer
+- **Batch 3（下一步）**：Select / NativeSelect / Slider / Popover / Tooltip / DropdownMenu(ActionSheet) / InputOTP / Field / Item / Breadcrumb / Pagination / Carousel / Calendar / DatePicker
+- **Batch 4**：Command / Combobox / Sidebar / HoverCard / ContextMenu / CodeBlock / Chart
+- **Batch 5（AI 组件）**：Message / Bubble / Attachment / MessageScroller / Marker / Trace / Questionnaire
