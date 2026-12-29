@@ -24,11 +24,16 @@ export function List({ className, children }: ListProps) {
 export interface ListItemProps {
   title?: string
   description?: string
-  /** 右侧附加文案（如状态/数量） */
+  /** 右侧附加纯文本（如状态/数量；复杂内容用 right slot） */
   extra?: string
+  /** 右侧任意 slot：Button / Switch / Checkbox / ContextMenu(三个点) / 纯文本 等 */
+  right?: any
+  /** 左侧 slot（图标 / Checkbox 等） */
+  leading?: any
   showArrow?: boolean
   disabled?: boolean
   className?: string
+  /** 只有传了 onClick 才视为可点行（有按压底色反馈 + 右侧箭头常配） */
   onClick?: () => void
   /** 由 List 注入 */
   __last?: boolean
@@ -40,6 +45,8 @@ export function ListItem({
   title,
   description,
   extra,
+  right,
+  leading,
   showArrow,
   disabled,
   className,
@@ -47,6 +54,7 @@ export function ListItem({
   __last,
   children,
 }: ListItemProps) {
+  const pressable = !!onClick && !disabled
   return (
     <View
       className={cn(
@@ -55,20 +63,22 @@ export function ListItem({
         disabled && 'opacity-50',
         className
       )}
-      hoverClass={disabled ? 'none' : 'pp-row'}
+      hoverClass={pressable ? 'pp-row' : 'none'}
       hoverStartTime={10}
       hoverStayTime={60}
       onClick={() => {
-        if (!disabled) onClick?.()
+        if (pressable) onClick?.()
       }}
     >
+      {leading ? <View className='flex items-center'>{leading}</View> : null}
       <View className='flex min-w-0 flex-1 flex-col'>
         {title ? <Text className='text-sm font-medium text-card-foreground'>{title}</Text> : null}
         {description ? <Text className='mt-0.5 text-xs text-muted-foreground'>{description}</Text> : null}
         {children}
       </View>
-      <View className='flex items-center gap-1'>
+      <View className='flex items-center gap-2'>
         {extra ? <Text className='text-xs text-muted-foreground'>{extra}</Text> : null}
+        {right}
         {showArrow ? <Icon name='chevron-right' size={16} className='text-muted-foreground' /> : null}
       </View>
     </View>

@@ -1,6 +1,6 @@
 import { RootPortal, Text, View } from '@tarojs/components'
 import Taro from '@tarojs/taro'
-import { useDismissable, usePresence, useScrollLock } from '@pocket-ui/core'
+import { useOverlay } from '@pocket-ui/primitives'
 
 import { cn } from './cn.js'
 
@@ -17,17 +17,9 @@ export interface DialogProps {
   footer?: any
 }
 
-/** Dialog（shadcn 居中弹窗；RootPortal + 淡入缩放 + 滚动锁 + Esc/遮罩关闭） */
+/** Dialog（shadcn 居中弹窗；overlay 逻辑来自 primitives/useOverlay：退场 + 滚动锁 + Esc/遮罩关闭） */
 export function Dialog({ open, onOpenChange, title, description, className, children, footer }: DialogProps) {
-  const { mounted, exiting } = usePresence(open, MOTION_MS)
-  const { catchMove } = useScrollLock(mounted)
-  useDismissable({
-    open,
-    onDismiss: () => {
-      if (!exiting) onOpenChange(false)
-    },
-  })
-
+  const { mounted, exiting, catchMove, close } = useOverlay({ open, onOpenChange, motionMs: MOTION_MS })
   if (!mounted) return null
 
   const content = (
@@ -35,9 +27,7 @@ export function Dialog({ open, onOpenChange, title, description, className, chil
       <View
         className={cn('absolute inset-0 bg-black/60', exiting ? 'pocket-overlay-exit' : 'pocket-overlay-enter')}
         catchMove={catchMove}
-        onClick={() => {
-          if (!exiting) onOpenChange(false)
-        }}
+        onClick={close}
       />
       <View
         className={cn(

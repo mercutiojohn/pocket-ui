@@ -1,16 +1,7 @@
 import { Text, View } from '@tarojs/components'
-import { createContext, useContext, useMemo } from 'react'
-import { useControllableState } from '@pocket-ui/core'
+import { RadioGroupRoot, useRadioGroupItem } from '@pocket-ui/primitives'
 
 import { cn } from './cn.js'
-
-interface RadioGroupContextValue {
-  value: string
-  setValue: (value: string) => void
-  disabled?: boolean
-}
-
-const RadioGroupContext = createContext<RadioGroupContextValue | null>(null)
 
 export interface RadioGroupProps {
   value?: string
@@ -21,20 +12,12 @@ export interface RadioGroupProps {
   onValueChange?: (value: string) => void
 }
 
-export function RadioGroup({ value, defaultValue = '', disabled, className, children, onValueChange }: RadioGroupProps) {
-  const [current, setValue] = useControllableState<string>({
-    value,
-    defaultValue,
-    onChange: onValueChange,
-  })
-  const ctx = useMemo<RadioGroupContextValue>(
-    () => ({ value: current, setValue, disabled }),
-    [current, setValue, disabled]
-  )
+/** 样式层：无头状态来自 @pocket-ui/primitives 的 RadioGroupRoot */
+export function RadioGroup({ value, defaultValue, disabled, className, children, onValueChange }: RadioGroupProps) {
   return (
-    <RadioGroupContext.Provider value={ctx}>
+    <RadioGroupRoot value={value} defaultValue={defaultValue} disabled={disabled} onValueChange={onValueChange}>
       <View className={cn('flex flex-col gap-1', className)}>{children}</View>
-    </RadioGroupContext.Provider>
+    </RadioGroupRoot>
   )
 }
 
@@ -46,16 +29,11 @@ export interface RadioGroupItemProps {
 }
 
 export function RadioGroupItem({ value, disabled, className, children }: RadioGroupItemProps) {
-  const ctx = useContext(RadioGroupContext)
-  if (!ctx) throw new Error('RadioGroupItem must be used within <RadioGroup>')
-  const checked = ctx.value === value
-  const isDisabled = disabled || ctx.disabled
+  const { checked, disabled: isDisabled, select } = useRadioGroupItem(value, disabled)
   return (
     <View
       className={cn('flex h-11 items-center gap-2', isDisabled && 'opacity-50', className)}
-      onClick={() => {
-        if (!isDisabled) ctx.setValue(value)
-      }}
+      onClick={select}
       hoverClass='pocket-pressed'
       hoverStartTime={10}
       hoverStayTime={60}

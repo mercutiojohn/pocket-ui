@@ -1,22 +1,12 @@
 import { Text, View } from '@tarojs/components'
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { useControllableState } from '@pocket-ui/core'
+import { createContext, useContext } from 'react'
+import { TabsRoot, useTabs, useTabsTrigger } from '@pocket-ui/primitives'
 
 import { SlidingIndicator } from './sliding-indicator.js'
 import { cn } from './cn.js'
 
 type TabsVariant = 'line' | 'pill'
-
-interface TabsContextValue {
-  value: string
-  setValue: (value: string) => void
-  variant: TabsVariant
-  order: string[]
-  register: (value: string) => void
-  unregister: (value: string) => void
-}
-
-const TabsContext = createContext<TabsContextValue | null>(null)
+const TabsVariantContext = createContext<TabsVariant>('line')
 
 export interface TabsProps {
   value?: string
@@ -28,31 +18,22 @@ export interface TabsProps {
   children?: any
 }
 
-export function Tabs({ value, defaultValue = '', onValueChange, variant = 'line', className, children }: TabsProps) {
-  const [current, setValue] = useControllableState<string>({ value, defaultValue, onChange: onValueChange })
-  const [order, setOrder] = useState<string[]>([])
-  const register = useCallback((v: string) => {
-    setOrder((prev) => (prev.includes(v) ? prev : [...prev, v]))
-  }, [])
-  const unregister = useCallback((v: string) => {
-    setOrder((prev) => prev.filter((x) => x !== v))
-  }, [])
-  const ctx = useMemo(
-    () => ({ value: current, setValue, variant, order, register, unregister }),
-    [current, setValue, variant, order, register, unregister]
-  )
+/** 样式层：无头状态来自 @pocket-ui/primitives 的 TabsRoot */
+export function Tabs({ variant = 'line', className, children, ...root }: TabsProps) {
   return (
-    <TabsContext.Provider value={ctx}>
-      <View className={cn('w-full', className)}>{children}</View>
-    </TabsContext.Provider>
+    <TabsVariantContext.Provider value={variant}>
+      <TabsRoot {...root}>
+        <View className={cn('w-full', className)}>{children}</View>
+      </TabsRoot>
+    </TabsVariantContext.Provider>
   )
 }
 
 export function TabsList({ className, children }: { className?: string; children?: any }) {
-  const ctx = useContext(TabsContext)
-  if (!ctx) throw new Error('TabsList must be used within <Tabs>')
-  const index = ctx.order.indexOf(ctx.value)
-  const line = ctx.variant === 'line'
+  const { value, order } = useTabs()
+  const variant = useContext(TabsVariantContext)
+  const index = order.indexOf(value)
+  const line = variant === 'line'
   return (
     <View
       className={cn(
@@ -61,8 +42,8 @@ export function TabsList({ className, children }: { className?: string; children
         className
       )}
     >
-      {ctx.order.length > 0 && index >= 0 ? (
-        <SlidingIndicator count={ctx.order.length} index={index} variant={line ? 'line' : 'pill'} />
+      {order.length > 0 && index >= 0 ? (
+        <SlidingIndicator count={order.length} index={index} variant={line ? 'line' : 'pill'} />
       ) : null}
       {children}
     </View>
@@ -70,15 +51,9 @@ export function TabsList({ className, children }: { className?: string; children
 }
 
 export function TabsTrigger({ value, disabled, className, children }: { value: string; disabled?: boolean; className?: string; children?: any }) {
-  const ctx = useContext(TabsContext)
-  if (!ctx) throw new Error('TabsTrigger must be used within <Tabs>')
-  const { register, unregister } = ctx
-  useEffect(() => {
-    register(value)
-    return () => unregister(value)
-  }, [value, register, unregister])
-  const active = ctx.value === value
-  const line = ctx.variant === 'line'
+  const variant = useContext(TabsVariantContext)
+  const { active, select } = useTabsTrigger(value, disabled)
+  const line = variant === 'line'
   return (
     <View
       className={cn(
@@ -87,9 +62,7 @@ export function TabsTrigger({ value, disabled, className, children }: { value: s
         disabled && 'opacity-50',
         className
       )}
-      onClick={() => {
-        if (!disabled) ctx.setValue(value)
-      }}
+      onClick={select}
       hoverClass='pocket-pressed'
       hoverStartTime={10}
       hoverStayTime={60}
@@ -100,8 +73,7 @@ export function TabsTrigger({ value, disabled, className, children }: { value: s
 }
 
 export function TabsContent({ value, className, children }: { value: string; className?: string; children?: any }) {
-  const ctx = useContext(TabsContext)
-  if (!ctx) throw new Error('TabsContent must be used within <Tabs>')
-  if (ctx.value !== value) return null
+  const { value: current } = useTabs()
+  if (current !== value) return null
   return <View className={cn('mt-3', className)}>{children}</View>
 }

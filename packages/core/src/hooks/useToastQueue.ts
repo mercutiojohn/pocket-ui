@@ -34,6 +34,8 @@ export interface UseToastQueueReturn {
   toasts: ToastItem[]
   toast: (options: ToastOptions) => string
   dismiss: (id?: string) => void
+  /** 立即移除（滑动手势自行播放完退场动画后调用） */
+  remove: (id: string) => void
 }
 
 /**
@@ -70,6 +72,14 @@ export function useToastQueue(options: UseToastQueueOptions = {}): UseToastQueue
       })
     },
     [clearTimers, exitMs]
+  )
+
+  const remove = useCallback(
+    (id: string) => {
+      clearTimers(id)
+      setToasts((cur) => cur.filter((t) => t.id !== id))
+    },
+    [clearTimers]
   )
 
   const toast = useCallback(
@@ -113,5 +123,5 @@ export function useToastQueue(options: UseToastQueueOptions = {}): UseToastQueue
     }
   }, [])
 
-  return { toasts, toast, dismiss }
+  return { toasts, toast, dismiss, remove }
 }

@@ -1,20 +1,12 @@
 import { Text, View } from '@tarojs/components'
-import { createContext, useContext, useMemo, useState } from 'react'
+import { AccordionItemState, AccordionRoot, useAccordionItem } from '@pocket-ui/primitives'
+import type { AccordionType } from '@pocket-ui/primitives'
 import { Icon } from '@pocket-ui/icons'
 
 import { cn } from './cn.js'
 
-interface AccordionContextValue {
-  openValues: string[]
-  toggle: (value: string) => void
-}
-
-const AccordionContext = createContext<AccordionContextValue | null>(null)
-const ItemContext = createContext<string>('')
-
 export interface AccordionProps {
-  /** single 手风琴互斥；multiple 可多开 */
-  type?: 'single' | 'multiple'
+  type?: AccordionType
   value?: string[]
   defaultValue?: string[]
   onValueChange?: (values: string[]) => void
@@ -22,50 +14,29 @@ export interface AccordionProps {
   children?: any
 }
 
-export function Accordion({ type = 'single', value, defaultValue = [], onValueChange, className, children }: AccordionProps) {
-  const [inner, setInner] = useState<string[]>(defaultValue)
-  const openValues = value ?? inner
-  const ctx = useMemo<AccordionContextValue>(
-    () => ({
-      openValues,
-      toggle: (v: string) => {
-        const isOpen = openValues.includes(v)
-        let next: string[]
-        if (type === 'multiple') {
-          next = isOpen ? openValues.filter((x) => x !== v) : [...openValues, v]
-        } else {
-          next = isOpen ? [] : [v]
-        }
-        if (value === undefined) setInner(next)
-        onValueChange?.(next)
-      },
-    }),
-    [openValues, type, value, onValueChange]
-  )
+/** 样式层：无头状态来自 @pocket-ui/primitives 的 AccordionRoot */
+export function Accordion({ type = 'single', value, defaultValue, onValueChange, className, children }: AccordionProps) {
   return (
-    <AccordionContext.Provider value={ctx}>
+    <AccordionRoot type={type} value={value} defaultValue={defaultValue} onValueChange={onValueChange}>
       <View className={cn('w-full', className)}>{children}</View>
-    </AccordionContext.Provider>
+    </AccordionRoot>
   )
 }
 
 export function AccordionItem({ value, className, children }: { value: string; className?: string; children?: any }) {
   return (
-    <ItemContext.Provider value={value}>
+    <AccordionItemState value={value}>
       <View className={cn('border-b border-border', className)}>{children}</View>
-    </ItemContext.Provider>
+    </AccordionItemState>
   )
 }
 
 export function AccordionTrigger({ className, children }: { className?: string; children?: any }) {
-  const ctx = useContext(AccordionContext)
-  const value = useContext(ItemContext)
-  if (!ctx) throw new Error('AccordionTrigger must be used within <Accordion>')
-  const open = ctx.openValues.includes(value)
+  const { open, toggle } = useAccordionItem()
   return (
     <View
       className={cn('flex min-h-11 items-center justify-between py-3', className)}
-      onClick={() => ctx.toggle(value)}
+      onClick={toggle}
       hoverClass='pocket-pressed'
       hoverStartTime={10}
       hoverStayTime={60}
@@ -79,10 +50,7 @@ export function AccordionTrigger({ className, children }: { className?: string; 
 }
 
 export function AccordionContent({ className, children }: { className?: string; children?: any }) {
-  const ctx = useContext(AccordionContext)
-  const value = useContext(ItemContext)
-  if (!ctx) throw new Error('AccordionContent must be used within <Accordion>')
-  const open = ctx.openValues.includes(value)
+  const { open } = useAccordionItem()
   return (
     <View
       className='grid overflow-hidden'

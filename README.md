@@ -15,7 +15,7 @@ packages/
   tokens/             tokens.json → tokens.css（shadcn 语义变量）+ tailwind-preset.cjs + TS
   core/               无头核心 hooks（useControllableState / useDisclosure）
   adapter-taro/       Taro 适配层（ThemeProvider / useTheme；Portal / GestureDriver 随后）
-  primitives/         无头原语（Disclosure）
+  primitives/         无头原语：Disclosure / CollapsibleState / TabsRoot / AccordionRoot / RadioGroupRoot / ToggleGroupRoot / useOverlay
   icons/              lucide 图标（lucide-static SVG → mask 图标组件，currentColor 着色，63 个常用图标）
   ui/                 ShadCN 风格样式层：Button / BottomSheet / Dialog / Input / Textarea / Switch /
                       Checkbox / RadioGroup / Segmented / Badge / Skeleton / Avatar / Separator / Card
@@ -67,6 +67,12 @@ pnpm build:weapp
 | POC-5 Skyline | 配置门槛高、自动化工具不兼容、与 WXS 基线冲突 → Phase 1 不投入 | ADR-0003 |
 | POC-6 tokens/ThemeProvider | 全量 shadcn token、双主题、ThemeProvider/useTheme 模拟器实测切换；对比度/触控目标门禁 | MERC-421 |
 | POC-7 BottomSheet | RootPortal + overlay + 原生 pocket-sheet（WXS 拖拽 + slot 内容）；打开/点遮罩关闭实测；WXS 拖拽逻辑在 raw spike 实测 | MERC-422 |
+
+## 架构约定：无头层（primitives）
+
+- `core`：与端无关的 hooks（useControllableState / useDisclosure / usePresence / useScrollLock / useDismissable / useRovingIndex / useDragGesture / useToastQueue）
+- `primitives`：无头状态与 context —— `Disclosure`、`CollapsibleState(+useCollapsible)`、`TabsRoot(+useTabs/useTabsTrigger)`、`AccordionRoot/AccordionItemState(+useAccordion/useAccordionItem)`、`RadioGroupRoot(+useRadioGroup/useRadioGroupItem)`、`ToggleGroupRoot(+useToggleGroup/useToggleGroupItem)`、`useOverlay`（presence 退场 + 滚动锁 + Esc/遮罩关闭）
+- `ui`：只负责样式与结构（Tabs/Accordion/RadioGroup/ToggleGroup/Dialog/ContextMenu/BottomSheet 均已改为消费 primitives）
 
 ## Phase 1 进展
 

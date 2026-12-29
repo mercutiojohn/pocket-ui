@@ -2,7 +2,7 @@ import { RootPortal, Text, View } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import { usePresence } from '@pocket-ui/core'
+import { useOverlay } from '@pocket-ui/primitives'
 
 import { cn } from './cn.js'
 
@@ -25,10 +25,10 @@ interface SheetSettlePayload {
 /**
  * BottomSheet（weapp 用原生 pocket-sheet 组件 + WXS 渲染层拖拽；H5 走纯视图）。
  * 使用页面的 usingComponents 需要注册：'pocket-sheet': '<path>/native/pocket-sheet/index'。
- * 动效类在 @pocket-ui/ui/motion.css（滑入滑出 + 遮罩淡入淡出）。
+ * overlay 逻辑（presence 退场 + 滚动锁 + Esc/遮罩关闭）来自 primitives/useOverlay。
  */
 export function BottomSheet({ open, onOpenChange, title, className, children }: BottomSheetProps) {
-  const { mounted, exiting } = usePresence(open, MOTION_MS)
+  const { mounted, exiting, catchMove, close } = useOverlay({ open, onOpenChange, motionMs: MOTION_MS })
   const [dragClosing, setDragClosing] = useState(false)
 
   useEffect(() => {
@@ -64,9 +64,8 @@ export function BottomSheet({ open, onOpenChange, title, className, children }: 
     <View className='fixed inset-0 z-50'>
       <View
         className={cn('pocket-sheet-overlay absolute inset-0 bg-black/60', overlayCls)}
-        onClick={() => {
-          if (!exiting) onOpenChange(false)
-        }}
+        catchMove={catchMove}
+        onClick={close}
       />
       <View className={cn('absolute bottom-0 left-0 right-0', panelCls)}>
         {isWeapp ? (

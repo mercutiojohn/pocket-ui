@@ -367,14 +367,37 @@ function SeparatorDemo() {
 
 function ListDemo() {
   const [last, setLast] = useState('-')
+  const [sw, setSw] = useState(true)
+  const [chk, setChk] = useState(false)
   return (
     <View className='flex flex-col gap-3'>
       <List>
-        <ListItem title='账户资料' description='头像、昵称' showArrow onClick={() => setLast('账户资料')} />
-        <ListItem title='通知设置' description='推送与提醒' extra='已开启' showArrow onClick={() => setLast('通知设置')} />
+        <ListItem title='账户资料' description='跳转行：onClick + 箭头' showArrow onClick={() => setLast('账户资料')} />
+        <ListItem title='纯文本右侧' extra='v1.0.0' />
+        <ListItem title='右侧 Button' description='操作型行' right={<Button size='sm' variant='outline'>管理</Button>} />
+        <ListItem title='右侧 Switch' description='非跳转项' right={<Switch checked={sw} onCheckedChange={setSw} />} />
+        <ListItem title='右侧 Checkbox' right={<Checkbox checked={chk} onCheckedChange={setChk} />} />
+        <ListItem
+          title='右侧 ContextMenu（三个点）'
+          right={
+            <ContextMenu
+              trigger='click'
+              items={[
+                { label: '编辑', value: 'edit', icon: 'pencil' },
+                { label: '删除', value: 'delete', destructive: true },
+              ]}
+              onSelect={setLast}
+            >
+              <View className='flex h-11 w-11 items-center justify-center'>
+                <Icon name='ellipsis' size={18} className='text-muted-foreground' />
+              </View>
+            </ContextMenu>
+          }
+        />
+        <ListItem title='左侧 Checkbox' leading={<Checkbox checked={chk} onCheckedChange={setChk} />} description='leading slot' />
         <ListItem title='不可用项' description='展示禁用态' disabled />
       </List>
-      <Text className='text-sm text-muted-foreground'>上次点击：{last}</Text>
+      <Text className='text-sm text-muted-foreground'>上次操作：{last}（开关 {sw ? '开' : '关'} / 勾选 {chk ? '是' : '否'}）</Text>
     </View>
   )
 }
@@ -673,12 +696,12 @@ export const DEMOS: Record<string, DemoEntry> = {
   'alert-dialog': { title: 'Alert Dialog', description: '需要用户响应的打断式弹窗（操作区纵向通栏）', category: '弹层', Demo: AlertDialogDemo },
   'bottom-sheet': { title: 'BottomSheet', description: '底部弹层：RootPortal + 原生 pocket-sheet（WXS 拖拽）+ 进出场动效', category: '弹层', Demo: BottomSheetDemo },
   sheet: { title: 'Sheet / Drawer', description: 'Sheet / Drawer（移动端由 BottomSheet 承担）', category: '弹层', Demo: SheetDemo },
-  toast: { title: 'Toast', description: 'Toast 队列（并发/替换/自动消失 + 动效）', category: '弹层', Demo: ToastDemo },
+  toast: { title: 'Toast', description: 'Toast 队列（并发/替换/自动消失 + 底部上滑动效）', category: '弹层', Demo: ToastDemo },
   badge: { title: 'Badge', description: '徽标：cva 4 variants', category: '展示', Demo: BadgeDemo },
   skeleton: { title: 'Skeleton', description: '骨架屏占位', category: '展示', Demo: SkeletonDemo },
   avatar: { title: 'Avatar', description: '头像（图/回退字）', category: '展示', Demo: AvatarDemo },
   separator: { title: 'Separator', description: '分隔线（横/纵）', category: '展示', Demo: SeparatorDemo },
-  list: { title: 'List', description: '列表与列表项（触屏 56px 行高，底色按压反馈）', category: '展示', Demo: ListDemo },
+  list: { title: 'List', description: '列表与列表项：跳转行 / 右侧 slot（ctx menu、btn、switch、checkbox、纯文本）', category: '展示', Demo: ListDemo },
   card: { title: 'Card', description: '卡片家族：Header/Title/Description/Content/Footer', category: '展示', Demo: CardDemo },
   accordion: { title: 'Accordion', description: '手风琴（single/multiple），滑动展开收起', category: '折叠与导航', Demo: AccordionDemo },
   collapsible: { title: 'Collapsible', description: '无头状态来自 primitives/CollapsibleState，滑动展开收起', category: '折叠与导航', Demo: CollapsibleDemo },
