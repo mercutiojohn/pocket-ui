@@ -12,6 +12,7 @@ export interface NativeSelectProps {
   onValueChange?: (value: string) => void
   placeholder?: string
   disabled?: boolean
+  bordered?: boolean
   className?: string
 }
 
@@ -23,6 +24,7 @@ export function NativeSelect({
   onValueChange,
   placeholder = '请选择',
   disabled,
+  bordered = true,
   className,
 }: NativeSelectProps) {
   const [inner, setInner] = useState(defaultValue)
@@ -48,7 +50,8 @@ export function NativeSelect({
     >
       <View
         className={cn(
-          'flex h-12 w-full items-center justify-between rounded-md border border-input bg-background px-3',
+          'flex h-12 w-full items-center justify-between rounded-md bg-background px-3',
+          bordered ? 'border border-input' : '',
           disabled && 'opacity-50',
           className
         )}

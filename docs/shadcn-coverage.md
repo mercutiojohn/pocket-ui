@@ -23,7 +23,7 @@
 | Dialog | ✅ | `Dialog`（RootPortal + 淡入缩放 + usePresence 退场 + 滚动锁；footer 纵向堆叠） |
 | Drawer / Sheet | ✅ | 由 `BottomSheet` 承担（`Sheet`/`Drawer` 别名导出；WXS 渲染层拖拽 + 滑入滑出 + 拖拽接续关闭） |
 | Empty | ✅ | `Empty`（图标 + 标题 + 描述 + 操作） |
-| Input | ✅ | `Input`（受控/非受控统一，h-12） |
+| Input | ✅ | `Input`（外边框 View 包裹 + 透明原生输入；受控/非受控统一，h-12） |
 | Attachment | ✅ | `Attachment`（缩略图/文件图标 + 状态/进度 + 移除） |
 | Bubble | ✅ | `Bubble`（variants × align） |
 | Marker | ✅ | `Marker`（对话内联标记/分隔条） |

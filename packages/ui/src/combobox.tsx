@@ -20,6 +20,7 @@ export interface ComboboxProps {
   onValueChange?: (value: string) => void
   placeholder?: string
   emptyText?: string
+  bordered?: boolean
   className?: string
 }
 
@@ -31,6 +32,7 @@ export function Combobox({
   onValueChange,
   placeholder = '搜索或选择…',
   emptyText = '无匹配项',
+  bordered = true,
   className,
 }: ComboboxProps) {
   const [current, setCurrent] = useControllableState<string>({ value, defaultValue, onChange: onValueChange })
@@ -46,7 +48,7 @@ export function Combobox({
 
   return (
     <View className={cn('relative w-full', className)}>
-      <View className='flex h-12 w-full items-center gap-2 rounded-md border border-input bg-background px-3'>
+      <View className={cn('flex h-12 w-full items-center gap-2 rounded-md bg-background px-3', bordered ? 'border border-input' : '')}>
         <Icon name='search' size={16} className='text-muted-foreground' />
         <View className='min-w-0 flex-1'>
           <Input

@@ -13,6 +13,7 @@ type CommonProps = {
   disabledDate?: (iso: string) => boolean
   minDate?: string
   maxDate?: string
+  bordered?: boolean
   className?: string
 }
 
@@ -27,7 +28,7 @@ export type DatePickerProps = CommonProps &
  * 使用页面的 usingComponents 需要注册：'pocket-sheet': '<path>/native/pocket-sheet/index'。
  */
 export function DatePicker(props: DatePickerProps) {
-  const { placeholder = '选择日期', title = '选择日期', disabledDate, minDate, maxDate, className } = props
+  const { placeholder = '选择日期', title = '选择日期', disabledDate, minDate, maxDate, bordered = true, className } = props
   const mode = props.mode ?? 'single'
   const [open, setOpen] = useState(false)
 
@@ -42,7 +43,8 @@ export function DatePicker(props: DatePickerProps) {
     <View>
       <View
         className={cn(
-          'flex h-12 w-full items-center justify-between rounded-md border border-input bg-background px-3',
+          'flex h-12 w-full items-center justify-between rounded-md bg-background px-3',
+          bordered ? 'border border-input' : '',
           className
         )}
         hoverClass='pp-btn-outline'

@@ -1,7 +1,9 @@
 Component({
   data: {
     snapStr: '',
+    snapMax: 0,
     sheetHeight: 0,
+    panelStyle: '',
   },
   lifetimes: {
     attached() {
@@ -12,17 +14,23 @@ Component({
         var arr = snaps.slice().sort(function (a, b) {
           return a - b
         })
+        var maxPct = Math.round(arr[arr.length - 1] * 100)
+        var winH = (wx.getSystemInfoSync ? wx.getSystemInfoSync() : {}).windowHeight || 0
+        var panelH = Math.round((winH * maxPct) / 100)
         this.setData({
           snapStr: arr
             .map(function (f) {
               return Math.round(f * 100)
             })
             .join(','),
+          snapMax: maxPct,
+          sheetHeight: panelH,
+          panelStyle: panelH ? 'height:' + panelH + 'px;display:flex;flex-direction:column;' : '',
         })
       }
     },
     ready() {
-      this.measure()
+      if (!this.data.sheetHeight) this.measure()
     },
   },
   methods: {
@@ -36,7 +44,6 @@ Component({
         .exec()
     },
     onSettle(payload) {
-      // 原生组件事件在 Taro React 侧无法直接 bind，先用 getApp().globalData 桥接（MVP）
       var app = getApp()
       var bridge = app && app.globalData && app.globalData.__pocketSheetSettle
       if (typeof bridge === 'function') bridge(payload)

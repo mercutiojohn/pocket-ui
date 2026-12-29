@@ -27,3 +27,8 @@
 .pocket-sheet__content {
   padding-bottom: env(safe-area-inset-bottom);
 }
+
+.pocket-sheet__content--scroll {
+  flex: 1;
+  min-height: 0;
+}

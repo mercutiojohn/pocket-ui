@@ -9,11 +9,13 @@ export interface InputOTPProps {
   defaultValue?: string
   onValueChange?: (value: string) => void
   disabled?: boolean
+  /** 是否显示每格边框（默认 true） */
+  bordered?: boolean
   className?: string
 }
 
 /** Input OTP：6 格验证码（数字过滤 + 受控序列；真实输入框透明覆盖，点击即聚焦） */
-export function InputOTP({ length = 6, value, defaultValue = '', onValueChange, disabled, className }: InputOTPProps) {
+export function InputOTP({ length = 6, value, defaultValue = '', onValueChange, disabled, bordered = true, className }: InputOTPProps) {
   const [current, setCurrent] = useControllableState<string>({
     value,
     defaultValue,
@@ -28,7 +30,7 @@ export function InputOTP({ length = 6, value, defaultValue = '', onValueChange, 
             key={i}
             className={cn(
               'flex h-12 w-11 items-center justify-center rounded-md border bg-background',
-              i === chars.length ? 'border-primary' : 'border-input',
+              !bordered ? 'border-transparent' : i === chars.length ? 'border-primary' : 'border-input',
               disabled && 'opacity-50'
             )}
           >

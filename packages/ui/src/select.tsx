@@ -20,6 +20,8 @@ export interface SelectProps {
   placeholder?: string
   title?: string
   disabled?: boolean
+  /** 是否显示外边框（默认 true） */
+  bordered?: boolean
   className?: string
 }
 
@@ -35,6 +37,7 @@ export function Select({
   placeholder = '请选择',
   title = '请选择',
   disabled,
+  bordered = true,
   className,
 }: SelectProps) {
   const [inner, setInner] = useState(defaultValue)
@@ -53,7 +56,8 @@ export function Select({
     <View>
       <View
         className={cn(
-          'flex h-12 w-full items-center justify-between rounded-md border border-input bg-background px-3',
+          'flex h-12 w-full items-center justify-between rounded-md bg-background px-3',
+          bordered ? 'border border-input' : '',
           disabled && 'opacity-50',
           className
         )}
