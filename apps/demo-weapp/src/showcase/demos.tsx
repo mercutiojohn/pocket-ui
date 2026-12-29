@@ -15,7 +15,9 @@ import {
   Badge,
   Blockquote,
   BottomSheet,
+  Breadcrumb,
   Button,
+  Carousel,
   ButtonGroup,
   Calendar,
   DatePicker,
@@ -32,6 +34,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
   Dialog,
+  DropdownMenu,
   Empty,
   H3,
   InlineCode,
@@ -47,6 +50,10 @@ import {
   Muted,
   NativeSelect,
   P,
+  Pagination,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
   Progress,
   RadioGroup,
   RadioGroupItem,
@@ -73,6 +80,7 @@ import {
   Toggle,
   ToggleGroup,
   ToggleGroupItem,
+  Tooltip,
 } from '@pocket-ui/ui'
 
 type DemoComponent = () => any
@@ -297,6 +305,110 @@ function SliderDemo() {
       <Slider value={value} onValueChange={setValue} />
       <Slider defaultValue={70} disabled />
       <Text className='text-sm text-muted-foreground'>当前：{value}</Text>
+    </View>
+  )
+}
+
+function PopoverDemo() {
+  return (
+    <Popover>
+      <PopoverTrigger>
+        <Button variant='outline' className='demo-popover-trigger'>
+          打开 Popover
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent align='center'>
+        <Text className='block text-sm font-medium text-popover-foreground'>Popover 内容</Text>
+        <Text className='mt-1 block text-xs text-muted-foreground'>点空白处关闭；自动锚定在触发器下方/上方。</Text>
+      </PopoverContent>
+    </Popover>
+  )
+}
+
+function TooltipDemo() {
+  return (
+    <View className='flex items-center gap-4'>
+      <Tooltip content='长按显示提示文案' className='demo-tooltip-target'>
+        <View className='flex h-11 items-center rounded-md border border-input px-3'>
+          <Text className='text-sm text-foreground'>长按我看提示</Text>
+        </View>
+      </Tooltip>
+      <Tooltip content='另一条提示'>
+        <Icon name='circle-question-mark' size={20} className='text-muted-foreground' />
+      </Tooltip>
+    </View>
+  )
+}
+
+function DropdownMenuDemo() {
+  const [last, setLast] = useState('-')
+  return (
+    <View className='flex flex-col gap-3'>
+      <DropdownMenu
+        items={[
+          { label: '编辑', value: 'edit', icon: 'pencil' },
+          { label: '复制', value: 'copy', icon: 'copy' },
+          { label: '删除', value: 'delete', destructive: true, separatorBefore: true },
+        ]}
+        onSelect={setLast}
+      >
+        <Button variant='outline' className='demo-dropdown-trigger'>
+          更多操作
+        </Button>
+      </DropdownMenu>
+      <Text className='text-sm text-muted-foreground'>上次选择：{last}</Text>
+    </View>
+  )
+}
+
+function BreadcrumbDemo() {
+  const [last, setLast] = useState('-')
+  return (
+    <View className='flex flex-col gap-2'>
+      <Breadcrumb
+        items={[
+          { label: '首页', onClick: () => setLast('首页') },
+          { label: '组件', onClick: () => setLast('组件') },
+          { label: 'Breadcrumb', onClick: () => setLast('Breadcrumb') },
+          { label: '当前页面' },
+        ]}
+      />
+      <Text className='text-sm text-muted-foreground'>上次点击：{last}</Text>
+    </View>
+  )
+}
+
+function PaginationDemo() {
+  const [page, setPage] = useState(3)
+  const [page2, setPage2] = useState(1)
+  return (
+    <View className='flex flex-col gap-4'>
+      <Pagination page={page} pageCount={10} onPageChange={setPage} />
+      <Text className='text-center text-sm text-muted-foreground'>当前页：{page} / 10</Text>
+      <Pagination page={page2} pageCount={4} onPageChange={setPage2} />
+    </View>
+  )
+}
+
+function CarouselDemo() {
+  const [idx, setIdx] = useState(0)
+  return (
+    <View className='flex flex-col gap-2'>
+      <Carousel
+        onIndexChange={setIdx}
+        items={[
+          <View key='1' className='flex h-full w-full items-center justify-center bg-primary'>
+            <Text className='text-lg font-semibold text-primary-foreground'>Slide 1</Text>
+          </View>,
+          <View key='2' className='flex h-full w-full items-center justify-center bg-accent'>
+            <Text className='text-lg font-semibold text-accent-foreground'>Slide 2</Text>
+          </View>,
+          <View key='3' className='flex h-full w-full items-center justify-center bg-muted'>
+            <Text className='text-lg font-semibold text-foreground'>Slide 3</Text>
+          </View>,
+        ]}
+      />
+      <Text className='text-center text-sm text-muted-foreground'>当前：{idx + 1} / 3</Text>
     </View>
   )
 }
@@ -841,6 +953,9 @@ export const DEMOS: Record<string, DemoEntry> = {
   'alert-dialog': { title: 'Alert Dialog', description: '需要用户响应的打断式弹窗（操作区纵向通栏）', category: '弹层', Demo: AlertDialogDemo },
   'bottom-sheet': { title: 'BottomSheet', description: '底部弹层：RootPortal + 原生 pocket-sheet（WXS 拖拽）+ 进出场动效', category: '弹层', Demo: BottomSheetDemo },
   sheet: { title: 'Sheet / Drawer', description: 'Sheet / Drawer（移动端由 BottomSheet 承担）', category: '弹层', Demo: SheetDemo },
+  popover: { title: 'Popover', description: '点触发器 → 锚定浮层（自动上下避让）', category: '弹层', Demo: PopoverDemo },
+  tooltip: { title: 'Tooltip', description: '长按显示提示气泡，自动隐藏', category: '弹层', Demo: TooltipDemo },
+  'dropdown-menu': { title: 'Dropdown Menu', description: '点击触发器 → 底部菜单（复用 ContextMenu 浮层）', category: '弹层', Demo: DropdownMenuDemo },
   toast: { title: 'Toast', description: 'Toast 队列（并发/替换/自动消失 + 底部上滑动效）', category: '弹层', Demo: ToastDemo },
   badge: { title: 'Badge', description: '徽标：cva 4 variants', category: '展示', Demo: BadgeDemo },
   skeleton: { title: 'Skeleton', description: '骨架屏占位', category: '展示', Demo: SkeletonDemo },
@@ -861,6 +976,9 @@ export const DEMOS: Record<string, DemoEntry> = {
   'aspect-ratio': { title: 'Aspect Ratio', description: '固定比例容器', category: '容器与排版', Demo: AspectRatioDemo },
   typography: { title: 'Typography', description: 'H1-H4 / P / Muted / Blockquote / InlineCode', category: '容器与排版', Demo: TypographyDemo },
   table: { title: 'Table', description: '轻量表格', category: '容器与排版', Demo: TableDemo },
+  breadcrumb: { title: 'Breadcrumb', description: '面包屑路径（横向可滚动，末级不可点）', category: '容器与排版', Demo: BreadcrumbDemo },
+  pagination: { title: 'Pagination', description: '分页（省略号页码，44px 触控按钮）', category: '折叠与导航', Demo: PaginationDemo },
+  carousel: { title: 'Carousel', description: '轮播（Taro Swiper 手势滑动 + 自绘指示点）', category: '展示', Demo: CarouselDemo },
   'scroll-area': { title: 'Scroll Area', description: '滚动区域（Taro ScrollView 封装）', category: '容器与排版', Demo: ScrollAreaDemo },
   icons: { title: 'Icons（lucide）', description: 'lucide 图标：SVG mask + currentColor', category: '图标', Demo: IconsDemo },
 }
