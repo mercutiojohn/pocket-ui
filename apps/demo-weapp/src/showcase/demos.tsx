@@ -864,6 +864,7 @@ function NumberKeyboardDemo() {
       <NumberKeyboard
         visible={visible}
         title='输入金额'
+        value={value}
         showConfirm
         onClose={() => setVisible(false)}
         onInput={(k) =>
@@ -1484,7 +1485,7 @@ export const DEMOS: Record<string, DemoEntry> = {
   'input-group': { title: 'Input Group', description: '输入框组：图标/前后缀 addon', category: '表单', Demo: InputGroupDemo },
   slider: { title: 'Slider', description: '滑块（触摸拖拽）', category: '表单', Demo: SliderDemo },
   'wheel-picker': { title: 'WheelPicker', description: '滚轮选择器：useWheel 惯性 + 吸附，多列联动（级联）', category: '表单', Demo: WheelPickerDemo },
-  'number-keyboard': { title: 'NumberKeyboard', description: '数字键盘：底部滑入 + 安全区 + 金额输入', category: '表单', Demo: NumberKeyboardDemo },
+  'number-keyboard': { title: 'NumberKeyboard', description: '数字键盘：底部滑入 + 安全区 + 顶部回显输入值；含压暗遮罩时在键盘上方回显输入框', category: '表单', Demo: NumberKeyboardDemo },
   segmented: { title: 'Segmented', description: '分段控制：flex-1 等分 + 滑动指示块', category: '表单', Demo: SegmentedDemo },
   'context-menu': { title: 'Context Menu', description: '长按 / 点击三点触发；placement=bottom（默认）或 anchor 贴元素弹出', category: '弹层', Demo: ContextMenuDemo },
   dialog: { title: 'Dialog', description: 'Dialog：RootPortal + 淡入缩放 + 滚动锁，footer 纵向堆叠', category: '弹层', Demo: DialogDemo },

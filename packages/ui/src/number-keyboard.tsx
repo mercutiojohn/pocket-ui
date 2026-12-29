@@ -22,6 +22,8 @@ export interface NumberKeyboardProps {
   confirmText?: string
   /** 是否压暗背景遮罩（默认 true；页面内嵌输入框如 OTP 用 false，仅保留点空白关闭） */
   showOverlay?: boolean
+  /** 当前输入值（传了之后在键盘顶部标题栏回显，压暗遮罩时用户仍能看到输入内容） */
+  value?: string
   className?: string
 }
 
@@ -39,6 +41,7 @@ export function NumberKeyboard({
   showConfirm,
   confirmText = '完成',
   showOverlay = true,
+  value,
   className,
 }: NumberKeyboardProps) {
   const { mounted, exiting, catchMove, close } = useOverlay({
@@ -73,11 +76,16 @@ export function NumberKeyboard({
         style='padding-bottom:calc(env(safe-area-inset-bottom) + 6px)'
         catchMove
       >
-        {title ? (
-          <View className='flex h-10 items-center justify-between px-2'>
-            <Text className='text-xs text-muted-foreground'>{title}</Text>
-            <View className='flex h-9 items-center px-2' onClick={close}>
-              <Icon name='chevron-down' size={18} className='text-muted-foreground' />
+        {title || value !== undefined ? (
+          <View className='flex h-12 items-center justify-between px-3'>
+            <Text className='text-xs text-muted-foreground'>{title ?? ''}</Text>
+            <View className='flex items-center gap-2'>
+              {value !== undefined ? (
+                <Text className='text-lg font-medium text-foreground'>{value || ' '}</Text>
+              ) : null}
+              <View className='flex h-10 w-10 items-center justify-center' onClick={close}>
+                <Icon name='chevron-down' size={18} className='text-muted-foreground' />
+              </View>
             </View>
           </View>
         ) : null}
