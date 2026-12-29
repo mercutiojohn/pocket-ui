@@ -143,15 +143,18 @@ export function Calendar(props: CalendarProps) {
       <View className='flex w-full flex-wrap'>
         {cells.map((c) => {
           const disabled = isDisabled(c.iso)
+          const isToday = c.iso === today
+          const hasRange =
+            mode === 'range' && !!currentRange.from && !!currentRange.to && currentRange.from !== currentRange.to
           const isStart = mode === 'single' ? c.iso === currentSingle : c.iso === currentRange.from
-          const isEnd = mode === 'range' ? c.iso === currentRange.to : false
-          const inRange =
-            mode === 'range' &&
+          const isEnd = mode === 'range' && !!currentRange.to && c.iso === currentRange.to
+          const isMiddle =
+            hasRange &&
             !!currentRange.from &&
             !!currentRange.to &&
             c.iso > currentRange.from &&
             c.iso < currentRange.to
-          const isToday = c.iso === today
+          const endpoint = mode === 'single' ? isStart : isStart || isEnd
           return (
             <View
               key={c.iso}
@@ -159,27 +162,36 @@ export function Calendar(props: CalendarProps) {
               style='width:14.2857%'
               onClick={() => select(c.iso)}
             >
-              <View
-                className={cn(
-                  'flex h-10 w-10 items-center justify-center rounded-full',
-                  isStart || isEnd ? 'bg-primary' : inRange ? 'bg-accent' : '',
-                  isToday && !(isStart || isEnd) ? 'border border-primary' : ''
-                )}
-              >
-                <Text
+              <View className='relative flex h-10 w-full items-center justify-center'>
+                {hasRange && isMiddle ? <View className='absolute inset-0 h-10 bg-accent' /> : null}
+                {hasRange && isStart ? (
+                  <View className='absolute bottom-0 left-1/2 right-0 top-0 bg-accent' />
+                ) : null}
+                {hasRange && isEnd ? (
+                  <View className='absolute bottom-0 left-0 right-1/2 top-0 bg-accent' />
+                ) : null}
+                <View
                   className={cn(
-                    'text-sm',
-                    isStart || isEnd
-                      ? 'font-medium text-primary-foreground'
-                      : disabled
-                        ? 'text-muted-foreground opacity-40'
-                        : c.outside
-                          ? 'text-muted-foreground opacity-60'
-                          : 'text-foreground'
+                    'relative z-10 flex h-10 w-10 items-center justify-center rounded-full',
+                    endpoint ? 'bg-primary' : '',
+                    isToday && !endpoint ? 'border border-primary' : ''
                   )}
                 >
-                  {c.day}
-                </Text>
+                  <Text
+                    className={cn(
+                      'text-sm',
+                      endpoint
+                        ? 'font-medium text-primary-foreground'
+                        : disabled
+                          ? 'text-muted-foreground opacity-40'
+                          : c.outside
+                            ? 'text-muted-foreground opacity-60'
+                            : 'text-foreground'
+                    )}
+                  >
+                    {c.day}
+                  </Text>
+                </View>
               </View>
             </View>
           )
