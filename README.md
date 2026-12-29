@@ -16,7 +16,9 @@ packages/
   core/               无头核心 hooks（useControllableState / useDisclosure）
   adapter-taro/       Taro 适配层（ThemeProvider / useTheme；Portal / GestureDriver 随后）
   primitives/         无头原语（Disclosure）
-  ui/                 ShadCN 风格样式层（cn / Button / BottomSheet，cva variants）
+  icons/              lucide 图标（lucide-static SVG → mask 图标组件，currentColor 着色，63 个常用图标）
+  ui/                 ShadCN 风格样式层：Button / BottomSheet / Dialog / Input / Textarea / Switch /
+                      Checkbox / RadioGroup / Segmented / Badge / Skeleton / Avatar / Separator / Card
 examples/
   wxs-spike/          POC-3 纯原生 WXS 跟手拖拽验证
   skyline-spike/      POC-5 最小 Skyline 页面
@@ -65,6 +67,13 @@ pnpm build:weapp
 | POC-5 Skyline | 配置门槛高、自动化工具不兼容、与 WXS 基线冲突 → Phase 1 不投入 | ADR-0003 |
 | POC-6 tokens/ThemeProvider | 全量 shadcn token、双主题、ThemeProvider/useTheme 模拟器实测切换；对比度/触控目标门禁 | MERC-421 |
 | POC-7 BottomSheet | RootPortal + overlay + 原生 pocket-sheet（WXS 拖拽 + slot 内容）；打开/点遮罩关闭实测；WXS 拖拽逻辑在 raw spike 实测 | MERC-422 |
+
+## Phase 1 进展
+
+- core hooks：useControllableState / useDisclosure / usePresence / useScrollLock / useDismissable / useRovingIndex / useDragGesture(JS)
+- 已搬并移动端适配的 shadcn 组件：Button、Dialog、Input/Textarea/Label、Switch、Checkbox、RadioGroup、Segmented（flex-1 等分 + 滑动指示块）、Badge、Skeleton、Avatar、Separator、Card；BottomSheet（WXS）
+- 图标：@pocket-ui/icons（lucide-static）
+- 演示：首页入口 → 组件展台 `pages/components/index`、弹层 Spike `pages/portal/index`
 
 ## 待验证 / 已知限制
 

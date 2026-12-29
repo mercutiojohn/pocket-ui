@@ -1,6 +1,7 @@
 export default defineAppConfig({
   pages: [
     'pages/index/index',
+    'pages/components/index',
     'pages/portal/index'
   ],
   window: {

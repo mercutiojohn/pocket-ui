@@ -50,3 +50,33 @@
 .pocket-overlay-exit {
   animation: pocket-fade-out 200ms ease both;
 }
+
+@keyframes pocket-dialog-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes pocket-dialog-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.96);
+  }
+}
+
+.pocket-dialog-enter {
+  animation: pocket-dialog-in 200ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.pocket-dialog-exit {
+  animation: pocket-dialog-out 200ms ease both;
+}

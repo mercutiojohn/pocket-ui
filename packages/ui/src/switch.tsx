@@ -1,0 +1,43 @@
+import { View } from '@tarojs/components'
+import { useControllableState } from '@pocket-ui/core'
+
+import { cn } from './cn.js'
+
+export interface SwitchProps {
+  checked?: boolean
+  defaultChecked?: boolean
+  disabled?: boolean
+  className?: string
+  onCheckedChange?: (checked: boolean) => void
+}
+
+export function Switch({ checked, defaultChecked = false, disabled, className, onCheckedChange }: SwitchProps) {
+  const [on, setOn] = useControllableState<boolean>({
+    value: checked,
+    defaultValue: defaultChecked,
+    onChange: onCheckedChange,
+  })
+  return (
+    <View
+      className={cn(
+        'flex h-9 w-16 items-center rounded-full px-1 transition-colors',
+        on ? 'bg-primary' : 'bg-muted',
+        disabled && 'opacity-50',
+        className
+      )}
+      onClick={() => {
+        if (!disabled) setOn(!on)
+      }}
+      hoverClass='pocket-pressed'
+      hoverStartTime={10}
+      hoverStayTime={60}
+    >
+      <View
+        className={cn(
+          'h-7 w-7 rounded-full bg-background shadow-sm transition-transform',
+          on ? 'translate-x-7' : 'translate-x-0'
+        )}
+      />
+    </View>
+  )
+}

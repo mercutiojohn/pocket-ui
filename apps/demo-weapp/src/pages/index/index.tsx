@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Text, View } from '@tarojs/components'
-import { useLoad } from '@tarojs/taro'
+import Taro, { useLoad } from '@tarojs/taro'
 import { ThemeProvider, useTheme } from '@pocket-ui/adapter-taro'
 import { Disclosure } from '@pocket-ui/primitives'
 import { BottomSheet, Button } from '@pocket-ui/ui'
@@ -42,9 +42,25 @@ function HomeContent() {
         </Disclosure>
       </View>
 
-      <View className='mt-4'>
+      <View className='mt-4 flex flex-col gap-2'>
         <Button className='open-sheet' size='sm' onClick={() => setSheetOpen(true)}>
           打开 BottomSheet
+        </Button>
+        <Button
+          className='nav-components'
+          size='sm'
+          variant='outline'
+          onClick={() => Taro.navigateTo({ url: '/pages/components/index' })}
+        >
+          组件展台 →
+        </Button>
+        <Button
+          className='nav-portal'
+          size='sm'
+          variant='ghost'
+          onClick={() => Taro.navigateTo({ url: '/pages/portal/index' })}
+        >
+          弹层挂载 Spike →
         </Button>
       </View>
       <BottomSheet open={sheetOpen} onOpenChange={setSheetOpen} title='底部弹层（WXS 拖拽）'>

@@ -28,7 +28,8 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "tailwind-merge": "^2.6.0",
-    "@pocket-ui/core": "workspace:*"
+    "@pocket-ui/core": "workspace:*",
+    "@pocket-ui/icons": "workspace:*"
   },
   "peerDependencies": {
     "@tarojs/components": ">=4",

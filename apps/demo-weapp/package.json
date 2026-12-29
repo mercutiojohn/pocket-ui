@@ -40,7 +40,8 @@
     "@tarojs/taro": "4.3.3",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
-    "@pocket-ui/adapter-taro": "workspace:*"
+    "@pocket-ui/adapter-taro": "workspace:*",
+    "@pocket-ui/icons": "workspace:*"
   },
   "devDependencies": {
     "@babel/core": "^7.24.4",

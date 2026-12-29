@@ -29,6 +29,9 @@ importers:
       '@pocket-ui/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@pocket-ui/icons':
+        specifier: workspace:*
+        version: link:../../packages/icons
       '@pocket-ui/primitives':
         specifier: workspace:*
         version: link:../../packages/primitives
@@ -191,6 +194,21 @@ importers:
         specifier: ^18.0.0
         version: 18.3.1
 
+  packages/icons:
+    devDependencies:
+      '@tarojs/components':
+        specifier: 4.3.3
+        version: 4.3.3(@tarojs/helper@4.3.3)(@types/react@18.3.33)(postcss@8.5.35)(rollup@3.30.0)
+      '@types/react':
+        specifier: ^18.0.0
+        version: 18.3.33
+      lucide-static:
+        specifier: ^1.96.0
+        version: 1.96.0
+      react:
+        specifier: ^18.0.0
+        version: 18.3.1
+
   packages/primitives:
     dependencies:
       '@pocket-ui/core':
@@ -211,6 +229,9 @@ importers:
       '@pocket-ui/core':
         specifier: workspace:*
         version: link:../core
+      '@pocket-ui/icons':
+        specifier: workspace:*
+        version: link:../icons
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -4550,6 +4571,9 @@ packages:
 
   lru-cache@5.1.1:
     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
+
+  lucide-static@1.96.0:
+    resolution: {integrity: sha512-xjj8LLed8VFbH0iG45D7SCUkA/kZbGWP0vCwsufIeZE2TaGMJ4b8yKMY6dguauvTaNpliK1ofjAfiIuHY0USzQ==}
 
   magic-string@0.30.21:
     resolution: {integrity: sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ==}
@@ -11043,6 +11067,8 @@ snapshots:
   lru-cache@5.1.1:
     dependencies:
       yallist: 3.1.1
+
+  lucide-static@1.96.0: {}
 
   magic-string@0.30.21:
     dependencies:

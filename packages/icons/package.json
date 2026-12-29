@@ -1,0 +1,34 @@
+{
+  "name": "@pocket-ui/icons",
+  "version": "0.0.0",
+  "type": "module",
+  "description": "lucide 图标（小程序可用）：lucide-static SVG → mask 图标组件",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "build": "node scripts/generate.mjs && tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@tarojs/components": ">=4",
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@tarojs/components": "4.3.3",
+    "@types/react": "^18.0.0",
+    "lucide-static": "^1.96.0",
+    "react": "^18.0.0"
+  }
+}

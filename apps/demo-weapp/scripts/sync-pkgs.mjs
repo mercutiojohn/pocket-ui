@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url'
 
 const appRoot = join(dirname(fileURLToPath(import.meta.url)), '..')
 const repoRoot = join(appRoot, '..', '..')
-const pkgs = ['tokens', 'core', 'adapter-taro', 'primitives', 'ui']
+const pkgs = ['tokens', 'core', 'adapter-taro', 'primitives', 'ui', 'icons']
 
 for (const name of pkgs) {
   const src = join(repoRoot, 'packages', name)
