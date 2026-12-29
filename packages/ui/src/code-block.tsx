@@ -30,7 +30,7 @@ export function CodeBlock({ code, title, language, showLineNumbers, className }:
       <View className='flex h-10 items-center justify-between border-b border-border px-3'>
         <Text className='text-xs text-muted-foreground'>{title ?? language ?? 'code'}</Text>
         <View
-          className='flex h-9 items-center gap-1 rounded-md px-2'
+          className='flex h-11 items-center gap-1 rounded-md px-2'
           hoverClass='pp-menu-item'
           hoverStartTime={10}
           hoverStayTime={60}

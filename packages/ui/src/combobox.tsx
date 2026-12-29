@@ -60,7 +60,7 @@ export function Combobox({
           />
         </View>
         <View
-          className='flex h-11 w-8 items-center justify-center'
+          className='flex h-11 w-11 items-center justify-center'
           onClick={() => setOpen((o) => !o)}
         >
           <Icon name='chevron-down' size={16} className='text-muted-foreground' />

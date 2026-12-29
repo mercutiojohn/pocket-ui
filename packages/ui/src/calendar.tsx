@@ -160,6 +160,9 @@ export function Calendar(props: CalendarProps) {
               key={c.iso}
               className='flex h-11 items-center justify-center'
               style='width:14.2857%'
+              hoverClass={disabled ? 'none' : 'pp-row'}
+              hoverStartTime={10}
+              hoverStayTime={60}
               onClick={() => select(c.iso)}
             >
               <View className='relative flex h-10 w-full items-center justify-center'>

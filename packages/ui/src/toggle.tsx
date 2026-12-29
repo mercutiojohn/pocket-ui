@@ -13,9 +13,9 @@ export const toggleVariants = cva(
         outline: 'border border-input bg-background',
       },
       size: {
-        sm: 'h-10 px-2.5 text-sm',
-        md: 'h-11 px-3 text-sm',
-        lg: 'h-12 px-4 text-base',
+        sm: 'h-11 px-3 text-sm',
+        md: 'h-12 px-4 text-sm',
+        lg: 'h-14 px-6 text-base',
       },
     },
     defaultVariants: { variant: 'default', size: 'md' },

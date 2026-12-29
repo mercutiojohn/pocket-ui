@@ -58,7 +58,7 @@ export function TabsTrigger({ value, disabled, className, children }: { value: s
     <View
       className={cn(
         'relative flex flex-1 items-center justify-center transition-colors',
-        line ? 'h-11' : 'h-10 rounded-md',
+        line ? 'h-11' : 'h-11 rounded-md',
         disabled && 'opacity-50',
         className
       )}

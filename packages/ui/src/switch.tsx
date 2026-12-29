@@ -19,12 +19,7 @@ export function Switch({ checked, defaultChecked = false, disabled, className, o
   })
   return (
     <View
-      className={cn(
-        'flex h-9 w-16 items-center rounded-full px-1 transition-colors',
-        on ? 'bg-primary' : 'bg-muted',
-        disabled && 'opacity-50',
-        className
-      )}
+      className={cn('flex h-11 items-center', disabled && 'opacity-50', className)}
       onClick={() => {
         if (!disabled) setOn(!on)
       }}
@@ -34,10 +29,17 @@ export function Switch({ checked, defaultChecked = false, disabled, className, o
     >
       <View
         className={cn(
-          'h-7 w-7 rounded-full bg-background shadow-sm transition-transform',
-          on ? 'translate-x-7' : 'translate-x-0'
+          'flex h-9 w-16 items-center rounded-full px-1 transition-colors',
+          on ? 'bg-primary' : 'bg-muted'
         )}
-      />
+      >
+        <View
+          className={cn(
+            'h-7 w-7 rounded-full bg-background shadow-sm transition-transform',
+            on ? 'translate-x-7' : 'translate-x-0'
+          )}
+        />
+      </View>
     </View>
   )
 }

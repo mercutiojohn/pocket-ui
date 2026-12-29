@@ -24,7 +24,10 @@ export function Breadcrumb({ items, className }: BreadcrumbProps) {
             <View key={`${item.label}-${i}`} className='flex shrink-0 items-center gap-1'>
               {i > 0 ? <Icon name='chevron-right' size={14} className='text-muted-foreground' /> : null}
               <View
-                className={cn('flex h-11 items-center px-1', !last && item.onClick ? 'pp-btn-ghost rounded-md' : '')}
+                className={cn('flex h-11 items-center rounded-md px-1')}
+                hoverClass={!last && item.onClick ? 'pp-btn-ghost' : 'none'}
+                hoverStartTime={10}
+                hoverStayTime={60}
                 onClick={() => {
                   if (!last) item.onClick?.()
                 }}

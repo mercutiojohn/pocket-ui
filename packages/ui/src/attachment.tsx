@@ -63,7 +63,7 @@ export function Attachment({ name, size, type = 'file', src, state = 'idle', pro
       </View>
       {onRemove ? (
         <View
-          className='flex h-11 w-9 items-center justify-center'
+          className='flex h-11 w-11 items-center justify-center'
           hoverClass='pp-menu-item'
           hoverStartTime={10}
           hoverStayTime={60}
