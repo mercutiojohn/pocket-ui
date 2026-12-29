@@ -47,7 +47,7 @@ function WheelColumnView({
   const pad = ((visibleCount - 1) / 2) * itemHeight
   const wheel = useWheel({ count: items.length, itemHeight, value: index, onChange: onSelect })
   return (
-    <View className='relative h-full flex-1 overflow-hidden' {...wheel.bind}>
+    <View className='relative h-full flex-1 overflow-hidden' style='touch-action:none' catchMove {...wheel.bind}>
       <View
         style={`transform:translateY(${-wheel.offset}px);transition:${
           wheel.dragging ? 'none' : 'transform 280ms cubic-bezier(0.22,1,0.36,1)'
