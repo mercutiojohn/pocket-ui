@@ -886,7 +886,7 @@ function NumberKeyboardDemo() {
       </View>
 
       <View className='flex flex-col gap-3'>
-        <Text className='text-sm font-medium text-foreground'>压暗浮层 + 无 value 回显</Text>
+        <Text className='text-sm font-medium text-foreground'>无压暗 + 无 value 回显（同 OTP 形态）</Text>
         <View
           className='flex h-12 items-center rounded-md border border-input bg-background px-3'
           onClick={() => setVisible2(true)}
@@ -896,11 +896,12 @@ function NumberKeyboardDemo() {
           </Text>
         </View>
         <Button variant='outline' className='demo-kb-open-plain' onClick={() => setVisible2(true)}>
-          打开数字键盘（无回显）
+          打开数字键盘（无回显、不压暗）
         </Button>
         <NumberKeyboard
           visible={visible2}
           title='输入数量'
+          showOverlay={false}
           showConfirm
           onClose={() => setVisible2(false)}
           onInput={(k) => setValue2((v) => (k === '.' ? v : appendKey(v, k).split('.')[0]!.slice(0, 4)))}
