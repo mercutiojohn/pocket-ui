@@ -18,3 +18,5 @@ apps/docs/app/tokens.css
 apps/docs/next-env.d.ts
 
 *.tsbuildinfo
+
+.vercel
