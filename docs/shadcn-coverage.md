@@ -3,7 +3,7 @@
 > 对照 shadcn/ui Components 目录（2026-12）。路线：**先搬 shadcn → 移动端 / 触屏适配（参考 Vant 触摸实现）→ 自定义组件**。
 > 状态：✅ 已搬并适配（模拟器验证）｜🚧 进行中｜📋 计划搬（已定移动端方案）｜🔀 移动替代映射｜— 桌面专属不搬（写明替代）
 
-## 已覆盖（33 个家族）
+## 已覆盖（35 个家族，含 List/ListItem、Context Menu）
 
 | shadcn 组件 | 状态 | 我们的实现 / 说明 |
 |---|---|---|
@@ -43,37 +43,37 @@
 | （定制）Segmented | ✅ | touch-first 分段控制（flex-1 等分 + 滑动指示块） |
 | （图标）lucide | ✅ | `@pocket-ui/icons`：lucide-static SVG → CSS mask + currentColor，64 图标 |
 
-## 📋 计划搬（已定移动端适配方向）
+## 📋 剩余未做（Batch 3~5）
 
-| shadcn 组件 | 方案 |
-|---|---|
-| Attachment | 聊天附件卡（媒体缩略图 + 文件名/大小 + 上传状态/操作） |
-| Breadcrumb | 移动端精简：返回 + 末级标题，或横向滚动路径 |
-| Bubble | 聊天气泡（对齐/分组/变体） |
-| Calendar | `useCalendarRange`：单选/区间拖选/禁用日 |
-| Carousel | Taro Swiper + 自绘指示器（手势） |
-| Chart | 小程序无 Recharts：Canvas 2D 轻量图表（后续） |
-| Code Block | 等宽 Text + 复制按钮（语法高亮后置） |
-| Combobox | Input + 列表弹层（搜索/过滤） |
-| Command | 全屏搜索命令面板（移动端形态） |
-| Date Picker | Calendar + BottomSheet；或滚轮选择 |
-| Field | Label + control + 描述/错误 组合，Form 地基 |
-| Hover Card | 移动端 = 点按 Popover |
-| Input Group | Input 前后缀 addon/按钮 |
-| Input OTP | 6 格验证码（受控序列 + 自动聚焦） |
-| Item | 通用列表项（media/title/description/actions） |
-| Marker | 对话内联状态/分隔标记（AI 组件） |
-| Message | 聊天消息容器（头像/头尾/对齐） |
-| Message Scroller | 聊天滚动容器（锚定/回到底部/加载历史） |
-| Native Select | Taro Picker 封装（原生滚轮） |
-| Pagination | 移动端精简：上一页/页码/下一页 + 上拉加载 |
-| Popover | RootPortal + 锚点定位（上下自动避让） |
-| Questionnaire | 多步问卷（单选/多选/问答/可跳过） |
-| Select | 底部弹出选择器（列表/Picker 两种形态） |
-| Sidebar | 移动端抽屉导航（BottomSheet 菜单 / Drawer） |
-| Slider | 触摸拖拽（WXS driver + JS fallback，步进/双滑块） |
-| Tooltip | 长按显示 + 锚点定位 |
-| Trace | AI 思考/工具调用折叠（基于 Collapsible） |
+| shadcn 组件 | 批次 | 移动端方案 |
+|---|---|---|
+| Select | Batch3 | 底部弹出选择器（列表/Picker 两种形态） |
+| Native Select | Batch3 | Taro Picker 封装（原生滚轮） |
+| Slider | Batch3 | 触摸拖拽（WXS driver + JS fallback，步进/双滑块） |
+| Popover | Batch3 | RootPortal + 锚点定位（上下自动避让） |
+| Tooltip | Batch3 | 长按显示 + 锚点定位 |
+| Dropdown Menu | Batch3 | 底部 ActionSheet 风格菜单（ContextMenu 已具备长按/三点触发基础，可复用） |
+| Input OTP | Batch3 | 6 格验证码（受控序列 + 自动聚焦） |
+| Field | Batch3 | Label + control + 描述/错误 组合，Form 地基 |
+| Breadcrumb | Batch3 | 移动端精简：返回 + 末级标题，或横向滚动路径 |
+| Pagination | Batch3 | 移动端精简：上一页/页码/下一页 + 上拉加载 |
+| Carousel | Batch3 | Taro Swiper + 自绘指示器（手势） |
+| Calendar | Batch3 | `useCalendarRange`：单选/区间拖选/禁用日 |
+| Date Picker | Batch3 | Calendar + BottomSheet；或滚轮选择 |
+| Command | Batch4 | 全屏搜索命令面板（移动端形态） |
+| Combobox | Batch4 | Input + 列表弹层（搜索/过滤） |
+| Sidebar | Batch4 | 移动端抽屉导航（BottomSheet 菜单 / Drawer） |
+| Hover Card | Batch4 | 移动端 = 点按 Popover |
+| Code Block | Batch4 | 等宽 Text + 复制按钮（语法高亮后置） |
+| Chart | Batch4 | 小程序无 Recharts：Canvas 2D 轻量图表 |
+| Data Table | Batch4 | 不搬 TanStack 桌面表：移动端列表/卡片 + 排序筛选 |
+| Message | Batch5 | 聊天消息容器（头像/头尾/对齐） |
+| Bubble | Batch5 | 聊天气泡（对齐/分组/变体） |
+| Attachment | Batch5 | 聊天附件卡（媒体缩略图 + 文件信息 + 上传状态） |
+| Message Scroller | Batch5 | 聊天滚动容器（锚定/回到底部/加载历史） |
+| Marker | Batch5 | 对话内联状态/分隔标记 |
+| Trace | Batch5 | AI 思考/工具调用折叠（基于 Collapsible） |
+| Questionnaire | Batch5 | 多步问卷（单选/多选/问答/可跳过） |
 
 ## 🔀 移动替代映射
 
