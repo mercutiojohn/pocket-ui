@@ -1055,12 +1055,14 @@ function ContextMenuDemo() {
         items={[
           { label: '置顶', value: 'pin', icon: 'arrow-up' },
           { label: '归档', value: 'archive', icon: 'inbox' },
-          { label: '删除', value: 'delete', destructive: true, separatorBefore: true },
+          { label: '复制链接', value: 'copy-link', icon: 'copy', separatorBefore: true },
+          { label: '分享', value: 'share', icon: 'share' },
+          { label: '删除', value: 'delete', icon: 'trash', destructive: true, separatorBefore: true },
         ]}
         onSelect={setLast}
       >
         <View className='flex min-h-14 items-center justify-between rounded-lg border border-border bg-card px-4'>
-          <Text className='text-sm text-foreground'>placement='anchor'：贴元素弹出</Text>
+          <Text className='text-sm text-foreground'>贴元素弹出（多分组）</Text>
           <Icon name='ellipsis' size={18} className='text-muted-foreground' />
         </View>
       </ContextMenu>

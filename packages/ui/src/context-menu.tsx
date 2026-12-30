@@ -176,7 +176,7 @@ export function ContextMenu({
       const winH = sys.windowHeight || 667
       const width = 208
       const left = Math.max(8, Math.min(anchor.left, winW - width - 8))
-      const estimatedHeight = Math.min(items.length * 48 + 16, 320)
+      const estimatedHeight = Math.min(items.length * 48 + items.filter((i) => i.separatorBefore).length * 8 + 16, 340)
       const above = anchor.top + anchor.height + estimatedHeight + 8 > winH
       const top = above ? anchor.top - 6 : anchor.top + anchor.height + 6
       menu = (
