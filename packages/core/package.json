@@ -1,6 +1,6 @@
 {
   "name": "@pocket-ui/core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "description": "pocket-ui 无头核心：受控状态 / 有限状态机 / 手势抽象（与端无关）",
   "keywords": [

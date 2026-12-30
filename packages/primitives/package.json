@@ -1,6 +1,6 @@
 {
   "name": "@pocket-ui/primitives",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "description": "pocket-ui 无头原语（headless）：只管状态、事件、手势、可访问属性",
   "keywords": [

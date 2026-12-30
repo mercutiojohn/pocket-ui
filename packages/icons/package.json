@@ -1,6 +1,6 @@
 {
   "name": "@pocket-ui/icons",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "description": "lucide 图标（小程序可用）：lucide-static SVG → mask 图标组件",
   "keywords": [

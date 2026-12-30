@@ -1,5 +1,18 @@
 # @pocket-ui/tokens
 
+## 0.2.0
+
+### Minor Changes
+
+- v0.2.0：
+  
+  - 新增 `SearchBar`（聚焦动效：图标飞左、占位渐隐、取消缩放渐显并挤压输入框；default / grey / outlined / homepage）
+  - 新增 `HalfScreenDialog`（五种半屏弹窗形态：标题操作栏 / 固定底栏渐隐 / large 头像 / 协议确认 / 抓手）
+  - `WheelPicker` 更新为 WeUI 风格滚轮（5×56px、指示条、渐隐遮罩、跳过 disabled）；`WheelPickerSheet` 改为半屏弹层，支持关闭叉号与底部确认按钮
+  - `Dialog` / `AlertDialog` 操作区支持 `actions`（2 按钮并排、3 个及以上纵向堆叠，使用 shadcn Button）；`ContextMenu` / `DropdownMenu` 底部形态改为底色栏 + 白色分组卡片，anchor 形态仅组间分隔
+  - 圆角 token 调整：`--radius` 0.75rem、`--radius-lg` 0.875rem；`Segmented` / `Tabs` pill 收窄、`Switch` 缩小
+  - 文档站部署至 Vercel；示例文案精简
+
 ## 0.1.0
 
 ### Minor Changes

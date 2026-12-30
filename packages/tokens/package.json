@@ -1,6 +1,6 @@
 {
   "name": "@pocket-ui/tokens",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "description": "pocket-ui design tokens：shadcn 兼容的主题令牌（tokens.json → tokens.css / tailwind-preset.cjs / TS）",
   "keywords": [
