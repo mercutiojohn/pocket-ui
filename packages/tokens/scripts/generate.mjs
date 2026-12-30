@@ -45,7 +45,7 @@ const extraVars = [
   `--radius: ${raw.radius}`,
   `--radius-sm: calc(var(--radius) - 4px)`,
   `--radius-md: calc(var(--radius) - 2px)`,
-  `--radius-lg: var(--radius)`,
+  `--radius-lg: calc(var(--radius) + 2px)`, // 0.875rem = 14px（Dialog / ContextMenu 面板）
   `--radius-xl: calc(var(--radius) + 4px)`,
   ...Object.entries(raw.space).map(([k, v]) => `--ui-space-${k}: ${v}`),
   `--ui-size-touch: ${raw.size.touch}`,
