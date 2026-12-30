@@ -11,7 +11,7 @@ function ListContent() {
     <View className='min-h-screen bg-background p-4'>
       <Text className='block text-xl font-bold text-foreground'>组件</Text>
       <Text className='mt-1 block text-sm text-muted-foreground'>
-        shadcn 风格组件（移动端 / 触屏适配）· 共 {slugs.length} 个
+        共 {slugs.length} 个组件
       </Text>
       {DEMO_CATEGORIES.map((cat) => {
         const items = slugs.filter((s) => DEMOS[s].category === cat)

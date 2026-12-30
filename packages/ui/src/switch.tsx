@@ -29,14 +29,14 @@ export function Switch({ checked, defaultChecked = false, disabled, className, o
     >
       <View
         className={cn(
-          'flex h-9 w-16 items-center rounded-full px-1 transition-colors',
+          'flex h-7 w-12 items-center rounded-full px-0.5 transition-colors',
           on ? 'bg-primary' : 'bg-muted'
         )}
       >
         <View
           className={cn(
-            'h-7 w-7 rounded-full bg-background shadow-sm transition-transform',
-            on ? 'translate-x-7' : 'translate-x-0'
+            'h-6 w-6 rounded-full bg-background shadow-sm transition-transform',
+            on ? 'translate-x-5' : 'translate-x-0'
           )}
         />
       </View>

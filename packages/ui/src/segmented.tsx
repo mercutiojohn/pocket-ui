@@ -32,15 +32,15 @@ export function Segmented({ options, value, defaultValue, className, onValueChan
   const count = options.length || 1
   const selectedIndex = Math.max(0, options.findIndex((o) => o.value === current))
   return (
-    <View className={cn('relative inline-flex rounded-lg bg-muted p-1', className)}>
-      <SlidingIndicator count={count} index={selectedIndex} />
+    <View className={cn('relative inline-flex rounded-lg bg-muted p-0.5', className)}>
+      <SlidingIndicator count={count} index={selectedIndex} inset={2} />
       {options.map((o) => {
         const active = o.value === current
         return (
           <View
             key={o.value}
             className={cn(
-              'relative flex h-11 flex-1 items-center justify-center rounded-md px-4 transition-colors',
+              'relative flex h-9 flex-1 items-center justify-center rounded-md px-3 transition-colors',
               o.disabled && 'opacity-50'
             )}
             onClick={() => {

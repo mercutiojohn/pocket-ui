@@ -19,14 +19,14 @@ function HomeContent() {
 
         <View className='mt-4 flex flex-col gap-2'>
           <Button className='toggle-theme' onClick={() => setTheme(theme === 'frost' ? 'graphite' : 'frost')}>
-            切换主题：{theme === 'frost' ? 'Frost' : 'Graphite'}
+            主题：{theme === 'frost' ? 'Frost' : 'Graphite'}
           </Button>
           <Button
             className='toggle-mode'
             variant='outline'
             onClick={() => setMode(mode === 'light' ? 'dark' : mode === 'dark' ? 'system' : 'light')}
           >
-            深浅模式：{mode === 'system' ? `跟随系统（${resolvedMode === 'dark' ? '深色' : '浅色'}）` : resolvedMode === 'dark' ? '深色' : '浅色'}
+            外观：{mode === 'system' ? `跟随系统（${resolvedMode === 'dark' ? '深色' : '浅色'}）` : resolvedMode === 'dark' ? '深色' : '浅色'}
           </Button>
           <Button variant='secondary'>secondary</Button>
           <Button variant='outline'>outline</Button>
@@ -41,7 +41,7 @@ function HomeContent() {
               </Button>
               {isOpen && (
                 <View className='mt-2 rounded-md border border-border p-3'>
-                  <Text className='text-sm'>无头 Disclosure 原语：只管状态，样式由使用者接管。</Text>
+                  <Text className='text-sm'>展开显示的内容。</Text>
                 </View>
               )}
             </View>
@@ -67,7 +67,7 @@ function HomeContent() {
           variant='ghost'
           onClick={() => Taro.navigateTo({ url: '/pages/portal/index' })}
         >
-          弹层挂载 Spike →
+          弹层挂载测试 →
         </Button>
       </View>
       <BottomSheet open={sheetOpen} onOpenChange={setSheetOpen} title='底部弹层（WXS 拖拽）'>

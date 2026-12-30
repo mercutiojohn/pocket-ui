@@ -41,6 +41,9 @@ import {
   CollapsibleTrigger,
   DataTable,
   Dialog,
+  HalfScreenDialog,
+  HalfScreenHeaderAction,
+  SearchBar,
   DropdownMenu,
   Empty,
   H3,
@@ -849,59 +852,68 @@ function QuestionnaireDemo() {
 }
 
 function WheelPickerDemo() {
-  const [idx, setIdx] = useState([2, 11, 28])
-  const [confirmed, setConfirmed] = useState('-')
-  const [sheetOpen, setSheetOpen] = useState(false)
-  const [sheetConfirmed, setSheetConfirmed] = useState('-')
-  const yearList = ['2024', '2025', '2026', '2027', '2028']
-  const monthList = Array.from({ length: 12 }, (_, i) => `${i + 1}月`)
-  const year = 2024 + (idx[0] ?? 0)
-  const month = (idx[1] ?? 0) + 1
-  const dim = new Date(year, month, 0).getDate()
-  const dayList = Array.from({ length: dim }, (_, i) => `${i + 1}日`)
-  const safe = [idx[0] ?? 0, Math.min(idx[1] ?? 0, 11), Math.min(idx[2] ?? 0, dim - 1)]
+  const [dateOpen, setDateOpen] = useState(false)
+  const [singleOpen, setSingleOpen] = useState(false)
+  const [dateRes, setDateRes] = useState('-')
+  const [singleRes, setSingleRes] = useState('-')
+  const [dateIdx, setDateIdx] = useState([2, 11, 30])
+  const singleItems = ['飞机票', '火车票', '的士票', { label: '公交票 (disabled)', disabled: true }, '其他']
+  const years = ['2024', '2025', '2026', '2027', '2028']
+  const months = Array.from({ length: 12 }, (_, i) => `${i + 1}月`)
+  const y = 2024 + (dateIdx[0] ?? 0)
+  const m = (dateIdx[1] ?? 0) + 1
+  const dim = new Date(y, m, 0).getDate()
+  const days = Array.from({ length: dim }, (_, i) => `${i + 1}日`)
+  const safeIdx = [dateIdx[0] ?? 0, Math.min(dateIdx[1] ?? 0, 11), Math.min(dateIdx[2] ?? 0, dim - 1)]
+  const [inlineIdx, setInlineIdx] = useState([1, 0])
   return (
-    <View className='flex flex-col gap-4'>
+    <View className='flex flex-col gap-5'>
       <View className='flex flex-col gap-2'>
-        <Text className='text-sm font-medium text-foreground'>内联形态</Text>
-        <WheelPicker
-          showHeader
-          title='选择日期'
-          columns={[{ items: yearList }, { items: monthList }, { items: dayList }]}
-          value={safe}
-          onChange={(next) => {
-            const y = 2024 + next[0]
-            const m = next[1] + 1
-            const days = new Date(y, m, 0).getDate()
-            setIdx([next[0], next[1], Math.min(next[2], days - 1)])
-          }}
-          onConfirm={(_i, labels) => setConfirmed(labels.join('-'))}
-        />
-        <Text className='text-sm text-muted-foreground'>
-          当前：{year}年{month}月{(safe[2] ?? 0) + 1}日 · 已确认：{confirmed}
-        </Text>
-      </View>
-
-      <View className='flex flex-col gap-2'>
-        <Text className='text-sm font-medium text-foreground'>BottomSheet 弹层形态（WheelPickerSheet）</Text>
-        <Button variant='outline' className='demo-wheel-sheet-open' onClick={() => setSheetOpen(true)}>
-          弹层选择日期
+        <Text className='text-sm font-medium text-foreground'>日期选择</Text>
+        <Button variant='outline' className='demo-wheel-date' onClick={() => setDateOpen(true)}>
+          选择日期
         </Button>
-        <Text className='text-sm text-muted-foreground'>已确认：{sheetConfirmed}</Text>
+        <Text className='text-sm text-muted-foreground'>已确认：{dateRes}</Text>
         <WheelPickerSheet
-          open={sheetOpen}
-          onOpenChange={setSheetOpen}
-          title='选择日期'
-          columns={[{ items: yearList }, { items: monthList }, { items: dayList }]}
-          defaultValue={[2, 11, 28]}
-          onConfirm={(_i, labels) => setSheetConfirmed(labels.join('-'))}
+          open={dateOpen}
+          onOpenChange={setDateOpen}
+          title='多列选择器'
+          columns={[{ items: years }, { items: months }, { items: days }]}
+          value={safeIdx}
+          onChange={(next) => {
+            const yy = 2024 + (next[0] ?? 0)
+            const mm = (next[1] ?? 0) + 1
+            const ddd = new Date(yy, mm, 0).getDate()
+            setDateIdx([next[0] ?? 0, next[1] ?? 0, Math.min(next[2] ?? 0, ddd - 1)])
+          }}
+          onConfirm={(_i, labels) => setDateRes(labels.join('-'))}
         />
       </View>
 
-      <WheelPicker
-        columns={[{ items: ['北京', '上海', '广州', '深圳'] }, { items: ['朝阳区', '海淀区', '浦东新区', '南山区'] }]}
-        defaultValue={[0, 0]}
-      />
+      <View className='flex flex-col gap-2'>
+        <Text className='text-sm font-medium text-foreground'>单列选择</Text>
+        <Button variant='outline' className='demo-wheel-single' onClick={() => setSingleOpen(true)}>
+          选择票种
+        </Button>
+        <Text className='text-sm text-muted-foreground'>已确认：{singleRes}</Text>
+        <WheelPickerSheet
+          open={singleOpen}
+          onOpenChange={setSingleOpen}
+          title='单列选择器'
+          showClose={false}
+          columns={[{ items: singleItems }]}
+          onConfirm={(_i, labels) => setSingleRes(labels[0] ?? '-')}
+        />
+      </View>
+
+      <View className='flex flex-col gap-2'>
+        <Text className='text-sm font-medium text-foreground'>内联选择</Text>
+        <WheelPicker
+          columns={[{ items: ['北京', '上海', '广州', '深圳'] }, { items: ['朝阳区', '海淀区', '浦东新区', '南山区'] }]}
+          value={inlineIdx}
+          onChange={setInlineIdx}
+        />
+      </View>
     </View>
   )
 }
@@ -1059,26 +1071,36 @@ function ContextMenuDemo() {
 
 function DialogDemo() {
   const [open, setOpen] = useState(false)
+  const [openLong, setOpenLong] = useState(false)
+  const [last, setLast] = useState('-')
   return (
-    <View>
+    <View className='flex flex-col gap-2'>
       <Button className='demo-dialog-open' onClick={() => setOpen(true)}>
-        打开 Dialog
+        确认弹窗
       </Button>
+      <Button variant='outline' className='demo-dialog-long' onClick={() => setOpenLong(true)}>
+        三个操作
+      </Button>
+      <Text className='text-sm text-muted-foreground'>选择：{last}</Text>
       <Dialog
         open={open}
         onOpenChange={setOpen}
-        title='确认操作'
-        description='Dialog 使用 RootPortal 挂载，带淡入缩放与退场动画。'
-        footer={
-          <>
-            <Button variant='outline' size='sm' className='w-full' onClick={() => setOpen(false)}>
-              取消
-            </Button>
-            <Button size='sm' className='w-full' onClick={() => setOpen(false)}>
-              确定
-            </Button>
-          </>
-        }
+        title='保存修改？'
+        description='退出后，未保存的内容将丢失。'
+        actions={[
+          { label: '取消', variant: 'default', onClick: () => setLast('取消') },
+          { label: '保存', variant: 'primary', onClick: () => setLast('保存') },
+        ]}
+      />
+      <Dialog
+        open={openLong}
+        onOpenChange={setOpenLong}
+        title='更多操作'
+        actions={[
+          { label: '收藏', variant: 'default', onClick: () => setLast('收藏') },
+          { label: '分享', variant: 'default', onClick: () => setLast('分享') },
+          { label: '删除', variant: 'destructive', onClick: () => setLast('删除') },
+        ]}
       />
     </View>
   )
@@ -1086,27 +1108,192 @@ function DialogDemo() {
 
 function AlertDialogDemo() {
   const [open, setOpen] = useState(false)
+  const [last, setLast] = useState('-')
   return (
     <View>
       <Button variant='destructive' className='demo-alert-dialog-open' onClick={() => setOpen(true)}>
         删除数据
       </Button>
+      <Text className='ml-3 text-sm text-muted-foreground'>选择：{last}</Text>
       <AlertDialog
         open={open}
         onOpenChange={setOpen}
-        title='确认删除？'
-        description='删除后将无法恢复，请谨慎操作。'
-        actions={
+        title='删除这条记录？'
+        description='删除后无法恢复。'
+        actions={[
+          { label: '取消', variant: 'default', onClick: () => setLast('取消') },
+          { label: '删除', variant: 'destructive', onClick: () => setLast('删除') },
+        ]}
+      />
+    </View>
+  )
+}
+
+function SearchBarDemo() {
+  const [v1, setV1] = useState('')
+  const [v2, setV2] = useState('')
+  const [v3, setV3] = useState('')
+  const [v4, setV4] = useState('')
+  const [last, setLast] = useState('-')
+  return (
+    <View className='flex flex-col gap-5'>
+      <View className='flex flex-col gap-1'>
+        <Text className='text-sm font-medium text-foreground'>默认</Text>
+        <SearchBar value={v1} onChange={setV1} onSearch={(q) => setLast(q)} placeholder='搜索' />
+      </View>
+      <View className='flex flex-col gap-1'>
+        <Text className='text-sm font-medium text-foreground'>灰底</Text>
+        <SearchBar variant='grey' value={v2} onChange={setV2} placeholder='搜索' />
+      </View>
+      <View className='flex flex-col gap-1'>
+        <Text className='text-sm font-medium text-foreground'>描边</Text>
+        <SearchBar variant='outlined' value={v3} onChange={setV3} placeholder='搜索' />
+      </View>
+      <View className='flex flex-col gap-1'>
+        <Text className='text-sm font-medium text-foreground'>首页</Text>
+        <SearchBar variant='homepage' value={v4} onChange={setV4} placeholder='搜索' />
+      </View>
+      <Text className='text-sm text-muted-foreground'>提交：{last}</Text>
+    </View>
+  )
+}
+
+function AgreeRow({ checked, onToggle, children }: { checked: boolean; onToggle: () => void; children: any }) {
+  return (
+    <View className='flex items-start' onClick={onToggle}>
+      <View
+        className={
+          checked
+            ? 'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary'
+            : 'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-muted-foreground/40'
+        }
+      >
+        {checked ? <Icon name='check' size={12} strokeWidth={2.5} className='text-primary-foreground' /> : null}
+      </View>
+      <View className='ml-1 min-w-0 flex-1'>
+        <Text className='text-sm leading-[1.4] text-muted-foreground'>{children}</Text>
+      </View>
+    </View>
+  )
+}
+
+const HSD_LONG_TIPS = '辅助说明文字，内容较长时正文滚动，底部按钮保持固定。'.repeat(6)
+
+function HalfScreenDialogDemo() {
+  const [which, setWhich] = useState(0)
+  const [agree1, setAgree1] = useState(false)
+  const [agree2, setAgree2] = useState(false)
+  const close = () => setWhich(0)
+  const onOpenChange = (open: boolean) => {
+    if (!open) close()
+  }
+  const avatarTitle = (
+    <View className='flex items-center text-sm leading-[1.4]'>
+      <View className='mr-2 flex h-6 w-6 items-center justify-center rounded-full bg-primary/15'>
+        <Icon name='user' size={14} className='text-primary' />
+      </View>
+      <Text className='text-sm leading-[1.4] text-card-foreground'>昵称</Text>
+    </View>
+  )
+  return (
+    <View className='flex flex-col gap-2'>
+      <Text className='text-sm text-muted-foreground'>五种半屏弹窗样式。</Text>
+      <Button variant='outline' className='demo-hsd-1' onClick={() => setWhich(1)}>
+        样式一
+      </Button>
+      <Button variant='outline' className='demo-hsd-2' onClick={() => setWhich(2)}>
+        样式二
+      </Button>
+      <Button variant='outline' className='demo-hsd-3' onClick={() => setWhich(3)}>
+        样式三
+      </Button>
+      <Button variant='outline' className='demo-hsd-4' onClick={() => setWhich(4)}>
+        样式四
+      </Button>
+      <Button variant='outline' className='demo-hsd-5' onClick={() => setWhich(5)}>
+        样式五
+      </Button>
+
+      <HalfScreenDialog
+        open={which === 1}
+        onOpenChange={onOpenChange}
+        title='标题'
+        subtitle='副标题'
+        headerRight={
           <>
-            <Button variant='destructive' size='sm' className='w-full' onClick={() => setOpen(false)}>
-              删除
-            </Button>
-            <Button variant='outline' size='sm' className='w-full' onClick={() => setOpen(false)}>
-              取消
-            </Button>
+            <HalfScreenHeaderAction icon='search' />
+            <HalfScreenHeaderAction icon='ellipsis' />
+            <HalfScreenHeaderAction variant='link'>完成</HalfScreenHeaderAction>
           </>
         }
+      >
+        <View className='py-2'>
+          <Text className='text-sm leading-[1.4] text-card-foreground'>内容区域</Text>
+        </View>
+      </HalfScreenDialog>
+
+      <HalfScreenDialog
+        open={which === 2}
+        onOpenChange={onOpenChange}
+        title='标题'
+        closeIcon='slide-down'
+        fixedFooter
+        headerRight={<HalfScreenHeaderAction icon='ellipsis' />}
+        description='辅助描述'
+        tips={HSD_LONG_TIPS}
+        actions={[{ label: '次要操作' }, { label: '同意下一步', variant: 'primary' }]}
       />
+
+      <HalfScreenDialog
+        open={which === 3}
+        onOpenChange={onOpenChange}
+        title={avatarTitle}
+        showClose={false}
+        large
+        actions={[{ label: '次要操作' }, { label: '主要操作', variant: 'primary' }]}
+        attachment={<Text className='text-base leading-[1.4] text-primary'>附加操作</Text>}
+      >
+        <View className='py-2'>
+          <Text className='text-sm leading-[1.4] text-card-foreground'>内容区域</Text>
+        </View>
+      </HalfScreenDialog>
+
+      <HalfScreenDialog
+        open={which === 4}
+        onOpenChange={onOpenChange}
+        title={avatarTitle}
+        showClose={false}
+        actions={[{ label: '非主要操作' }, { label: '主要操作', variant: 'primary' }]}
+        attachment={<Text className='text-base leading-[1.4] text-primary'>附加操作</Text>}
+      >
+        <View className='flex flex-col gap-2 py-2'>
+          <AgreeRow checked={agree1} onToggle={() => setAgree1((v) => !v)}>
+            阅读并同意《相关条款》
+          </AgreeRow>
+          <AgreeRow checked={agree2} onToggle={() => setAgree2((v) => !v)}>
+            以上信息用于核对账号绑定的身份
+          </AgreeRow>
+        </View>
+      </HalfScreenDialog>
+
+      <HalfScreenDialog
+        open={which === 5}
+        onOpenChange={onOpenChange}
+        title='标题'
+        closeIcon='slide-down'
+        grab
+        headerRight={
+          <>
+            <HalfScreenHeaderAction icon='search' />
+            <HalfScreenHeaderAction icon='ellipsis' />
+            <HalfScreenHeaderAction variant='primary'>完成</HalfScreenHeaderAction>
+          </>
+        }
+      >
+        <View className='py-2'>
+          <Text className='text-sm leading-[1.4] text-card-foreground'>内容区域</Text>
+        </View>
+      </HalfScreenDialog>
     </View>
   )
 }
@@ -1558,72 +1745,74 @@ export interface DemoEntry {
 }
 
 export const DEMOS: Record<string, DemoEntry> = {
-  button: { title: 'Button', description: '按钮：cva variants × sizes，按压反馈，88rpx 触控目标', category: '表单', Demo: ButtonDemo },
-  'button-group': { title: 'Button Group', description: '按钮组（触屏形态：横向 gap）', category: '表单', Demo: ButtonGroupDemo },
-  input: { title: 'Input', description: '输入框：受控/非受控统一', category: '表单', Demo: InputDemo },
-  textarea: { title: 'Textarea', description: '多行文本输入', category: '表单', Demo: TextareaDemo },
+  button: { title: 'Button', description: '按钮：5 种样式、3 档尺寸，可按压反馈', category: '表单', Demo: ButtonDemo },
+  'button-group': { title: 'Button Group', description: '横向按钮组', category: '表单', Demo: ButtonGroupDemo },
+  input: { title: 'Input', description: '单行输入框', category: '表单', Demo: InputDemo },
+  textarea: { title: 'Textarea', description: '多行输入框', category: '表单', Demo: TextareaDemo },
   label: { title: 'Label', description: '表单标签', category: '表单', Demo: LabelDemo },
-  switch: { title: 'Switch', description: '开关：受控/非受控统一', category: '表单', Demo: SwitchDemo },
-  checkbox: { title: 'Checkbox', description: '复选框（lucide check 图标）', category: '表单', Demo: CheckboxDemo },
-  'radio-group': { title: 'Radio Group', description: '单选组（context 受控）', category: '表单', Demo: RadioGroupDemo },
-  calendar: { title: 'Calendar', description: '日历：单选 / 区间拖选（tap）/ 禁用日，44px 触控格', category: '表单', Demo: CalendarDemo },
-  'date-picker': { title: 'Date Picker', description: '触发器 + BottomSheet 内 Calendar', category: '表单', Demo: DatePickerDemo },
-  select: { title: 'Select', description: '选择器：触发器 + BottomSheet 选择浮层（选中对勾/禁用项）', category: '表单', Demo: SelectDemo },
-  'native-select': { title: 'Native Select', description: 'Taro Picker 原生滚轮选择器封装', category: '表单', Demo: NativeSelectDemo },
-  field: { title: 'Field', description: 'Label + 控件 + 描述/错误（Form 地基）', category: '表单', Demo: FieldDemo },
-  'input-otp': { title: 'Input OTP', description: '验证码输入（6 格）', category: '表单', Demo: InputOTPDemo },
-  'input-group': { title: 'Input Group', description: '输入框组：图标/前后缀 addon', category: '表单', Demo: InputGroupDemo },
-  slider: { title: 'Slider', description: '滑块（触摸拖拽）', category: '表单', Demo: SliderDemo },
-  'wheel-picker': { title: 'WheelPicker', description: '滚轮选择器：useWheel 惯性 + 吸附，多列联动（级联）', category: '表单', Demo: WheelPickerDemo },
-  'number-keyboard': { title: 'NumberKeyboard', description: '数字键盘：底部滑入 + 安全区 + 顶部回显输入值；含压暗遮罩时在键盘上方回显输入框', category: '表单', Demo: NumberKeyboardDemo },
-  segmented: { title: 'Segmented', description: '分段控制：flex-1 等分 + 滑动指示块', category: '表单', Demo: SegmentedDemo },
-  'context-menu': { title: 'Context Menu', description: '长按 / 点击三点触发；placement=bottom（默认）或 anchor 贴元素弹出', category: '弹层', Demo: ContextMenuDemo },
-  dialog: { title: 'Dialog', description: 'Dialog：RootPortal + 淡入缩放 + 滚动锁，footer 纵向堆叠', category: '弹层', Demo: DialogDemo },
-  'alert-dialog': { title: 'Alert Dialog', description: '需要用户响应的打断式弹窗（操作区纵向通栏）', category: '弹层', Demo: AlertDialogDemo },
-  'bottom-sheet': { title: 'BottomSheet', description: '底部弹层：RootPortal + 原生 pocket-sheet（WXS 拖拽）+ 进出场动效', category: '弹层', Demo: BottomSheetDemo },
-  sheet: { title: 'Sheet / Drawer', description: 'Sheet：底部 BottomSheet（WXS 拖拽）+ 左/右侧 SideSheet', category: '弹层', Demo: SheetDemo },
-  popover: { title: 'Popover', description: '点触发器 → 锚定浮层（自动上下避让）', category: '弹层', Demo: PopoverDemo },
-  tooltip: { title: 'Tooltip', description: '长按显示提示气泡，自动隐藏', category: '弹层', Demo: TooltipDemo },
-  command: { title: 'Command', description: '命令面板：搜索过滤 + 分组 + 快捷键提示', category: '弹层', Demo: CommandDemo },
-  combobox: { title: 'Combobox', description: '触发器 + BottomSheet 浮层（搜索输入 + 过滤选项）', category: '表单', Demo: ComboboxDemo },
-  sidebar: { title: 'Sidebar', description: '左侧 / 右侧抽屉导航（触发器 + SideSheet）', category: '折叠与导航', Demo: SidebarDemo },
-  'hover-card': { title: 'Hover Card', description: '点按触发卡片浮层（移动端替代 hover）', category: '弹层', Demo: HoverCardDemo },
-  'code-block': { title: 'Code Block', description: '等宽代码块 + 行号 + 复制按钮', category: '容器与排版', Demo: CodeBlockDemo },
-  chart: { title: 'Chart', description: '轻量 Canvas 2D 图表：柱状/折线/面积/饼/雷达 + config 颜色映射', category: '展示', Demo: ChartDemo },
-  'data-table': { title: 'Data Table', description: '移动端数据列表：搜索 + 排序 + 卡片行', category: '展示', Demo: DataTableDemo },
-  message: { title: 'Message', description: '对话消息容器（role 对齐/头像/名字时间/footer）', category: 'AI 对话', Demo: MessageDemo },
-  bubble: { title: 'Bubble', description: '对话气泡（variants × align）', category: 'AI 对话', Demo: BubbleDemo },
-  attachment: { title: 'Attachment', description: '附件卡片（缩略图/大小/上传状态进度/移除）', category: 'AI 对话', Demo: AttachmentDemo },
-  'message-scroller': { title: 'Message Scroller', description: '聊天滚动容器（固定高度/自动锚定底部）', category: 'AI 对话', Demo: MessageScrollerDemo },
-  marker: { title: 'Marker', description: '对话内联标记（日期分隔/状态/思考步数）', category: 'AI 对话', Demo: MarkerDemo },
-  trace: { title: 'Trace', description: 'AI 思考/工具调用折叠块（步骤状态/详情/耗时）', category: 'AI 对话', Demo: TraceDemo },
-  questionnaire: { title: 'Questionnaire', description: '多步问卷（单选/多选/文本、必填、可跳过、提交）', category: 'AI 对话', Demo: QuestionnaireDemo },
-  'dropdown-menu': { title: 'Dropdown Menu', description: '点击触发器 → 菜单；placement=bottom（默认）或 anchor 贴元素', category: '弹层', Demo: DropdownMenuDemo },
-  toast: { title: 'Toast', description: 'Toast 队列（并发/替换/自动消失 + 底部上滑动效）', category: '弹层', Demo: ToastDemo },
-  badge: { title: 'Badge', description: '徽标：cva 4 variants', category: '展示', Demo: BadgeDemo },
-  skeleton: { title: 'Skeleton', description: '骨架屏占位', category: '展示', Demo: SkeletonDemo },
-  avatar: { title: 'Avatar', description: '头像（图/回退字）', category: '展示', Demo: AvatarDemo },
-  separator: { title: 'Separator', description: '分隔线（横/纵）', category: '展示', Demo: SeparatorDemo },
-  list: { title: 'List', description: '列表与列表项：跳转行 / 右侧 slot（ctx menu、btn、switch、checkbox、纯文本）', category: '展示', Demo: ListDemo },
-  card: { title: 'Card', description: '卡片家族：Header/Title/Description/Content/Footer', category: '展示', Demo: CardDemo },
-  accordion: { title: 'Accordion', description: '手风琴（single/multiple），滑动展开收起', category: '折叠与导航', Demo: AccordionDemo },
-  collapsible: { title: 'Collapsible', description: '无头状态来自 primitives/CollapsibleState，滑动展开收起', category: '折叠与导航', Demo: CollapsibleDemo },
-  tabs: { title: 'Tabs', description: '默认 line 形态（滑动下划线），可切 pill', category: '折叠与导航', Demo: TabsDemo },
-  toggle: { title: 'Toggle', description: '双态按钮', category: '折叠与导航', Demo: ToggleDemo },
-  'toggle-group': { title: 'Toggle Group', description: '双态按钮组（single/multiple）', category: '折叠与导航', Demo: ToggleGroupDemo },
-  alert: { title: 'Alert', description: '提示条：default / destructive', category: '反馈与状态', Demo: AlertDemo },
-  progress: { title: 'Progress', description: '进度条 0-100', category: '反馈与状态', Demo: ProgressDemo },
-  spinner: { title: 'Spinner', description: '加载指示（lucide loader-circle）', category: '反馈与状态', Demo: SpinnerDemo },
-  kbd: { title: 'Kbd', description: '键盘按键展示', category: '反馈与状态', Demo: KbdDemo },
-  empty: { title: 'Empty', description: '空状态（图标 + 标题 + 描述）', category: '反馈与状态', Demo: EmptyDemo },
-  'aspect-ratio': { title: 'Aspect Ratio', description: '固定比例容器', category: '容器与排版', Demo: AspectRatioDemo },
-  typography: { title: 'Typography', description: 'H1-H4 / P / Muted / Blockquote / InlineCode', category: '容器与排版', Demo: TypographyDemo },
-  table: { title: 'Table', description: '轻量表格', category: '容器与排版', Demo: TableDemo },
-  breadcrumb: { title: 'Breadcrumb', description: '面包屑路径（横向可滚动，末级不可点）', category: '容器与排版', Demo: BreadcrumbDemo },
-  pagination: { title: 'Pagination', description: '分页（省略号页码，44px 触控按钮）', category: '折叠与导航', Demo: PaginationDemo },
-  carousel: { title: 'Carousel', description: '轮播（Taro Swiper 手势滑动 + 自绘指示点）', category: '展示', Demo: CarouselDemo },
-  'scroll-area': { title: 'Scroll Area', description: '滚动区域（Taro ScrollView 封装）', category: '容器与排版', Demo: ScrollAreaDemo },
-  icons: { title: 'Icons（lucide）', description: 'lucide 图标：SVG mask + currentColor', category: '图标', Demo: IconsDemo },
+  switch: { title: 'Switch', description: '开关', category: '表单', Demo: SwitchDemo },
+  checkbox: { title: 'Checkbox', description: '复选框', category: '表单', Demo: CheckboxDemo },
+  'radio-group': { title: 'Radio Group', description: '单选组', category: '表单', Demo: RadioGroupDemo },
+  calendar: { title: 'Calendar', description: '日历：单选或区间选择', category: '表单', Demo: CalendarDemo },
+  'date-picker': { title: 'Date Picker', description: '弹出日历选择日期', category: '表单', Demo: DatePickerDemo },
+  select: { title: 'Select', description: '底部弹出选项列表', category: '表单', Demo: SelectDemo },
+  'native-select': { title: 'Native Select', description: '原生滚轮选择器', category: '表单', Demo: NativeSelectDemo },
+  field: { title: 'Field', description: '表单字段：标签、控件与错误提示', category: '表单', Demo: FieldDemo },
+  'input-otp': { title: 'Input OTP', description: '6 位验证码输入', category: '表单', Demo: InputOTPDemo },
+  'input-group': { title: 'Input Group', description: '带图标或前后缀的输入框', category: '表单', Demo: InputGroupDemo },
+  slider: { title: 'Slider', description: '拖动选值', category: '表单', Demo: SliderDemo },
+  'search-bar': { title: 'SearchBar', description: '搜索栏：居中标签、灰底、描边、首页形态', category: '表单', Demo: SearchBarDemo },
+  'wheel-picker': { title: 'WheelPicker', description: '滚轮选择：日期与单列，弹出或内联', category: '表单', Demo: WheelPickerDemo },
+  'number-keyboard': { title: 'NumberKeyboard', description: '数字键盘：金额输入与回显', category: '表单', Demo: NumberKeyboardDemo },
+  segmented: { title: 'Segmented', description: '分段切换', category: '表单', Demo: SegmentedDemo },
+  'context-menu': { title: 'Context Menu', description: '长按或点三点弹出菜单', category: '弹层', Demo: ContextMenuDemo },
+  dialog: { title: 'Dialog', description: '居中弹窗：两个按钮并排，多个纵向排列', category: '弹层', Demo: DialogDemo },
+  'alert-dialog': { title: 'Alert Dialog', description: '警示确认弹窗', category: '弹层', Demo: AlertDialogDemo },
+  'bottom-sheet': { title: 'BottomSheet', description: '底部弹出面板，可拖拽', category: '弹层', Demo: BottomSheetDemo },
+  sheet: { title: 'Sheet / Drawer', description: '底部与侧边抽屉', category: '弹层', Demo: SheetDemo },
+  popover: { title: 'Popover', description: '点按弹出气泡', category: '弹层', Demo: PopoverDemo },
+  'half-screen-dialog': { title: 'Half Screen Dialog', description: '半屏弹窗：五种形态', category: '弹层', Demo: HalfScreenDialogDemo },
+  tooltip: { title: 'Tooltip', description: '长按显示提示', category: '弹层', Demo: TooltipDemo },
+  command: { title: 'Command', description: '命令面板：搜索并选择操作', category: '弹层', Demo: CommandDemo },
+  combobox: { title: 'Combobox', description: '底部弹出，可搜索选项', category: '表单', Demo: ComboboxDemo },
+  sidebar: { title: 'Sidebar', description: '左右抽屉导航', category: '折叠与导航', Demo: SidebarDemo },
+  'hover-card': { title: 'Hover Card', description: '点按查看卡片详情', category: '弹层', Demo: HoverCardDemo },
+  'code-block': { title: 'Code Block', description: '代码块：行号与复制', category: '容器与排版', Demo: CodeBlockDemo },
+  chart: { title: 'Chart', description: '图表：柱状、折线、面积、饼图、雷达', category: '展示', Demo: ChartDemo },
+  'data-table': { title: 'Data Table', description: '移动端数据列表：搜索与排序', category: '展示', Demo: DataTableDemo },
+  message: { title: 'Message', description: '对话消息', category: 'AI 对话', Demo: MessageDemo },
+  bubble: { title: 'Bubble', description: '聊天气泡', category: 'AI 对话', Demo: BubbleDemo },
+  attachment: { title: 'Attachment', description: '附件卡片与上传进度', category: 'AI 对话', Demo: AttachmentDemo },
+  'message-scroller': { title: 'Message Scroller', description: '聊天滚动区，自动停在最新消息', category: 'AI 对话', Demo: MessageScrollerDemo },
+  marker: { title: 'Marker', description: '对话内标记与分隔', category: 'AI 对话', Demo: MarkerDemo },
+  trace: { title: 'Trace', description: '折叠显示思考与工具调用', category: 'AI 对话', Demo: TraceDemo },
+  questionnaire: { title: 'Questionnaire', description: '分步问卷：单选、多选、文本', category: 'AI 对话', Demo: QuestionnaireDemo },
+  'dropdown-menu': { title: 'Dropdown Menu', description: '点击弹出菜单', category: '弹层', Demo: DropdownMenuDemo },
+  toast: { title: 'Toast', description: '轻提示', category: '弹层', Demo: ToastDemo },
+  badge: { title: 'Badge', description: '状态徽标', category: '展示', Demo: BadgeDemo },
+  skeleton: { title: 'Skeleton', description: '加载占位', category: '展示', Demo: SkeletonDemo },
+  avatar: { title: 'Avatar', description: '头像', category: '展示', Demo: AvatarDemo },
+  separator: { title: 'Separator', description: '分隔线', category: '展示', Demo: SeparatorDemo },
+  list: { title: 'List', description: '列表：跳转、开关、勾选与菜单', category: '展示', Demo: ListDemo },
+  card: { title: 'Card', description: '卡片', category: '展示', Demo: CardDemo },
+  accordion: { title: 'Accordion', description: '手风琴折叠面板', category: '折叠与导航', Demo: AccordionDemo },
+  collapsible: { title: 'Collapsible', description: '可折叠区域', category: '折叠与导航', Demo: CollapsibleDemo },
+  tabs: { title: 'Tabs', description: '标签页：下划线或胶囊', category: '折叠与导航', Demo: TabsDemo },
+  toggle: { title: 'Toggle', description: '开关按钮', category: '折叠与导航', Demo: ToggleDemo },
+  'toggle-group': { title: 'Toggle Group', description: '一组开关按钮', category: '折叠与导航', Demo: ToggleGroupDemo },
+  alert: { title: 'Alert', description: '提示条', category: '反馈与状态', Demo: AlertDemo },
+  progress: { title: 'Progress', description: '进度条', category: '反馈与状态', Demo: ProgressDemo },
+  spinner: { title: 'Spinner', description: '加载图标', category: '反馈与状态', Demo: SpinnerDemo },
+  kbd: { title: 'Kbd', description: '键盘按键', category: '反馈与状态', Demo: KbdDemo },
+  empty: { title: 'Empty', description: '空状态', category: '反馈与状态', Demo: EmptyDemo },
+  'aspect-ratio': { title: 'Aspect Ratio', description: '固定宽高比容器', category: '容器与排版', Demo: AspectRatioDemo },
+  typography: { title: 'Typography', description: '标题与正文排版', category: '容器与排版', Demo: TypographyDemo },
+  table: { title: 'Table', description: '表格', category: '容器与排版', Demo: TableDemo },
+  breadcrumb: { title: 'Breadcrumb', description: '路径导航', category: '容器与排版', Demo: BreadcrumbDemo },
+  pagination: { title: 'Pagination', description: '翻页', category: '折叠与导航', Demo: PaginationDemo },
+  carousel: { title: 'Carousel', description: '轮播图', category: '展示', Demo: CarouselDemo },
+  'scroll-area': { title: 'Scroll Area', description: '滚动区域', category: '容器与排版', Demo: ScrollAreaDemo },
+  icons: { title: 'Icons（lucide）', description: '图标库', category: '图标', Demo: IconsDemo },
 }
 
 export const DEMO_CATEGORIES: DemoCategory[] = ['表单', '弹层', '展示', '折叠与导航', '反馈与状态', '容器与排版', '图标', 'AI 对话']

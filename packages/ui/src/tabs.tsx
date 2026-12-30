@@ -38,12 +38,12 @@ export function TabsList({ className, children }: { className?: string; children
     <View
       className={cn(
         'relative flex w-full items-center',
-        line ? 'border-b border-border' : 'rounded-lg bg-muted p-1',
+        line ? 'border-b border-border' : 'rounded-lg bg-muted p-0.5',
         className
       )}
     >
       {order.length > 0 && index >= 0 ? (
-        <SlidingIndicator count={order.length} index={index} variant={line ? 'line' : 'pill'} />
+        <SlidingIndicator count={order.length} index={index} variant={line ? 'line' : 'pill'} inset={line ? 4 : 2} />
       ) : null}
       {children}
     </View>
@@ -58,7 +58,7 @@ export function TabsTrigger({ value, disabled, className, children }: { value: s
     <View
       className={cn(
         'relative flex flex-1 items-center justify-center transition-colors',
-        line ? 'h-11' : 'h-11 rounded-md',
+        line ? 'h-11' : 'h-9 rounded-md px-3',
         disabled && 'opacity-50',
         className
       )}

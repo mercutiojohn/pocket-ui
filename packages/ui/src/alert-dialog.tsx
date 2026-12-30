@@ -1,6 +1,7 @@
 import { Text, View } from '@tarojs/components'
 
 import { Dialog } from './dialog.js'
+import type { DialogAction } from './dialog.js'
 import { cn } from './cn.js'
 
 export interface AlertDialogProps {
@@ -10,11 +11,11 @@ export interface AlertDialogProps {
   description?: string
   className?: string
   children?: any
-  /** 操作按钮（纵向堆叠，通栏） */
-  actions?: any
+  /** 操作按钮（2 个并排 / 3 个及以上纵向堆叠） */
+  actions?: DialogAction[]
 }
 
-/** AlertDialog：需要用户响应的打断式弹窗（Dialog 的移动端变体，操作区纵向通栏） */
+/** AlertDialog：需要用户响应的打断式弹窗（Dialog 变体，危险操作使用 destructive） */
 export function AlertDialog({ open, onOpenChange, title, description, className, children, actions }: AlertDialogProps) {
   return (
     <Dialog
@@ -23,7 +24,7 @@ export function AlertDialog({ open, onOpenChange, title, description, className,
       title={title}
       description={description}
       className={cn(className)}
-      footer={actions ? <View className='flex w-full flex-col gap-2'>{actions}</View> : undefined}
+      actions={actions}
     >
       {children}
     </Dialog>
