@@ -98,7 +98,7 @@ export function ContextMenu({
       className={cn(
         'relative flex items-center',
         dense ? 'h-12 gap-2 rounded-md px-3' : 'h-14 gap-3 px-4',
-        idx > 0 && GROUP_DIVIDER,
+        !dense && idx > 0 && GROUP_DIVIDER,
         item.disabled && 'opacity-50'
       )}
       hoverClass={item.disabled ? 'none' : 'pp-menu-item'}
@@ -133,7 +133,7 @@ export function ContextMenu({
     >
       {items.map((item, idx) => (
         <View key={item.value ?? idx}>
-          {item.separatorBefore ? <View className='my-1 h-px w-full bg-border' /> : null}
+          {item.separatorBefore && idx > 0 ? <View className='-mx-1.5 my-1 h-px bg-border' /> : null}
           {itemRow(item, idx, true)}
         </View>
       ))}
