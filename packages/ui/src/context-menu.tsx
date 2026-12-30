@@ -12,6 +12,10 @@ import { cn } from './cn.js'
 const isWeapp = Taro.getEnv() === Taro.ENV_TYPE.WEAPP
 const MOTION_MS = 200
 
+// 组内分隔线：0.5px 发丝线（纯 Tailwind，颜色走 --border token）
+const GROUP_DIVIDER =
+  "before:absolute before:inset-x-4 before:top-0 before:z-[2] before:h-px before:origin-top before:scale-y-50 before:bg-border before:content-['']"
+
 export interface ContextMenuItem {
   label?: string
   value?: string
@@ -69,39 +73,85 @@ export function ContextMenu({
     }
   }
 
-  const itemList = (
+  // 底部菜单：按「常规 / 危险」与 separatorBefore 分组（一组一张白色卡片，组内发丝线分隔）
+  const groups: ContextMenuItem[][] = []
+  let group: ContextMenuItem[] = []
+  items.forEach((item) => {
+    const splitByKind = group.length > 0 && !!item.destructive !== !!group[0]!.destructive
+    if (group.length > 0 && (item.separatorBefore || splitByKind)) {
+      groups.push(group)
+      group = []
+    }
+    group.push(item)
+  })
+  if (group.length) groups.push(group)
+
+  const handleSelect = (item: ContextMenuItem) => {
+    if (item.disabled) return
+    onSelect?.(item.value ?? item.label ?? '')
+    close()
+  }
+
+  const itemRow = (item: ContextMenuItem, idx: number, dense: boolean) => (
+    <View
+      key={item.value ?? idx}
+      className={cn(
+        'relative flex items-center',
+        dense ? 'h-12 gap-2 rounded-md px-3' : 'h-14 gap-3 px-4',
+        idx > 0 && GROUP_DIVIDER,
+        item.disabled && 'opacity-50'
+      )}
+      hoverClass={item.disabled ? 'none' : 'pp-menu-item'}
+      hoverStartTime={10}
+      hoverStayTime={60}
+      onClick={() => handleSelect(item)}
+    >
+      {item.icon ? (
+        <Icon
+          name={item.icon}
+          size={dense ? 16 : 20}
+          className={item.destructive ? 'text-destructive' : dense ? 'text-muted-foreground' : 'text-foreground'}
+        />
+      ) : null}
+      <Text
+        className={cn(
+          dense ? 'text-sm' : 'text-base',
+          item.destructive ? 'text-destructive' : dense ? 'text-popover-foreground' : 'text-foreground'
+        )}
+      >
+        {item.label}
+      </Text>
+    </View>
+  )
+
+  const anchorList = (
     <View
       className={cn(
-        'overflow-hidden rounded-lg border border-border bg-popover p-1.5 text-popover-foreground shadow-lg',
-        placement === 'anchor' ? 'w-52' : '',
+        'w-52 overflow-hidden rounded-lg border border-border bg-popover p-1.5 text-popover-foreground shadow-lg',
         exiting ? 'pocket-dialog-exit' : 'pocket-dialog-enter'
       )}
     >
       {items.map((item, idx) => (
         <View key={item.value ?? idx}>
           {item.separatorBefore ? <View className='my-1 h-px w-full bg-border' /> : null}
-          <View
-            className={cn('flex h-12 items-center gap-2 rounded-md px-3', item.disabled ? 'opacity-50' : '')}
-            hoverClass={item.disabled ? 'none' : 'pp-menu-item'}
-            hoverStartTime={10}
-            hoverStayTime={60}
-            onClick={() => {
-              if (item.disabled) return
-              onSelect?.(item.value ?? item.label ?? '')
-              close()
-            }}
-          >
-            {item.icon ? (
-              <Icon
-                name={item.icon}
-                size={16}
-                className={item.destructive ? 'text-destructive' : 'text-muted-foreground'}
-              />
-            ) : null}
-            <Text className={cn('text-sm', item.destructive ? 'text-destructive' : 'text-popover-foreground')}>
-              {item.label}
-            </Text>
-          </View>
+          {itemRow(item, idx, true)}
+        </View>
+      ))}
+    </View>
+  )
+
+  const bottomSheet = (
+    <View
+      className={cn(
+        'absolute bottom-0 left-0 right-0 flex flex-col gap-2 rounded-t-xl bg-muted px-2.5 pt-2.5',
+        exiting ? 'pocket-sheet-exit' : 'pocket-sheet-enter'
+      )}
+      style='padding-bottom:calc(env(safe-area-inset-bottom) + 10px)'
+      catchMove
+    >
+      {groups.map((g, gi) => (
+        <View key={gi} className='overflow-hidden rounded-md bg-background'>
+          {g.map((item, idx) => itemRow(item, idx, false))}
         </View>
       ))}
     </View>
@@ -117,9 +167,7 @@ export function ContextMenu({
             catchMove={catchMove}
             onClick={close}
           />
-          <View className='absolute inset-x-0 px-3' style='bottom:calc(env(safe-area-inset-bottom) + 12px)'>
-            {itemList}
-          </View>
+          {bottomSheet}
         </View>
       )
     } else if (anchor) {
@@ -138,7 +186,7 @@ export function ContextMenu({
             className='absolute z-10'
             style={`left:${left}px;top:${top}px${above ? ';margin-top:-100%' : ''}`}
           >
-            {itemList}
+            {anchorList}
           </View>
         </View>
       )

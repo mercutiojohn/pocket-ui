@@ -1023,8 +1023,8 @@ function ContextMenuDemo() {
           { label: '复制', value: 'copy', icon: 'copy' },
           { label: '收藏', value: 'star', icon: 'star' },
           { label: '分享', value: 'share', icon: 'share' },
-          { label: '删除', value: 'delete', destructive: true, separatorBefore: true },
           { label: '不可用项', value: 'disabled', disabled: true },
+          { label: '删除', value: 'delete', destructive: true, separatorBefore: true },
         ]}
         onSelect={setLast}
       >
