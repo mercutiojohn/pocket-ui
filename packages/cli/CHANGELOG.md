@@ -1,5 +1,11 @@
 # @pocket-ui/cli
 
+## 0.2.1
+
+### Patch Changes
+
+- CLI 接入提示补齐 `@pocket-ui/adapter-taro`、`class-variance-authority`、`clsx`、`tailwind-merge`；`add` 涉及 BottomSheet 时同时复制 `jsx.d.ts`（pocket-sheet JSX 类型声明）。
+
 ## 0.2.0
 
 ### Minor Changes

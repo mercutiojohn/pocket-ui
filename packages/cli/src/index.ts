@@ -39,8 +39,8 @@ function help() {
   pocket-ui theme add <name>          复制主题样式文件（frost / graphite 均内置在 tokens.css）
   pocket-ui --help | --version
 
-说明：add 复制的是 ui 层源码（.tsx），依赖 @pocket-ui/core、@pocket-ui/primitives、@pocket-ui/icons
-（npm 依赖）与 Tailwind 预设；涉及 BottomSheet 的组件会一并复制原生 pocket-sheet 组件。
+说明：add 复制的是 ui 层源码（.tsx），依赖 @pocket-ui/core、@pocket-ui/primitives、@pocket-ui/adapter-taro、
+@pocket-ui/icons、class-variance-authority、clsx、tailwind-merge 与 Tailwind 预设；涉及 BottomSheet 的组件会一并复制原生 pocket-sheet 组件与 JSX 类型声明。
 `)
 }
 
@@ -109,7 +109,7 @@ function cmdInit() {
   console.log(copied.length ? `  已写入：\n    - ${copied.join('\n    - ')}` : '  文件已存在，未覆盖（加 --force 覆盖）')
   console.log(`
 接下来：
-  1. 安装依赖：pnpm add @pocket-ui/core @pocket-ui/primitives @pocket-ui/icons
+  1. 安装依赖：pnpm add @pocket-ui/core @pocket-ui/primitives @pocket-ui/adapter-taro @pocket-ui/icons class-variance-authority clsx tailwind-merge
   2. tailwind.config：presets: [require('./pocket-ui.preset.cjs')]；content 加入组件输出目录
   3. 入口(app.ts / main.ts) 引入：${relative(cwd, join(styleDir, 'tokens.css'))} / pressed.css / motion.css
   4. 添加组件：npx @pocket-ui/cli add button
@@ -172,7 +172,12 @@ function cmdAdd() {
       const src = join(nativeRoot, f)
       if (existsSync(src)) copyFileSync(src, join(nativeDest, f))
     }
-    console.log('  已附带原生组件 native/pocket-sheet')
+    const jsxDts = join(UI_SRC, 'jsx.d.ts')
+    if (existsSync(jsxDts) && !existsSync(join(outDir, 'jsx.d.ts'))) {
+      copyFileSync(jsxDts, join(outDir, 'jsx.d.ts'))
+      copiedCount++
+    }
+    console.log('  已附带原生组件 native/pocket-sheet 与 jsx.d.ts')
   }
 
   console.log(`
@@ -181,8 +186,12 @@ ${
   needsNative
     ? `页面 usingComponents 需注册：'pocket-sheet': '${relative(join(cwd, 'src/pages'), join(outDir, 'native/pocket-sheet/index')).replace(/^(?!\.)/, './')}'\n`
     : ''
-}样式：import '${relative(cwd, join(outDir, 'styles', 'pressed.css'))}' 与 motion.css（如未引入）
-依赖：pnpm add @pocket-ui/core @pocket-ui/primitives @pocket-ui/icons class-variance-authority clsx tailwind-merge
+}${
+  initedStyles
+    ? `样式：已在入口引入 ${relative(cwd, join(cwd, 'src', 'styles', 'pocket-ui', 'tokens.css'))} / pressed.css / motion.css`
+    : `样式：import '${relative(cwd, join(outDir, 'styles', 'pressed.css'))}' 与 motion.css（如未引入）`
+}
+依赖：pnpm add @pocket-ui/core @pocket-ui/primitives @pocket-ui/adapter-taro @pocket-ui/icons class-variance-authority clsx tailwind-merge
 `)
 }
 
