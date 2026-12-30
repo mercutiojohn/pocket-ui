@@ -98,6 +98,6 @@ pnpm build:weapp
 - 版本由 [Changesets](https://github.com/changesets/changesets) 管理：`pnpm changeset` 记录变更，`pnpm version-packages` 生成版本号与各包 CHANGELOG。
 - 当前 **v0.1.0**（git tag `v0.1.0`）；7 个包均可发布（`@pocket-ui/tokens` / `core` / `adapter-taro` / `primitives` / `icons` / `ui` / `cli`，`publishConfig.access=public`）。
 - 发布前校验：`pnpm publish:dry`（`pnpm -r publish --dry-run`，含 tarball 打包、workspace:* 改写为 0.1.0 校验）。
-- 本版本**尚未 npm publish**，仅完成 dry-run 与打 tag；正式发布时执行 `pnpm -r --filter './packages/*' publish --no-git-checks --access public --registry https://registry.npmjs.org`。
+- 发布：推送 `v*` tag 触发 `.github/workflows/release.yml`（构建 → typecheck → 对比度门禁 → `pnpm -r publish --access public` → 创建 GitHub Release）；首次已手动发布 v0.2.0 至 npm。
 - 文档站：**https://pocket-ui-xi.vercel.app/**（Vercel；`vercel.json` 位于仓库根：install → `turbo run build` → `pnpm --filter docs build`，输出 `apps/docs/out`；push main 由 `.github/workflows/deploy-docs.yml` 自动部署）；本地 `pnpm dev:docs`。
 - 许可证：MIT（见 [LICENSE](LICENSE)）。
