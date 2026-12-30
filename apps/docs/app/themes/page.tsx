@@ -213,7 +213,7 @@ export default function ThemesPage() {
 
       <h2 className='section'>iOS 风格 / 其他 token</h2>
       <p className='muted' style={{ fontSize: 13 }}>
-        额外变量：<code className='mono'>--radius</code>（0.5rem）及 <code className='mono'>--radius-sm/md/lg/xl</code>；
+        额外变量：<code className='mono'>--radius</code>（{String(tokensRaw.radius)}）及 <code className='mono'>--radius-sm/md/lg/xl</code>；
         触控与间距：<code className='mono'>--ui-size-touch</code>（88rpx）、<code className='mono'>--ui-space-1..4</code>；
         动效：<code className='mono'>--ui-motion-fast/base/slow/ease</code>。源码见 <code className='mono'>packages/tokens/tokens.json</code>。
       </p>

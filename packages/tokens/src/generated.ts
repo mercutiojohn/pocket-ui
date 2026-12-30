@@ -144,7 +144,7 @@ export const tokens = {
   },
   "defaultTheme": "frost",
   "defaultMode": "light",
-  "radius": "0.5rem",
+  "radius": "0.75rem",
   "space": {
     "1": "8rpx",
     "2": "16rpx",

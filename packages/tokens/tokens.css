@@ -35,7 +35,7 @@
   --sidebar-accent-foreground: 240 6% 10%;
   --sidebar-border: 240 6% 90%;
   --sidebar-ring: 221 83% 53%;
-  --radius: 0.5rem;
+  --radius: 0.75rem;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -84,7 +84,7 @@ page {
   --sidebar-accent-foreground: 240 6% 10%;
   --sidebar-border: 240 6% 90%;
   --sidebar-ring: 221 83% 53%;
-  --radius: 0.5rem;
+  --radius: 0.75rem;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
