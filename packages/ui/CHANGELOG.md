@@ -1,5 +1,11 @@
 # @pocket-ui/ui
 
+## 0.2.1
+
+### Patch Changes
+
+- SearchBar 收起态将搜索图标与占位文字作为整体居中，任意长度文案都不再错位；聚焦时整体渐隐左移、输入框左侧图标淡入。
+
 ## 0.2.0
 
 ### Minor Changes

@@ -1,6 +1,6 @@
 {
   "name": "@pocket-ui/ui",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "description": "pocket-ui 样式层：cva variants + cn，对齐 shadcn 语义色类名",
   "keywords": [

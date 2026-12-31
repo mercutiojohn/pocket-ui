@@ -1,7 +1,7 @@
 {
   "name": "pocket-ui",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.2.2",
   "description": "小程序端的 headless UI primitives，ShadCN 风格，触屏优先",
   "packageManager": "pnpm@9.12.3",
   "engines": {

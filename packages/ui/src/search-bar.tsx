@@ -105,27 +105,32 @@ export function SearchBar({
   return (
     <View className={cn('relative box-border flex w-full items-center', barCls, className)}>
       <View className={cn('relative flex min-w-0 flex-1 items-center transition-all duration-300 ease-out', formCls)}>
-        {/* 搜索图标：收起态居中（43%），展开态飞到左侧 left-3 */}
+        {/* 展开态：左侧搜索图标（淡入并左移到位） */}
         <View
           className={cn(
-            'pointer-events-none absolute top-0 z-[3] flex h-full items-center transition-all duration-300 ease-out',
-            expanded ? 'left-3 translate-x-0' : 'left-[43%] -translate-x-1/2'
+            'pointer-events-none absolute left-3 top-0 z-[3] flex h-full items-center transition-all duration-300 ease-out',
+            expanded ? 'translate-x-0 opacity-100' : '-translate-x-2 opacity-0'
           )}
         >
           <Icon name='search' size={16} className='text-muted-foreground' />
         </View>
 
-        {/* 居中占位文字：展开时渐隐 + 微缩 */}
+        {/* 收起态：图标 + 占位文字作为整体居中（任意文本长度都不会错位）；展开时渐隐左移 */}
         <View
           className={cn(
             'absolute inset-0 z-[2] flex items-center justify-center transition-all duration-200 ease-out',
-            expanded ? 'pointer-events-none translate-x-1 scale-90 opacity-0' : 'translate-x-0 scale-100 opacity-100'
+            expanded
+              ? 'pointer-events-none -translate-x-6 scale-95 opacity-0'
+              : 'translate-x-0 scale-100 opacity-100'
           )}
           onClick={() => {
             if (!expanded && !disabled) setFocused(true)
           }}
         >
-          <Text className='pl-6 text-base leading-[1.4] text-muted-foreground'>{placeholder}</Text>
+          <View className='flex min-w-0 items-center px-3'>
+            <Icon name='search' size={16} className='mr-1.5 shrink-0 text-muted-foreground' />
+            <Text className='truncate text-base leading-[1.4] text-muted-foreground'>{placeholder}</Text>
+          </View>
         </View>
 
         <View
